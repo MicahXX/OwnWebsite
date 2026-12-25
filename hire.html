@@ -3,245 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services</title>
-    <link rel="icon" type="image/png" href="imgs/moon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-    <link rel="stylesheet" href="css/base.css?v=5.40">
-    <link rel="stylesheet" href="css/hire.css?v=5.45">
-    <link rel="stylesheet" href="css/pageEnding.css?v=5.40">
-    <link rel="stylesheet" href="css/pastWork.css?v=5.22">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"
-          integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/"
-          crossorigin="anonymous"/>
-    <link rel="stylesheet" href="css/intro.css?v=5.23">
-    <link rel="stylesheet" href="css/wireMoon.css?v=5.22">
-    <link rel="stylesheet" href="css/links.css?v=5.15">
-    <noscript>
-        <style>.scroll-hidden {
-            opacity: 1;
-            transform: none;
-            filter: none;
-        }</style>
-    </noscript>
+    <title>Micah | Development Services</title>
+    <meta name="description" content="Minecraft plugins, Fabric mods and websites made to order by Micah, a Computer Science student from Austria.">
+    <link rel="canonical" href="https://micahcode.com/hire.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="micahcode">
+    <meta property="og:title" content="Micah | Development Services">
+    <meta property="og:description" content="Minecraft plugins, Fabric mods and websites made to order by Micah, a Computer Science student from Austria.">
+    <meta property="og:url" content="https://micahcode.com/hire.html">
+    <meta property="og:image" content="https://micahcode.com/img/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The name MICAH built from blocks at a mountain lake at night">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0c0c0d">
+    <link rel="icon" type="image/png" href="img/moon.png">
+    <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css?v=16">
+    <link rel="stylesheet" href="css/sections.css?v=16">
+    <link rel="stylesheet" href="css/dock.css?v=16">
+    <link rel="modulepreload" href="vendor/three.bundle.js?v=16">
+    <noscript><style>.picture { display: block !important; }</style></noscript>
 </head>
 <body>
-<script src="js/startingScreen.js?v=5.23"></script>
-<a class="skip-link" href="#main-content">Skip to content</a>
+<canvas id="valley" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
 
-<div class="services-dock">
-    <a class="services-home" href="index.html" aria-label="Back to home" title="Back to home">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/>
-        </svg>
-    </a>
-    <svg class="services-dock-divider" viewBox="0 0 8 32" fill="none" aria-hidden="true" focusable="false">
-        <path d="M4 4V28" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-    </svg>
-    <nav class="site-nav services-nav" aria-label="Services navigation">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#testimonials">Reviews</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</div>
-
-<main class="page" id="main-content">
-
-    <section class="home-section" id="home">
-        <div class="hero scroll-hidden zoom-in">
-            <div class="avatar-wrapper">
-                <img class="avatar" src="imgs/micah.jpg" alt="Micah" width="200" height="200">
-                <span class="avatar-orbit" aria-hidden="true"><span class="avatar-moon"><span class="wire-moon"><span class="wire-moon-spin"><span class="wire-moon-meridian"></span><span class="wire-moon-meridian"></span><span class="wire-moon-meridian"></span><span class="wire-moon-meridian"></span></span><span class="wire-moon-ring"></span><span class="wire-moon-ring wire-moon-ring--wide"></span></span></span></span>
-            </div>
-            <div class="unavailable-badge">Freelance commissions currently closed</div>
-            <h1>Hey, I'm Micah</h1>
-            <p class="hero-sub">
-                16-year-old <span>Computer Science</span> student from Austria.
-                I build <span>plugins</span>, <span>mods</span>
-                and <span>websites</span> for online communities.
-            </p>
-            <a class="text-link" href="#services">What I Offer</a>
-        </div>
-
-        <div class="pastwork-section">
-            <div class="pastwork-heading">
-                <p class="eyebrow">Past Work</p>
-            </div>
-            <div class="pastwork-window">
-                <div class="pastwork-track">
-                    <div class="pastwork-grid">
-                        <div class="pw-card">
-                            <img src="imgs/valor-events.webp"
-                                 alt="Valor Events">
-                            <div class="pw-info">
-                                <span class="pw-name">Valor Events</span>
-                                <span class="pw-role">Developer</span>
-                            </div>
-                        </div>
-                        <div class="pw-card">
-                            <img src="imgs/shotgunraids.webp"
-                                 alt="ShotgunRaids">
-                            <div class="pw-info">
-                                <span class="pw-name">ShotgunRaids</span>
-                                <span class="pw-role">Event development contributor</span>
-                            </div>
-                        </div>
-                        <div class="pw-card">
-                            <img src="imgs/pvphq.webp"
-                                 alt="PvPHQ">
-                            <div class="pw-info">
-                                <span class="pw-name">PvPHQ</span>
-                                <span class="pw-role">Server Moderator</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<main>
+    <section id="home" class="stop" data-stop="station">
+        <div class="column">
+            <img class="avatar" src="img/micah.webp" alt="" width="84" height="84">
+            <p class="status">Freelance commissions currently closed</p>
+            <h1 class="greeting">Hey, I'm Micah</h1>
+            <p class="lead lead-small">16-year-old <em>Computer Science</em> student from Austria. I build <em>plugins</em>,
+                <em>mods</em> and <em>websites</em> for online communities.</p>
+            <p class="links"><a href="#services">What I Offer</a></p>
+            <h2 class="work-title">Past Work</h2>
+            <ul class="work">
+                <li><img src="img/valor-events.webp" alt="" width="38" height="38"><b>Valor Events</b><span>Developer</span></li>
+                <li><img src="img/shotgunraids.webp" alt="" width="38" height="38"><b>ShotgunRaids</b><span>Event development contributor</span></li>
+                <li><img src="img/pvphq.webp" alt="" width="38" height="38"><b>PvPHQ</b><span>Server Moderator</span></li>
+            </ul>
         </div>
     </section>
 
-    <section class="services-section" id="services">
-        <div class="section-heading"><span class="section-index">01</span>
-            <h2>What I Offer</h2></div>
-        <div class="services-grid">
-
-            <div class="service-card scroll-hidden fade-up" style="--card-color: #4CAF50">
-                <i class="fas fa-cube service-icon" aria-hidden="true"></i>
+    <section id="services" class="stop" data-stop="cableway">
+        <div class="column">
+            <div class="section-heading"><span class="section-index">01</span><h2>What I Offer</h2></div>
+            <article class="offer">
                 <h3>Minecraft Plugin</h3>
-                <p>Custom Java plugins for Paper servers, including minigames, economy systems and gameplay mechanics.
-                    Minecraft versions are agreed for each project.</p>
-                <a href="https://github.com/MicahXX/deathBanPlugin" target="_blank" rel="noopener noreferrer"
-                   class="card-link">
-                    <i class="fab fa-github"></i> Example Plugin
-                </a>
-                <div class="service-price">
-                    <span class="price-from">from</span>
-                    <span class="price-amount">€20</span>
-                    <span class="price-note">/ plugin</span>
-                </div>
-            </div>
-
-            <div class="service-card scroll-hidden fade-up" style="--card-color: #9C6ADE">
-                <i class="fas fa-hammer service-icon" aria-hidden="true"></i>
+                <p class="price">from <b>€20</b> / plugin</p>
+                <p>Custom Java plugins for Paper servers, including minigames, economy systems and gameplay mechanics. Minecraft versions are agreed for each project.</p>
+                <p class="links"><a href="https://github.com/MicahXX/deathBanPlugin" target="_blank" rel="noopener noreferrer">Example Plugin</a></p>
+            </article>
+            <article class="offer">
                 <h3>Minecraft Mod</h3>
-                <p>Java/Fabric mods with custom interfaces and API integrations. My HQTiers mod displays player tiers
-                    and rankings from PvPHQ directly in Minecraft.</p>
-                <a href="https://github.com/MicahXX/HQTiers" target="_blank" rel="noopener noreferrer"
-                   class="card-link">
-                    <i class="fab fa-github"></i> Example Mod
-                </a>
-                <div class="service-price">
-                    <span class="price-from">from</span>
-                    <span class="price-amount">€30</span>
-                    <span class="price-note">/ mod</span>
-                </div>
-            </div>
-
-            <div class="service-card scroll-hidden fade-up" style="--card-color: #E34F26">
-                <i class="fas fa-code service-icon" aria-hidden="true"></i>
+                <p class="price">from <b>€30</b> / mod</p>
+                <p>Java/Fabric mods with custom interfaces and API integrations. My HQTiers mod displays player tiers and rankings from PvPHQ directly in Minecraft.</p>
+                <p class="links"><a href="https://github.com/MicahXX/HQTiers" target="_blank" rel="noopener noreferrer">Example Mod</a></p>
+            </article>
+            <article class="offer">
                 <h3>Website</h3>
-                <p>Portfolios, landing pages and community websites built with HTML, CSS and JavaScript, with backend
-                    features such as application workflows when needed.</p>
-                <a href="https://pgnpevents.com/" target="_blank" rel="noopener noreferrer" class="card-link">
-                    Example Website
-                </a>
-                <div class="service-price">
-                    <span class="price-from">from</span>
-                    <span class="price-amount">€200</span>
-                    <span class="price-note">/ site</span>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="notes-section">
-            <div class="note-card">
-                <i class="fas fa-info-circle"></i>
-                <p>
-                    <strong>Prices are starting estimates.</strong> Final cost depends on complexity and scope
-                    and is quoted in EUR. Deliverables and revision rounds are agreed before work begins.
-                    Additional features or changes outside that scope are quoted separately.
-                    Payments via PayPal or Crypto. Not sure if I can build what you need? Just ask!
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="testimonials-section" id="testimonials">
-        <div class="section-heading"><span class="section-index">02</span>
-            <h2>Client Reviews</h2></div>
-        <div class="reviews-grid">
-
-            <article class="review-card scroll-hidden fade-up">
-                <div class="review-inner">
-                    <i class="fas fa-quote-left quote-icon" aria-hidden="true"></i>
-                    <blockquote class="review-text"><p>
-                        “Yeah, sure! I’d give it a 10/10.”
-                    </p></blockquote>
-                    <div class="review-author">
-                        <img class="review-avatar" src="imgs/PGNG_logo.png" alt="" width="44" height="44"
-                             loading="lazy">
-                        <span class="author-role">by <a href="https://www.youtube.com/channel/UCM8U0SpLJtaTreScbY_i2Kw"
-                                                        class="review-link">pgnp</a>
-                                <span>(Owner of <a href="https://discord.gg/vCDdDPaDXv" target="_blank"
-                                                   rel="noopener noreferrer" class="review-link">PGNP Events</a>)
-                                </span>
-                            </span>
-                        <a href="https://pgnpevents.com/" target="_blank" rel="noopener noreferrer"
-                           class="review-link review-project-link">
-                            View website
-                        </a>
-                    </div>
-                </div>
+                <p class="price">from <b>€200</b> / site</p>
+                <p>Portfolios, landing pages and community websites built with HTML, CSS and JavaScript, with backend features such as application workflows when needed.</p>
+                <p class="links"><a href="https://pgnpevents.com/" target="_blank" rel="noopener noreferrer">Example Website</a></p>
             </article>
-
-            <article class="review-card scroll-hidden fade-up">
-                <div class="review-inner">
-                    <i class="fas fa-quote-left quote-icon" aria-hidden="true"></i>
-
-                    <blockquote class="review-text"><p>
-                        “I’d give the website a 10/10. I really liked it.”
-                    </p></blockquote>
-
-                    <div class="review-author">
-                        <img class="review-avatar" src="imgs/valor-events.webp" alt="" width="44" height="44"
-                             loading="lazy">
-                        <span class="author-role">by <a href="https://www.twitch.tv/192mss"
-                                                        class="review-link">192ms</a>
-                                <span>(Former Owner of <a href="https://discord.gg/PuWmYZDvPa" target="_blank"
-                                                          rel="noopener noreferrer" class="review-link">Valor Events</a>)
-                                </span>
-                            </span>
-                    </div>
-                </div>
-            </article>
-
+            <p class="terms"><b>Prices are starting estimates.</b> Final cost depends on complexity and scope and is quoted in
+                EUR. Deliverables and revision rounds are agreed before work begins. Additional features or changes outside
+                that scope are quoted separately. Payments via PayPal or Crypto. Not sure if I can build what you need? Just
+                ask!</p>
         </div>
     </section>
 
-    <section class="contact-section page-ending" id="contact">
-        <div class="ending-content">
-            <p class="eyebrow">Have something in mind?</p>
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="contact-sub">
-                Send me a message and I'll get back to you as soon as possible.
-                You can also add me directly on Discord: <span>micahcode</span>
-            </p>
-            <div class="contact-buttons">
-                <a href="mailto:micahcodegg@gmail.com" class="contact-btn primary">
-                    <i class="fas fa-envelope"></i>
-                    micahcodegg@gmail.com
-                </a>
-            </div>
+    <section id="reviews" class="stop" data-stop="jetty">
+        <div class="column">
+            <div class="section-heading"><span class="section-index">02</span><h2>Client Reviews</h2></div>
+            <blockquote>
+                <p>“Yeah, sure! I’d give it a 10/10.”</p>
+                <footer>by <a href="https://www.youtube.com/channel/UCM8U0SpLJtaTreScbY_i2Kw" target="_blank" rel="noopener noreferrer">pgnp</a> (Owner of <a href="https://discord.gg/vCDdDPaDXv" target="_blank" rel="noopener noreferrer">PGNP Events</a>)</footer>
+            </blockquote>
+            <blockquote>
+                <p>“I’d give the website a 10/10. I really liked it.”</p>
+                <footer>by <a href="https://www.twitch.tv/192mss" target="_blank" rel="noopener noreferrer">192ms</a> (Former Owner of <a href="https://discord.gg/PuWmYZDvPa" target="_blank" rel="noopener noreferrer">Valor Events</a>)</footer>
+            </blockquote>
         </div>
-        <footer class="footer-line"><p>© 2026 micahcode</p><a href="index.html">Back to portfolio</a></footer>
     </section>
 
+    <section id="contact" class="stop" data-stop="peak">
+        <div class="column">
+            <p class="meta">Have something in mind?</p>
+            <h2 class="greeting">Get In Touch</h2>
+            <p>Send me a message and I'll get back to you as soon as possible. You can also add me directly on Discord.</p>
+            <ul class="contacts">
+                <li><a href="mailto:micahcodegg@gmail.com">Email<span>micahcodegg@gmail.com</span></a>
+                    <button type="button" data-copy="micahcodegg@gmail.com">Copy</button></li>
+                <li><div>Discord<span>micahcode</span></div>
+                    <button type="button" data-copy="micahcode">Copy</button></li>
+            </ul>
+            <p class="footer-line"><span>© 2026 micahcode</span><a href="index.html">Back to portfolio</a></p>
+        </div>
+    </section>
 </main>
 
-<script src="js/scrollAnimation.js?v=5.16"></script>
+<nav id="dock" class="dock" aria-label="Services navigation">
+    <a class="dock-home" href="index.html" aria-label="Back to portfolio" title="Back to portfolio">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></svg>
+    </a>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+</nav>
 
-<script src="js/pastWork.js?v=5.24"></script>
+<script>
+    // If the 3D code cannot even load, show the flat page with its pictures instead of an empty background.
+    addEventListener("error", event => {
+        const page = document.documentElement.classList;
+        if ((event.target !== window && event.target.type !== "module") || page.contains("valley-ready") || page.contains("flat")) return;
+        page.add("flat");
+        import("./js/ui/showFlatPage.js?v=16").then(({ showFlatPage }) => showFlatPage(event.message || "a file of this page was blocked or did not load"));
+    }, true);
+</script>
+<script type="module" src="js/main.js?v=16"></script>
 </body>
 </html>

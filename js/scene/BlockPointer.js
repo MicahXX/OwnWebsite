@@ -1,0 +1,45 @@
+import { BoxGeometry, EdgesGeometry, LineBasicMaterial, LineSegments, Raycaster, Vector2 } from "../../vendor/three.bundle.js?v=16";
+
+const REACH = 420;
+
+/** Finds the block or project screen under the pointer and outlines it. */
+export class BlockPointer {
+    #raycaster = new Raycaster();
+    #pointer = new Vector2();
+    #world;
+    #scene;
+
+    constructor(world, scene) {
+        this.#world = world;
+        this.#scene = scene;
+        this.outline = new LineSegments(
+            new EdgesGeometry(new BoxGeometry(1.02, 1.02, 1.02)),
+            new LineBasicMaterial({ color: "#93dce8", fog: false }),
+        );
+        this.outline.visible = false;
+        scene.scene.add(this.outline);
+    }
+
+    /**
+     * @param {number} clientX
+     * @param {number} clientY
+     * @returns {{block: object|null, href: string|null, direction: number[]}}
+     */
+    pick(clientX, clientY) {
+        this.#pointer.set((clientX / innerWidth) * 2 - 1, 1 - (clientY / innerHeight) * 2);
+        this.#raycaster.setFromCamera(this.#pointer, this.#scene.camera);
+        const { origin, direction } = this.#raycaster.ray;
+        const block = this.#world.raycast(origin, direction, REACH);
+        return {
+            block,
+            href: this.#scene.screens.linkAt(this.#raycaster, block?.distance),
+            direction: direction.toArray(),
+        };
+    }
+
+    /** Outlines a picked block, or hides the outline when given nothing. */
+    highlight(block) {
+        this.outline.visible = Boolean(block);
+        if (block) this.outline.position.set(block.x + 0.5, block.y + 0.5, block.z + 0.5);
+    }
+}

@@ -4,356 +4,186 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Micah | Developer &amp; HTL Student</title>
-    <meta name="description"
-          content="Websites, Java plugins and Fabric mods by Micah, an HTL Computer Science student from Austria.">
-    <link rel="icon" type="image/png" href="imgs/moon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-    <link rel="stylesheet" href="css/base.css?v=5.40">
-    <link rel="stylesheet" href="css/style.css?v=5.40">
-    <link rel="stylesheet" href="css/pageEnding.css?v=5.40">
-    <link rel="stylesheet" href="css/mainDock.css?v=5.48">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"
-          integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous"/>
-    <link rel="stylesheet" href="css/carousel.css?v=5.16">
-    <link rel="stylesheet" href="css/projectPreview.css?v=5.36">
-    <link rel="stylesheet" href="css/intro.css?v=5.23">
-    <link rel="stylesheet" href="css/links.css?v=5.15">
-    <noscript>
-        <style>.scroll-hidden {
-            opacity: 1;
-            transform: none;
-            filter: none;
-        }</style>
-    </noscript>
+    <meta name="description" content="Websites, Java plugins and Fabric mods by Micah, an HTL Computer Science student from Austria.">
+    <link rel="canonical" href="https://micahcode.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="micahcode">
+    <meta property="og:title" content="Micah | Developer &amp; HTL Student">
+    <meta property="og:description" content="Websites, Java plugins and Fabric mods by Micah, an HTL Computer Science student from Austria.">
+    <meta property="og:url" content="https://micahcode.com/">
+    <meta property="og:image" content="https://micahcode.com/img/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The name MICAH built from blocks at a mountain lake at night">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0c0c0d">
+    <link rel="icon" type="image/png" href="img/moon.png">
+    <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css?v=16">
+    <link rel="stylesheet" href="css/sections.css?v=16">
+    <link rel="stylesheet" href="css/dock.css?v=16">
+    <link rel="modulepreload" href="vendor/three.bundle.js?v=16">
+    <noscript><style>.picture { display: block !important; }</style></noscript>
 </head>
-<body id="top">
-<script src="js/startingScreen.js?v=5.23"></script>
-<div id="scroll-bar"></div>
-<div class="main-dock">
-    <nav class="site-nav main-nav" aria-label="Main navigation">
-        <a href="#home" aria-label="Home">
-            <span>Home</span>
-        </a>
-        <a href="#about" aria-label="About">
-            <span>About</span>
-        </a>
-        <a href="#experience" aria-label="Experience">
-            <span>Experience</span>
-        </a>
-        <a href="#tools" aria-label="Tools">
-            <span>Tools</span>
-        </a>
-        <a href="#projects" aria-label="Projects">
-            <span>Projects</span>
-        </a>
-        <a href="#socials" aria-label="Socials">
-            <span>Socials</span>
-        </a>
-    </nav>
-</div>
-<main id="main-content">
+<body>
+<canvas id="valley" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
 
-    <section id="home">
-        <div class="home-inner">
-            <div id="home-title-wrapper">
-                <h1>Micah</h1>
-                <div id="subtitle-wrapper">
-            <span id="subtitle-prefix">Developer &amp; HTL student based <span style="white-space: nowrap">in <img src="https://flagcdn.com/at.svg"
-                                                                                 alt="Austria"
-                                                                                 title="Austria" style="width:1.2em;height:0.9em;
-                                                                       object-fit:cover;border-radius:2px;vertical-align:middle;
-                                                                       display:inline-block;"></span></span>
-                </div>
-                <div class="home-cta-row">
-                    <a href="hire.html" class="btn-primary">My services</a>
-                    <a href="#projects" class="btn-ghost">View my projects</a>
-                </div>
-            </div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="orb">
-                    <div class="orb-spin">
-                        <span class="orb-meridian"></span><span class="orb-meridian"></span>
-                        <span class="orb-meridian"></span><span class="orb-meridian"></span>
-                    </div>
-                    <span class="orb-ring orb-latitude"></span>
-                    <span class="orb-ring orb-latitude orb-latitude--wide"></span>
-                    <span class="orb-ring orb-ring--accent"></span>
-                </div>
-                <div class="orb-moon">
-                    <div class="orb">
-                        <div class="orb-spin">
-                            <span class="orb-meridian"></span><span class="orb-meridian"></span>
-                            <span class="orb-meridian"></span><span class="orb-meridian"></span>
-                        </div>
-                        <span class="orb-ring orb-latitude"></span>
-                        <span class="orb-ring orb-latitude orb-latitude--wide"></span>
-                    </div>
-                </div>
-                <svg class="art-symbol" viewBox="0 0 80 48" fill="none" stroke="currentColor"
-                     stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                    <path d="M25 12 11 24 25 36M55 12 69 24 55 36M45 7 35 41"/>
-                </svg>
-                <span class="art-coordinate">JAVA / FABRIC / WEB</span>
-            </div>
-            <div class="hero-footer">
-                <span>Websites · Minecraft mods · Java plugins</span>
-                <a href="#about">About </a>
+<main>
+    <section id="home" class="stop" data-stop="lake">
+        <div class="intro">
+            <h1>Micah</h1>
+            <p>Developer &amp; HTL student based <span class="nowrap">in <span class="flag" role="img" aria-label="Austria"></span></span></p>
+            <div class="actions">
+                <a class="btn-primary" href="hire.html">My services</a>
+                <a class="btn-ghost" href="#projects">View my projects</a>
             </div>
         </div>
     </section>
 
-    <section id="about">
-        <div class="section-content">
-            <div class="section-heading"><span class="section-index">01</span>
-                <h2>About</h2></div>
-
-            <div class="about-copy">
-                <div class="scroll-hidden fade-right about-card">
-                    <p>
-                        Hey! I'm a 16-year-old <span class="highlight">Computer Science</span> student
-                        from Austria, studying at an HTL (Higher Technical School).
-                        I build <span class="highlight">websites</span>, <span class="highlight">Minecraft mods</span>
-                        and
-                        <span class="highlight">Java plugins</span> for online communities. I also manage servers,
-                        collaborate with event teams and enjoy learning new technologies through hands-on projects.
-                    </p>
-                </div>
-
-                <div class="scroll-hidden fade-left about-card">
-                    <p>
-                        Want to see what I can build? Explore my <span class="highlight">development services</span>
-                        and past client work.
-                        <a href="hire.html" class="contact-link">
-                            <span class="golden">Take a look!</span>
-                        </a>
-                    </p>
-                </div>
-            </div>
+    <section id="about" class="stop" data-stop="village">
+        <div class="column">
+            <div class="section-heading"><span class="section-index">01</span><h2>About</h2></div>
+            <p class="lead">Hey! I'm a 16-year-old <em>Computer Science</em> student from Austria, studying at an HTL (Higher
+                Technical School). I build <em>websites</em>, <em>Minecraft mods</em> and <em>Java plugins</em> for online
+                communities. I also manage servers, collaborate with event teams and enjoy learning new technologies through
+                hands-on projects.</p>
+            <p class="aside">Want to see what I can build? Explore my development services and past client work.
+                <a href="hire.html">Take a look!</a></p>
         </div>
     </section>
 
-    <section id="experience">
-        <div class="section-content">
-            <div class="section-heading"><span class="section-index">02</span>
-                <h2>Development &amp; Community Experience</h2></div>
-            <div class="exp-grid" id="expGrid">
-            </div>
+    <section id="experience" class="stop" data-stop="cabin">
+        <div class="column">
+            <div class="section-heading"><span class="section-index">02</span><h2>Development &amp; Community Experience</h2></div>
+            <article class="entry">
+                <img src="img/valor-events.webp" alt="" width="38" height="38">
+                <div>
+                    <h3>Valor Events</h3>
+                    <p class="meta">Head Developer<span>2025 – now</span></p>
+                    <p>I develop Java plugins and manage the Minecraft servers. My work uses Java and other tools.</p>
+                    <ul class="tags"><li>Server Management</li><li>Java</li><li>Spring Boot</li><li>MySQL</li><li>HTML/CSS/JS</li></ul>
+                    <p class="links"><a href="https://discord.gg/hw3X2ZP5K8" target="_blank" rel="noopener noreferrer">Discord</a></p>
+                </div>
+            </article>
+            <article class="entry">
+                <img src="img/pvphq.webp" alt="" width="38" height="38">
+                <div>
+                    <h3>PvPHQ</h3>
+                    <p class="meta">Server Moderator<span>2026 – now</span></p>
+                    <p>I handle support tickets and moderation reports as part of the moderation team. I also developed HQTiers, a Java/Fabric mod that displays PvPHQ player rankings.</p>
+                    <ul class="tags"><li>Moderation</li><li>Java</li></ul>
+                    <p class="links"><a href="https://discord.gg/pvphq" target="_blank" rel="noopener noreferrer">Discord</a> <a href="https://modrinth.com/mod/hqtiers" target="_blank" rel="noopener noreferrer">HQTiers</a></p>
+                </div>
+            </article>
+            <article class="entry">
+                <img src="img/shotgunraids.webp" alt="" width="38" height="38">
+                <div>
+                    <h3>ShotgunRaids</h3>
+                    <p class="meta">Event Contributor<span>2026 – now</span></p>
+                    <p>I contributed to development for ShotgunRaids 1,000-player COUNTRIES Civilization event, working with the event team.</p>
+                    <ul class="tags"><li>Server Management</li><li>Java</li></ul>
+                    <p class="links"><a href="https://discord.gg/shot" target="_blank" rel="noopener noreferrer">Discord</a></p>
+                </div>
+            </article>
         </div>
     </section>
 
-    <section id="tools">
-        <div class="section-content">
-            <div class="section-heading"><span class="section-index">03</span>
-                <h2>Tools &amp; Technologies</h2></div>
-            <div class="tools-wrapper scroll-hidden fade-up">
-                <div class="tool-badge" data-color="#ff8c00"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="">JAVA
-                </div>
-                <div class="tool-badge" data-color="#239120"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="">C#
-                </div>
-                <div class="tool-badge" data-color="#E34F26"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="">HTML
-                </div>
-                <div class="tool-badge" data-color="#1572B6"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="">CSS
-                </div>
-                <div class="tool-badge" data-color="#F7DF1E"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                        alt="">JS
-                </div>
-                <div class="tool-badge" data-color="#F05032"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">GIT
-                </div>
-                <div class="tool-badge" data-color="#4479A1"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">MYSQL
-                </div>
-                <div class="tool-badge" data-color="#4169E1"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-                        alt="PostgreSQL">POSTGRESQL
-                </div>
-                <div class="tool-badge" data-color="#00ADD8"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
-                        alt="Docker">DOCKER
-                </div>
-                <div class="tool-badge" data-color="#000000"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg" alt="">INTELLIJ
-                </div>
-                <div class="tool-badge" data-color="#FF3350"><img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rider/rider-original.svg" alt="">RIDER
-                </div>
-                <div class="tool-badge" data-color="#21D789"><img src="imgs/webstorm.svg" alt="">WEBSTORM</div>
-            </div>
+    <section id="tools" class="stop" data-stop="workshop">
+        <div class="column">
+            <div class="section-heading"><span class="section-index">03</span><h2>Tools &amp; Technologies</h2></div>
+            <ul class="tools">
+            <li><img src="img/tools/java.svg" alt="" width="30" height="30">Java</li>
+            <li><img src="img/tools/csharp.svg" alt="" width="30" height="30">C#</li>
+            <li><img src="img/tools/html5.svg" alt="" width="30" height="30">HTML</li>
+            <li><img src="img/tools/css3.svg" alt="" width="30" height="30">CSS</li>
+            <li><img src="img/tools/javascript.svg" alt="" width="30" height="30">JS</li>
+            <li><img src="img/tools/git.svg" alt="" width="30" height="30">Git</li>
+            <li><img src="img/tools/mysql.svg" alt="" width="30" height="30">MySQL</li>
+            <li><img src="img/tools/postgresql.svg" alt="" width="30" height="30">PostgreSQL</li>
+            <li><img src="img/tools/docker.svg" alt="" width="30" height="30">Docker</li>
+            <li><img src="img/tools/intellij.svg" alt="" width="30" height="30">IntelliJ</li>
+            <li><img src="img/tools/rider.svg" alt="" width="30" height="30">Rider</li>
+            <li><img src="img/tools/webstorm.svg" alt="" width="30" height="30">WebStorm</li>
+            </ul>
         </div>
     </section>
 
-    <section id="projects">
-        <div class="section-content">
-            <div class="section-heading"><span class="section-index">04</span>
-                <h2>Projects</h2></div>
+    <div id="projects" class="projects">
+        <section class="stop" data-stop="pgnp" aria-labelledby="project-pgnp">
+            <article class="column project">
+                <div class="section-heading"><span class="section-index">04</span><h2>Projects</h2></div>
+                <img class="picture" src="img/pgnp.webp" alt="PGNP Events website preview" loading="lazy" width="1600" height="900">
+                <h3 id="project-pgnp">PGNP Events</h3>
+                <p class="meta">Website: HTML / CSS / JavaScript / PostgreSQL</p>
+                <p>I built a community website for PGNP Events with a three-stage application workflow and a game leaderboard.</p>
+                <p class="links"><a href="https://pgnpevents.com/" target="_blank" rel="noopener noreferrer">View the Website</a></p>
+            </article>
+        </section>
+        <section class="stop" data-stop="hqtiers" aria-labelledby="project-hqtiers">
+            <article class="column project">
+                <div class="section-heading"><span class="section-index">04</span><p>Projects</p></div>
+                <img class="picture" src="img/hqtiers.webp" alt="HQTiers showing a player's tier in Minecraft" loading="lazy" width="1600" height="882">
+                <h3 id="project-hqtiers">HQTiers</h3>
+                <p class="meta">Fabric Mod: Java</p>
+                <p>I developed a mod that brings PvPHQ tiers and rankings into Minecraft through nametags and in-game interfaces.</p>
+                <p class="links"><a href="https://modrinth.com/mod/hqtiers" target="_blank" rel="noopener noreferrer">View on Modrinth</a> <a href="https://github.com/MicahXX/HQTiers" target="_blank" rel="noopener noreferrer">Source code</a></p>
+            </article>
+        </section>
+        <section class="stop" data-stop="stressbots" aria-labelledby="project-stressbots">
+            <article class="column project">
+                <div class="section-heading"><span class="section-index">04</span><p>Projects</p></div>
+                <img class="picture" src="img/stressbots.webp" alt="Better StressBots fake players in Minecraft" loading="lazy" width="1600" height="898">
+                <h3 id="project-stressbots">Better StressBots</h3>
+                <p class="meta">Paper Plugin: Java</p>
+                <p>A Java plugin that creates server-side fake players for load testing and recording cinematic scenes.</p>
+                <p class="links"><a href="https://modrinth.com/plugin/betterstressbots" target="_blank" rel="noopener noreferrer">View on Modrinth</a></p>
+            </article>
+        </section>
+        <section class="stop" data-stop="deathban" aria-labelledby="project-deathban">
+            <article class="column project">
+                <div class="section-heading"><span class="section-index">04</span><p>Projects</p></div>
+                <img class="picture" src="img/deathban.webp" alt="DeathBanPlugin configuration options" loading="lazy" width="1600" height="734">
+                <h3 id="project-deathban">DeathBanPlugin</h3>
+                <p class="meta">Paper Plugin: Java</p>
+                <p>A very configurable and easy to use death ban plugin</p>
+                <p class="links"><a href="https://modrinth.com/plugin/deathbanplugin" target="_blank" rel="noopener noreferrer">View on Modrinth</a> <a href="https://github.com/MicahXX/deathBanPlugin" target="_blank" rel="noopener noreferrer">Source code</a></p>
+            </article>
+        </section>
+    </div>
 
-            <div id="project-carousel" class="carousel scroll-hidden fade-right" aria-label="My projects">
-                <div class="carousel-track">
-                    <ul class="carousel-list">
-
-                        <li class="carousel-slide">
-                            <div class="project-visual"><span class="project-number">PROJECT / 01</span><img
-                                    class="bg bg--full" loading="lazy" src="imgs/pgnp-preview.png" width="1920"
-                                    height="1080" alt="PGNP Events website preview"></div>
-                            <div class="overlay">
-                                <div class="project-tag">Website · HTML / CSS / JavaScript / PostgreSQL</div>
-                                <img class="icon" src="imgs/PGNG_logo.png" alt="PGNP Icon">
-                                <h3>PGNP Events</h3>
-                                <p>I built a community website for PGNP Events with a three-stage application workflow
-                                    and a game leaderboard.</p>
-                                <div class="overlay-actions">
-                                    <a href="https://pgnpevents.com/" target="_blank" rel="noopener noreferrer">View the
-                                        Website</a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="carousel-slide">
-                            <div class="project-visual"><span class="project-number">PROJECT / 02</span><img
-                                    class="bg bg--full" loading="lazy" src="imgs/hqtiers.png" width="1913" height="1073"
-                                    alt="HQTiers player statistics and ranking history graph"></div>
-                            <div class="overlay">
-                                <div class="project-tag">Fabric Mod · Java</div>
-                                <img class="icon" src="imgs/hqtiers-icon.webp" alt="HQTiers Icon">
-                                <h3>HQTiers</h3>
-                                <p>I developed a mod that brings PvPHQ tiers and rankings into Minecraft through
-                                    nametags and in-game interfaces.</p>
-                                <div class="overlay-actions">
-                                    <a href="https://modrinth.com/mod/hqtiers" target="_blank" rel="noopener noreferrer"
-                                       class="modrinth-link">
-                                        <svg class="modrinth-icon" xmlns="http://www.w3.org/2000/svg"
-                                             fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"
-                                             clip-rule="evenodd"
-                                             viewBox="0 0 600 593" width="16" height="16" aria-hidden="true">
-                                            <path fill="#1bd96a" d="m29 424.4 188.2-112.95-17.15-45.48 53.75-55.21 67.93-14.64 19.67 24.21-31.32 31.72-27.3 8.6-19.52 20.05 9.56 26.6 19.4 20.6 27.36-7.28
-                                         19.47-21.38 42.51-13.47 12.67 28.5-43.87 53.78-73.5 23.27-32.97-36.7L55.06 467.94C46.1 456.41 35.67 440.08 29 424.4Zm543.03-230.25-149.5 40.32c8.24 21.92 10.95
-                                          34.8 13.23 49l149.23-40.26c-2.38-15.94-6.65-32.17-12.96-49.06Z"/>
-                                            <path fill="#1bd96a" d="M51.28 316.13c10.59 125 115.54 223.3 243.27 223.3 96.51 0 180.02-56.12 219.63-137.46l48.61 16.83c-46.78 101.34-149.35 171.75-268.24
-                                         171.75C138.6 590.55 10.71 469.38 0 316.13h51.28ZM.78 265.24C15.86 116.36 141.73 0 294.56 0c162.97 0 295.28 132.31 295.28 295.28 0 26.14-3.4 51.49-9.8 75.63l-48.48-16.78a244.28
-                                          244.28 0 0 0 7.15-58.85c0-134.75-109.4-244.15-244.15-244.15-124.58 0-227.49 93.5-242.32 214.11H.8Z"/>
-                                            <path fill="#1bd96a" d="M293.77 153.17c-78.49.07-142.2 63.83-142.2 142.34 0 78.56 63.79 142.34 142.35 142.34 3.98 0 7.93-.16 11.83-.49l14.22 49.76a194.65 194.65 0 0 1-26.05
-                                         1.74c-106.72 0-193.36-86.64-193.36-193.35 0-106.72 86.64-193.35 193.36-193.35 2.64 0 5.28.05 7.9.16l-8.05 50.85Zm58.2-42.13c78.39 24.67 135.3 97.98 135.3 184.47 0 80.07-48.77
-                                          148.83-118.2 178.18l-14.17-49.55c48.08-22.85 81.36-71.89 81.36-128.63 0-60.99-38.44-113.07-92.39-133.32l8.1-51.15Z"/>
-                                        </svg>
-                                        View on Modrinth
-                                    </a>
-                                    <a href="https://github.com/MicahXX/HQTiers" target="_blank"
-                                       rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Source
-                                        code</a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="carousel-slide">
-                            <div class="project-visual"><span class="project-number">PROJECT / 03</span><img
-                                    class="bg bg--full" loading="lazy" src="imgs/stressbots-preview.png" width="1916"
-                                    height="1075" alt="Better StressBots fake players in Minecraft"></div>
-                            <div class="overlay">
-                                <div class="project-tag">Paper Plugin · Java</div>
-                                <img class="icon" src="imgs/stressbots-icon.png" alt="Better StressBots icon">
-                                <h3>Better StressBots</h3>
-                                <p>A Java plugin that creates server-side fake players for load testing and recording
-                                    cinematic scenes.</p>
-                                <div class="overlay-actions">
-                                    <a href="https://modrinth.com/plugin/betterstressbots" target="_blank"
-                                       rel="noopener noreferrer" class="modrinth-link">
-                                        <svg class="modrinth-icon" xmlns="http://www.w3.org/2000/svg"
-                                             fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"
-                                             clip-rule="evenodd"
-                                             viewBox="0 0 600 593" width="16" height="16" aria-hidden="true">
-                                            <path fill="#1bd96a" d="m29 424.4 188.2-112.95-17.15-45.48 53.75-55.21 67.93-14.64 19.67 24.21-31.32 31.72-27.3 8.6-19.52 20.05 9.56 26.6 19.4 20.6 27.36-7.28
-                                         19.47-21.38 42.51-13.47 12.67 28.5-43.87 53.78-73.5 23.27-32.97-36.7L55.06 467.94C46.1 456.41 35.67 440.08 29 424.4Zm543.03-230.25-149.5 40.32c8.24 21.92 10.95
-                                          34.8 13.23 49l149.23-40.26c-2.38-15.94-6.65-32.17-12.96-49.06Z"/>
-                                            <path fill="#1bd96a" d="M51.28 316.13c10.59 125 115.54 223.3 243.27 223.3 96.51 0 180.02-56.12 219.63-137.46l48.61 16.83c-46.78 101.34-149.35 171.75-268.24
-                                         171.75C138.6 590.55 10.71 469.38 0 316.13h51.28ZM.78 265.24C15.86 116.36 141.73 0 294.56 0c162.97 0 295.28 132.31 295.28 295.28 0 26.14-3.4 51.49-9.8 75.63l-48.48-16.78a244.28
-                                          244.28 0 0 0 7.15-58.85c0-134.75-109.4-244.15-244.15-244.15-124.58 0-227.49 93.5-242.32 214.11H.8Z"/>
-                                            <path fill="#1bd96a" d="M293.77 153.17c-78.49.07-142.2 63.83-142.2 142.34 0 78.56 63.79 142.34 142.35 142.34 3.98 0 7.93-.16 11.83-.49l14.22 49.76a194.65 194.65 0 0 1-26.05
-                                         1.74c-106.72 0-193.36-86.64-193.36-193.35 0-106.72 86.64-193.35 193.36-193.35 2.64 0 5.28.05 7.9.16l-8.05 50.85Zm58.2-42.13c78.39 24.67 135.3 97.98 135.3 184.47 0 80.07-48.77
-                                          148.83-118.2 178.18l-14.17-49.55c48.08-22.85 81.36-71.89 81.36-128.63 0-60.99-38.44-113.07-92.39-133.32l8.1-51.15Z"/>
-                                        </svg>
-                                        View on Modrinth
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="carousel-slide">
-                            <div class="project-visual"><span class="project-number">PROJECT / 04</span><img
-                                    class="bg bg--full" loading="lazy" src="imgs/deathban-preview.png" width="1068"
-                                    height="490" alt="DeathBanPlugin configuration options"></div>
-                            <div class="overlay">
-                                <div class="project-tag">Paper Plugin · Java</div>
-                                <img class="icon" src="imgs/deathban-icon.png" alt="DeathBanPlugin icon">
-                                <h3>DeathBanPlugin</h3>
-                                <p>A very configurable and easy to use death ban plugin</p>
-                                <div class="overlay-actions">
-                                    <a href="https://modrinth.com/plugin/deathbanplugin" target="_blank"
-                                       rel="noopener noreferrer" class="modrinth-link">
-                                        <svg class="modrinth-icon" xmlns="http://www.w3.org/2000/svg"
-                                             fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"
-                                             clip-rule="evenodd"
-                                             viewBox="0 0 600 593" width="16" height="16" aria-hidden="true">
-                                            <path fill="#1bd96a" d="m29 424.4 188.2-112.95-17.15-45.48 53.75-55.21 67.93-14.64 19.67 24.21-31.32 31.72-27.3 8.6-19.52 20.05 9.56 26.6 19.4 20.6 27.36-7.28
-                                         19.47-21.38 42.51-13.47 12.67 28.5-43.87 53.78-73.5 23.27-32.97-36.7L55.06 467.94C46.1 456.41 35.67 440.08 29 424.4Zm543.03-230.25-149.5 40.32c8.24 21.92 10.95
-                                          34.8 13.23 49l149.23-40.26c-2.38-15.94-6.65-32.17-12.96-49.06Z"/>
-                                            <path fill="#1bd96a" d="M51.28 316.13c10.59 125 115.54 223.3 243.27 223.3 96.51 0 180.02-56.12 219.63-137.46l48.61 16.83c-46.78 101.34-149.35 171.75-268.24
-                                         171.75C138.6 590.55 10.71 469.38 0 316.13h51.28ZM.78 265.24C15.86 116.36 141.73 0 294.56 0c162.97 0 295.28 132.31 295.28 295.28 0 26.14-3.4 51.49-9.8 75.63l-48.48-16.78a244.28
-                                          244.28 0 0 0 7.15-58.85c0-134.75-109.4-244.15-244.15-244.15-124.58 0-227.49 93.5-242.32 214.11H.8Z"/>
-                                            <path fill="#1bd96a" d="M293.77 153.17c-78.49.07-142.2 63.83-142.2 142.34 0 78.56 63.79 142.34 142.35 142.34 3.98 0 7.93-.16 11.83-.49l14.22 49.76a194.65 194.65 0 0 1-26.05
-                                         1.74c-106.72 0-193.36-86.64-193.36-193.35 0-106.72 86.64-193.35 193.36-193.35 2.64 0 5.28.05 7.9.16l-8.05 50.85Zm58.2-42.13c78.39 24.67 135.3 97.98 135.3 184.47 0 80.07-48.77
-                                          148.83-118.2 178.18l-14.17-49.55c48.08-22.85 81.36-71.89 81.36-128.63 0-60.99-38.44-113.07-92.39-133.32l8.1-51.15Z"/>
-                                        </svg>
-                                        View on Modrinth
-                                    </a>
-                                    <a href="https://github.com/MicahXX/deathBanPlugin" target="_blank"
-                                       rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Source
-                                        code</a>
-                                </div>
-                            </div>
-                        </li>
-
-                    </ul>
-                </div>
-
-            </div>
+    <section id="socials" class="stop" data-stop="summit">
+        <div class="column">
+            <h2 class="big-title">Socials</h2>
+            <ul class="contacts">
+                <li><a href="https://github.com/MicahXX" target="_blank" rel="noopener noreferrer">GitHub<span>MicahXX</span></a></li>
+                <li><a href="mailto:micahcodegg@gmail.com">Email<span>micahcodegg@gmail.com</span></a>
+                    <button type="button" data-copy="micahcodegg@gmail.com">Copy</button></li>
+                <li><a href="https://ko-fi.com/micahcode" target="_blank" rel="noopener noreferrer">Ko-fi<span>micahcode</span></a></li>
+            </ul>
+            <p class="footer-line"><span>Made with 💙 by Micah</span><span>© 2026 micahcode. All rights reserved.</span></p>
         </div>
     </section>
-
-    <section id="socials">
-        <div class="socials-inner page-ending">
-            <div class="ending-content">
-                <div class="socials-top"><h2 class="socials-title scroll-hidden fade-up">SOCIALS</h2></div>
-                <div class="myLinks scroll-hidden zoom-in">
-                    <a class="social-card github" aria-label="GitHub" href="https://github.com/MicahXX" target="_blank"
-                       rel="noopener noreferrer"><i class="fab fa-github icon"
-                                                    aria-hidden="true"></i><span>GitHub</span></a>
-                    <a class="social-card email" aria-label="Email" href="mailto:micahcodegg@gmail.com"><i
-                            class="fas fa-envelope icon" aria-hidden="true"></i><span>Email</span></a>
-                    <a class="social-card kofi" aria-label="Ko-fi" href="https://ko-fi.com/micahcode" target="_blank"
-                       rel="noopener noreferrer"><i class="fas fa-mug-hot icon"
-                                                    aria-hidden="true"></i><span>Ko-fi</span></a>
-                </div>
-            </div>
-            <div id="copyright" class="footer-line">
-                <p class="made-with-love">Made with 💙 by Micah</p>
-                <h2><span class="gray">© 2026 micahcode. All rights reserved.</span></h2>
-            </div>
-        </div>
-    </section>
-
 </main>
 
-<script src="js/scrollAnimation.js?v=5.16"></script>
-<script src="js/scrollBar.js?v=1.2"></script>
-<script src="js/projectData.js?v=5.6"></script>
-<script src="js/carousel.js?v=5.6"></script>
-<script src="js/projectPreview.js?v=5.36"></script>
-<script src="js/globe.js?v=5.18"></script>
+<nav id="dock" class="dock" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience"><span class="long">Experience</span><span class="short">Work</span></a>
+    <a href="#tools">Tools</a>
+    <a href="#projects">Projects</a>
+    <a href="#socials">Socials</a>
+</nav>
+
+<script>
+    // If the 3D code cannot even load, show the flat page with its pictures instead of an empty background.
+    addEventListener("error", event => {
+        const page = document.documentElement.classList;
+        if ((event.target !== window && event.target.type !== "module") || page.contains("valley-ready") || page.contains("flat")) return;
+        page.add("flat");
+        import("./js/ui/showFlatPage.js?v=16").then(({ showFlatPage }) => showFlatPage(event.message || "a file of this page was blocked or did not load"));
+    }, true);
+</script>
+<script type="module" src="js/main.js?v=16"></script>
 </body>
 </html>
