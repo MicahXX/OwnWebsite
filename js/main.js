@@ -1,17 +1,17 @@
-import { BlockEditor } from "./scene/BlockEditor.js?v=17";
-import { BlockPointer } from "./scene/BlockPointer.js?v=17";
-import { ValleyScene } from "./scene/ValleyScene.js?v=17";
-import { Flights } from "./ui/Flights.js?v=17";
-import { FrameMonitor } from "./ui/FrameMonitor.js?v=17";
-import { loadingScreen } from "./ui/loadingScreen.js?v=17";
-import { Navigation } from "./ui/Navigation.js?v=17";
-import { rememberOpening, wasOpeningSeen } from "./ui/openingSeen.js?v=17";
-import { PointerInput } from "./ui/PointerInput.js?v=17";
-import { ScrollRide } from "./ui/ScrollRide.js?v=17";
-import { setupCopyButtons } from "./ui/setupCopyButtons.js?v=17";
-import { showFlatPage } from "./ui/showFlatPage.js?v=17";
-import { TextShade } from "./ui/TextShade.js?v=17";
-import { createValley } from "./world/createValley.js?v=17";
+import { BlockEditor } from "./scene/BlockEditor.js?v=18";
+import { BlockPointer } from "./scene/BlockPointer.js?v=18";
+import { ValleyScene } from "./scene/ValleyScene.js?v=18";
+import { Flights } from "./ui/Flights.js?v=18";
+import { FrameMonitor } from "./ui/FrameMonitor.js?v=18";
+import { loadingScreen } from "./ui/loadingScreen.js?v=18";
+import { Navigation } from "./ui/Navigation.js?v=18";
+import { rememberOpening, wasOpeningSeen } from "./ui/openingSeen.js?v=18";
+import { PointerInput } from "./ui/PointerInput.js?v=18";
+import { ScrollRide } from "./ui/ScrollRide.js?v=18";
+import { setupCopyButtons } from "./ui/setupCopyButtons.js?v=18";
+import { showFlatPage } from "./ui/showFlatPage.js?v=18";
+import { startPosition } from "./ui/startPosition.js?v=18";
+import { createValley } from "./world/createValley.js?v=18";
 
 /** Longest step for flying blocks; bigger steps would push them through the ground. */
 const MAX_FRAME_SECONDS = 1 / 20;
@@ -30,6 +30,7 @@ const canvas = document.getElementById("valley");
 const stops = [...document.querySelectorAll("[data-stop]")];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+startPosition();
 const navigation = new Navigation(document.getElementById("dock"), stops);
 const ride = new ScrollRide(stops, { calm });
 setupCopyButtons();
@@ -44,7 +45,6 @@ function updateShade() {
 
 addEventListener("scroll", updateShade, { passive: true });
 updateShade();
-new TextShade(document.querySelector(".shade .veil"), [...document.querySelectorAll(".column")]);
 
 async function startValley() {
     await report(0.5);

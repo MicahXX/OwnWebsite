@@ -1,5 +1,5 @@
-import { CircleGeometry, Color, Reflector, ShaderMaterial, Vector3 } from "../../vendor/three.bundle.js?v=17";
-import { LAKE, WATER_LEVEL } from "../world/layout.js?v=17";
+import { CircleGeometry, Color, Reflector, ShaderMaterial, Vector3 } from "../../vendor/three.bundle.js?v=18";
+import { LAKE, WATER_LEVEL } from "../world/layout.js?v=18";
 
 /** Lake surface with a live mirror image, broken up by small waves. */
 export class Lake {

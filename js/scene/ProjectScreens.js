@@ -1,5 +1,5 @@
-import { Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from "../../vendor/three.bundle.js?v=17";
-import { SCREENS } from "../world/layout.js?v=17";
+import { Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from "../../vendor/three.bundle.js?v=18";
+import { SCREENS } from "../world/layout.js?v=18";
 
 /** Remaining brightness of a screen that is switched off. */
 const OFF = 0.015;

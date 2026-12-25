@@ -1,4 +1,4 @@
-import { Color, Vector3 } from "../../vendor/three.bundle.js?v=17";
+import { Color, Vector3 } from "../../vendor/three.bundle.js?v=18";
 
 /**
  * @typedef {object} Mood light and weather at a stop

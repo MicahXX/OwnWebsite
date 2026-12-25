@@ -28,18 +28,17 @@ export class Flights {
             const section = link && document.getElementById(link.hash.slice(1));
             if (!section) return;
             event.preventDefault();
-            this.#go(section, link.hash);
+            this.#go(section);
         });
     }
 
-    #go(section, hash) {
+    #go(section) {
         this.#timers.forEach(clearTimeout);
         const stop = this.#stops.findIndex(element => section.contains(element));
         this.pending = stop;
         document.documentElement.classList.add("flying");
         this.#timers = [setTimeout(() => {
             section.scrollIntoView({ behavior: "instant", block: "start" });
-            history.pushState(null, "", hash);
             this.#ride.jump();
             this.pending = null;
             const seconds = this.#journey.depart(stop);

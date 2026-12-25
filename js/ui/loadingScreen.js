@@ -1,4 +1,4 @@
-import { WORDMARK } from "../world/wordmark.js?v=17";
+import { WORDMARK } from "../world/wordmark.js?v=18";
 
 const LETTER_STARTS = [0, 29, 36, 58, 80];
 /** Rows of the wordmark that land together as one piece. */

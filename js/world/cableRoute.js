@@ -1,4 +1,4 @@
-import { STATIONS } from "./layout.js?v=17";
+import { STATIONS } from "./layout.js?v=18";
 
 /** Positions along the route (0 = valley, 1 = summit) where pylons hold the cable. */
 const PYLON_STOPS = [0.3, 0.62];

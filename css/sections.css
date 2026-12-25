@@ -503,6 +503,12 @@ blockquote a:hover {
 @media (max-width: 760px), (max-aspect-ratio: 19/20) {
     .stop {
         align-items: end;
+        margin-bottom: 50vh;
+        padding-top: 30svh;
+    }
+
+    /* Projects are about their picture, so it gets more room. */
+    .stop:has(> .project) {
         padding-top: 42svh;
     }
 
@@ -514,11 +520,57 @@ blockquote a:hover {
     }
 
     .column {
-        width: min(37rem, 100%);
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        padding-right: max(0px, 100% - 37rem);
+    }
+
+    /* Dark ground that moves with the text, so the scenery never shows through the words. */
+    .column::before {
+        --fade: 5.5rem;
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: calc(-1 * var(--fade)) calc(-1 * var(--gutter)) calc(-1 * var(--dock-space) - var(--fade));
+        background: linear-gradient(#0c0c0d00, #0c0c0dd9 calc(var(--fade) * 0.6), var(--background) var(--fade), var(--background) calc(100% - var(--fade)), #0c0c0d00);
     }
 
     .section-heading {
-        margin-bottom: 1.4rem;
+        gap: 0.9rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .section-heading > :last-child {
+        font-size: clamp(1.75rem, 7.6vw, 2.6rem);
+    }
+
+    /* The dock already says "Projects"; one heading for all four is enough. */
+    .stop + .stop > .project .section-heading {
+        display: none;
+    }
+
+    .lead {
+        font-size: clamp(1.1rem, 4.7vw, 1.5rem);
+        letter-spacing: -0.02em;
+    }
+
+    .aside, .entry p:not(.meta), .offer > p:not(.price), .project > p:not(.meta) {
+        color: #dcdce0;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .meta, .offer .price, .links a, .terms, .work span, blockquote footer {
+        font-size: 0.9375rem;
+    }
+
+    .meta, .tags li, .tools li, .terms, .contacts span, blockquote footer {
+        color: #b9b9bf;
+    }
+
+    .project h3 {
+        font-size: 2rem;
     }
 
     .tools li {

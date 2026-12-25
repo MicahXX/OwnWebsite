@@ -1,5 +1,5 @@
-import { Vector3 } from "../../vendor/three.bundle.js?v=17";
-import { HUT, SCREENS, STATIONS, SUMMIT } from "../world/layout.js?v=17";
+import { Vector3 } from "../../vendor/three.bundle.js?v=18";
+import { HUT, SCREENS, STATIONS, SUMMIT } from "../world/layout.js?v=18";
 
 /**
  * @typedef {object} Framing
@@ -30,7 +30,8 @@ import { HUT, SCREENS, STATIONS, SUMMIT } from "../world/layout.js?v=17";
 export function createStops(terrain, cableCar) {
     const { sites } = terrain;
     // Every section uses the same split: text in the left column, the valley on the right.
-    const tall = fill => ({ fill, anchor: [0, 0.52] });
+    // In portrait the text lies below; the longer it is, the higher the subject has to sit.
+    const tall = (fill, height = 0.52) => ({ fill, anchor: [0, height] });
     const station = new Vector3(STATIONS.summit.x, sites.summitStation + 6, STATIONS.summit.z);
     const summit = new Vector3(SUMMIT.x + 0.5, sites.summit + 11, SUMMIT.z);
     const screenStops = Object.fromEntries(SCREENS.map((screen, i) => [screen.name, {
@@ -49,31 +50,31 @@ export function createStops(terrain, cableCar) {
         },
         village: {
             target: new Vector3(34, 18, 110), yaw: 38, pitch: 17, span: 44, ride: 0.12,
-            wide: { fill: 0.52, anchor: [0.45, 0] }, tall: tall(0.95),
+            wide: { fill: 0.52, anchor: [0.45, 0] }, tall: tall(0.9, 0.66),
         },
         cabin: {
             target: cableCar.positionAt(0.24), yaw: 62, pitch: 14, span: 9, ride: 0.24,
-            wide: { fill: 0.22, anchor: [0.5, 0.1] }, tall: tall(0.4),
+            wide: { fill: 0.22, anchor: [0.5, 0.1] }, tall: tall(0.32, 0.68),
         },
         workshop: {
             target: new Vector3(HUT.x, sites.hut + 5, HUT.z), yaw: 24, pitch: 9, span: 20, ride: 0.64,
-            wide: { fill: 0.4, anchor: [0.45, 0] }, tall: tall(0.75),
+            wide: { fill: 0.4, anchor: [0.45, 0] }, tall: tall(0.62, 0.62),
         },
         ...screenStops,
         summit: {
             // Low behind the cross, looking out over the clouds and the storm.
             target: summit, yaw: 112, pitch: 3, span: 15, ride: 1, mood: "storm",
-            wide: { fill: 0.2, anchor: [0.44, 0.06] }, tall: { fill: 0.42, anchor: [0, 0.5] },
+            wide: { fill: 0.2, anchor: [0.44, 0.06] }, tall: tall(0.32, 0.62),
         },
 
         // Services page
         station: {
             target: station, yaw: -28, pitch: 3, span: 20, ride: 1,
-            wide: { fill: 0.36, anchor: [0.45, -0.1] }, tall: tall(0.7),
+            wide: { fill: 0.36, anchor: [0.45, -0.1] }, tall: tall(0.6, 0.64),
         },
         cableway: {
             target: cableCar.positionAt(0.5), yaw: 35, pitch: 9, span: 9, ride: 0.5,
-            wide: { fill: 0.2, anchor: [0.45, 0.1] }, tall: tall(0.4),
+            wide: { fill: 0.2, anchor: [0.45, 0.1] }, tall: tall(0.32, 0.68),
         },
         jetty: {
             target: new Vector3(44, 17, 112), yaw: 74, pitch: 10, span: 40, ride: 0.05,
@@ -81,7 +82,7 @@ export function createStops(terrain, cableCar) {
         },
         peak: {
             target: summit, yaw: 150, pitch: 5, span: 15, ride: 1, mood: "storm",
-            wide: { fill: 0.17, anchor: [0.45, 0.1] }, tall: { fill: 0.4, anchor: [0, 0.52] },
+            wide: { fill: 0.17, anchor: [0.45, 0.1] }, tall: tall(0.32, 0.62),
         },
     };
 }

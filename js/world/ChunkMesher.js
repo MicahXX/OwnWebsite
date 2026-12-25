@@ -1,8 +1,8 @@
-import { BufferAttribute, BufferGeometry, Color } from "../../vendor/three.bundle.js?v=17";
-import { Block, BLOCK_STYLE } from "./blocks.js?v=17";
-import { SIZE } from "./layout.js?v=17";
-import { hash2 } from "./noise.js?v=17";
-import { VoxelWorld } from "./VoxelWorld.js?v=17";
+import { BufferAttribute, BufferGeometry, Color } from "../../vendor/three.bundle.js?v=18";
+import { Block, BLOCK_STYLE } from "./blocks.js?v=18";
+import { SIZE } from "./layout.js?v=18";
+import { hash2 } from "./noise.js?v=18";
+import { VoxelWorld } from "./VoxelWorld.js?v=18";
 
 export const CHUNK = 32;
 

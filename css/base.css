@@ -135,21 +135,14 @@ button {
     opacity: 0;
 }
 
-/* Narrow screens only: covers the scenery while text scrolls across it. */
-.shade .veil {
-    position: absolute;
-    inset: 0;
-    background: var(--background);
-    opacity: 0;
-}
-
 .flying .shade {
     opacity: 0;
 }
 
 @media (max-width: 760px), (max-aspect-ratio: 19/20) {
     .shade::before {
-        background: linear-gradient(0deg, var(--background) 44%, #0c0c0dd9 56%, #0c0c0d00 72%);
+        /* Every text column brings its own dark ground here, see sections.css. */
+        background: none;
     }
 }
 

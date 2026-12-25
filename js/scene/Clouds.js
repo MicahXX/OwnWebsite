@@ -1,5 +1,5 @@
-import { BoxGeometry, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=17";
-import { fbm, hash2 } from "../world/noise.js?v=17";
+import { BoxGeometry, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=18";
+import { fbm, hash2 } from "../world/noise.js?v=18";
 
 const CELL = 9;
 const THICKNESS = 4;

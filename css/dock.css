@@ -70,17 +70,23 @@
     opacity: 0.45;
 }
 
-.dock a:hover {
-    background: #ffffff08;
-    color: var(--paper);
+/* Touch screens keep the last tapped link "hovered", so this is for mice only. */
+@media (hover: hover) {
+    .dock a:hover {
+        background: #ffffff08;
+        color: var(--paper);
+    }
 }
 
 .dock [aria-current] {
     color: var(--accent);
 }
 
-.dock [aria-current]:hover {
-    background: none;
+/* Touch screens keep the last tapped link "hovered", so this is for mice only. */
+@media (hover: hover) {
+    .dock [aria-current]:hover {
+        background: none;
+    }
 }
 
 .dock :focus-visible {
@@ -126,5 +132,17 @@
 
     .dock-highlight::after {
         inset-inline: 0.4rem;
+    }
+}
+
+/* Portrait: text fades out before it reaches the dock instead of showing around it */
+@media (max-width: 760px), (max-aspect-ratio: 19/20) {
+    .riding body::after {
+        content: "";
+        position: fixed;
+        inset: auto 0 0;
+        height: calc(var(--dock-space) * 0.95);
+        background: linear-gradient(#0c0c0d00, var(--background) 42%);
+        pointer-events: none;
     }
 }

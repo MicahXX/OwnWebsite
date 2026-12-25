@@ -1,4 +1,4 @@
-import { BoxGeometry, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=17";
+import { BoxGeometry, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=18";
 
 const PUFFS = 7;
 const LIFETIME = 9;

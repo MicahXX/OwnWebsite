@@ -1,4 +1,4 @@
-import { MeshDepthMaterial, MeshLambertMaterial } from "../../vendor/three.bundle.js?v=17";
+import { MeshDepthMaterial, MeshLambertMaterial } from "../../vendor/three.bundle.js?v=18";
 
 /** Uniforms shared by every block material, so one assignment updates them all. */
 export const blockUniforms = {

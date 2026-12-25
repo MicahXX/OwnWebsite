@@ -1,24 +1,24 @@
 import {
     Color, DirectionalLight, Fog, HemisphereLight, NoToneMapping, PCFShadowMap, PerspectiveCamera, Scene,
-} from "../../vendor/three.bundle.js?v=17";
-import { SummitLight } from "./SummitLight.js?v=17";
-import { CableCar } from "./CableCar.js?v=17";
-import { CameraRig } from "./CameraRig.js?v=17";
-import { Clouds } from "./Clouds.js?v=17";
-import { createBackdrop } from "./createBackdrop.js?v=17";
-import { createRenderer } from "./createRenderer.js?v=17";
-import { Debris } from "./Debris.js?v=17";
-import { Journey } from "./Journey.js?v=17";
-import { Lake } from "./Lake.js?v=17";
-import { LampGlow } from "./LampGlow.js?v=17";
-import { Lightning } from "./Lightning.js?v=17";
-import { ProjectScreens } from "./ProjectScreens.js?v=17";
-import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=17";
-import { Sky } from "./Sky.js?v=17";
-import { Smoke } from "./Smoke.js?v=17";
-import { FallingSnow } from "./FallingSnow.js?v=17";
-import { createStops } from "./stops.js?v=17";
-import { ValleyMesh } from "./ValleyMesh.js?v=17";
+} from "../../vendor/three.bundle.js?v=18";
+import { SummitLight } from "./SummitLight.js?v=18";
+import { CableCar } from "./CableCar.js?v=18";
+import { CameraRig } from "./CameraRig.js?v=18";
+import { Clouds } from "./Clouds.js?v=18";
+import { createBackdrop } from "./createBackdrop.js?v=18";
+import { createRenderer } from "./createRenderer.js?v=18";
+import { Debris } from "./Debris.js?v=18";
+import { Journey } from "./Journey.js?v=18";
+import { Lake } from "./Lake.js?v=18";
+import { LampGlow } from "./LampGlow.js?v=18";
+import { Lightning } from "./Lightning.js?v=18";
+import { ProjectScreens } from "./ProjectScreens.js?v=18";
+import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=18";
+import { Sky } from "./Sky.js?v=18";
+import { Smoke } from "./Smoke.js?v=18";
+import { FallingSnow } from "./FallingSnow.js?v=18";
+import { createStops } from "./stops.js?v=18";
+import { ValleyMesh } from "./ValleyMesh.js?v=18";
 
 const SHADOW_REACH = 150;
 /** Phones redraw shadows and the mirror image less often than the picture itself. */
