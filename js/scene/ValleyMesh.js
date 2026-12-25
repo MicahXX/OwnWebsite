@@ -1,7 +1,8 @@
-import { Group, Mesh } from "../../vendor/three.bundle.js?v=16";
-import { buildChunkGeometry, CHUNK } from "../world/ChunkMesher.js?v=16";
-import { SIZE } from "../world/layout.js?v=16";
-import { createBlockDepthMaterial, createBlockMaterial } from "./riseMaterial.js?v=16";
+import { BufferGeometry, Group, Mesh } from "../../vendor/three.bundle.js?v=17";
+import { buildChunkGeometry, CHUNK } from "../world/ChunkMesher.js?v=17";
+import { SIZE } from "../world/layout.js?v=17";
+import { breathe } from "./breathe.js?v=17";
+import { createBlockDepthMaterial, createBlockMaterial } from "./riseMaterial.js?v=17";
 
 /** Renders the voxel world as a grid of chunks and rebuilds only the edited ones. */
 export class ValleyMesh {
@@ -16,7 +17,7 @@ export class ValleyMesh {
         const depthMaterial = createBlockDepthMaterial();
         for (let z = 0; z < SIZE.z; z += CHUNK) {
             for (let x = 0; x < SIZE.x; x += CHUNK) {
-                const mesh = new Mesh(buildChunkGeometry(world, x, z), material);
+                const mesh = new Mesh(new BufferGeometry(), material);
                 mesh.customDepthMaterial = depthMaterial;
                 mesh.castShadow = true;
                 mesh.receiveShadow = true;
@@ -26,6 +27,19 @@ export class ValleyMesh {
                 this.object.add(mesh);
                 this.#chunks.set(`${x},${z}`, { mesh, x, z });
             }
+        }
+    }
+
+    /**
+     * Builds all chunks in small steps, so the page stays smooth meanwhile.
+     * @param {(share: number) => void} onProgress gets the finished share, 0 to 1
+     */
+    async build(onProgress) {
+        let done = 0;
+        for (const { mesh, x, z } of this.#chunks.values()) {
+            mesh.geometry = buildChunkGeometry(this.#world, x, z);
+            onProgress(++done / this.#chunks.size);
+            await breathe();
         }
     }
 

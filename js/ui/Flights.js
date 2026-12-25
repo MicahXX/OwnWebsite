@@ -1,7 +1,7 @@
 /** Time the text gets to fade out before the page jumps underneath it. */
 const FADE_OUT_MS = 230;
 /** The text returns shortly before the camera has fully come to rest. */
-const EARLY_LANDING_MS = 560;
+const EARLY_LANDING_MS = 800;
 
 /**
  * Turns clicks on in-page links into camera flights: the text fades out, the page

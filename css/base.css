@@ -135,6 +135,14 @@ button {
     opacity: 0;
 }
 
+/* Narrow screens only: covers the scenery while text scrolls across it. */
+.shade .veil {
+    position: absolute;
+    inset: 0;
+    background: var(--background);
+    opacity: 0;
+}
+
 .flying .shade {
     opacity: 0;
 }
@@ -142,6 +150,57 @@ button {
 @media (max-width: 760px), (max-aspect-ratio: 19/20) {
     .shade::before {
         background: linear-gradient(0deg, var(--background) 44%, #0c0c0dd9 56%, #0c0c0d00 72%);
+    }
+}
+
+/* Covers the page until the valley is ready. It also leaves by itself after a while, whatever happens. */
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    background: var(--background);
+    transition: opacity 0.7s, visibility 0s 0.7s;
+    animation: give-up 0s 20s forwards;
+}
+
+.valley-ready #loading, .flat #loading {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#loading .sign {
+    position: relative;
+    width: min(32rem, 68vw);
+    aspect-ratio: 98 / 24;
+}
+
+#loading i {
+    position: absolute;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    opacity: 0;
+    transform: translateY(-2.2rem);
+    transition: transform 0.36s cubic-bezier(0.3, 0, 0.3, 1.25), opacity 0.16s;
+}
+
+#loading i.landed {
+    opacity: 1;
+    transform: none;
+}
+
+.spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@keyframes give-up {
+    to {
+        visibility: hidden;
     }
 }
 

@@ -1,4 +1,4 @@
-import { BoxGeometry, Group, InstancedMesh, MeshBasicMaterial, Object3D, PointLight, Vector3 } from "../../vendor/three.bundle.js?v=16";
+import { BoxGeometry, Group, InstancedMesh, MeshBasicMaterial, Object3D, PointLight, Vector3 } from "../../vendor/three.bundle.js?v=17";
 
 const CUBE = 2.6;
 const CAPACITY = 110;

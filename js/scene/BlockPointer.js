@@ -1,4 +1,4 @@
-import { BoxGeometry, EdgesGeometry, LineBasicMaterial, LineSegments, Raycaster, Vector2 } from "../../vendor/three.bundle.js?v=16";
+import { BoxGeometry, EdgesGeometry, LineBasicMaterial, LineSegments, Raycaster, Vector2 } from "../../vendor/three.bundle.js?v=17";
 
 const REACH = 420;
 
@@ -26,7 +26,8 @@ export class BlockPointer {
      * @returns {{block: object|null, href: string|null, direction: number[]}}
      */
     pick(clientX, clientY) {
-        this.#pointer.set((clientX / innerWidth) * 2 - 1, 1 - (clientY / innerHeight) * 2);
+        const { clientWidth, clientHeight } = this.#scene.renderer.domElement;
+        this.#pointer.set((clientX / clientWidth) * 2 - 1, 1 - (clientY / clientHeight) * 2);
         this.#raycaster.setFromCamera(this.#pointer, this.#scene.camera);
         const { origin, direction } = this.#raycaster.ray;
         const block = this.#world.raycast(origin, direction, REACH);

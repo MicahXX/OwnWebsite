@@ -1,8 +1,9 @@
-import { BufferAttribute, BufferGeometry, Color, Mesh } from "../../vendor/three.bundle.js?v=16";
-import { SIZE } from "../world/layout.js?v=16";
-import { hash2 } from "../world/noise.js?v=16";
-import { Terrain } from "../world/Terrain.js?v=16";
-import { createBlockMaterial } from "./riseMaterial.js?v=16";
+import { BufferAttribute, BufferGeometry, Color, Mesh } from "../../vendor/three.bundle.js?v=17";
+import { SIZE } from "../world/layout.js?v=17";
+import { hash2 } from "../world/noise.js?v=17";
+import { Terrain } from "../world/Terrain.js?v=17";
+import { breathe } from "./breathe.js?v=17";
+import { createBlockMaterial } from "./riseMaterial.js?v=17";
 
 /** Rings around the detailed world: blocks get coarser with distance. */
 const RINGS = [
@@ -69,10 +70,11 @@ function addTree(builder, x, y, z, height, frosted) {
     }
 }
 
-function addRing(builder, { cell, inner, outer, wooded }) {
+async function addRing(builder, { cell, inner, outer, wooded }) {
     const heightAt = (x, z) => Math.floor(Terrain.elevation(x + cell / 2, z + cell / 2) / LAYER) * LAYER;
     const covered = (x, z) => x >= -inner && x + cell <= SIZE.x + inner && z >= -inner && z + cell <= SIZE.z + inner;
     for (let z = -outer; z < SIZE.z + outer; z += cell) {
+        await breathe();
         for (let x = -outer; x < SIZE.x + outer; x += cell) {
             if (covered(x, z)) continue;
             const y = heightAt(x, z);
@@ -96,9 +98,9 @@ function addRing(builder, { cell, inner, outer, wooded }) {
  * Distant mountains made of large blocks. They continue the valley's height
  * function outwards, which hides the edge of the detailed world.
  */
-export function createBackdrop() {
+export async function createBackdrop() {
     const builder = new QuadBuilder();
-    for (const ring of RINGS) addRing(builder, ring);
+    for (const ring of RINGS) await addRing(builder, ring);
     const mesh = new Mesh(builder.build(), createBlockMaterial());
     mesh.frustumCulled = false;
     return mesh;

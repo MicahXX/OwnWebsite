@@ -1,9 +1,9 @@
-import { createCableRoute } from "./cableRoute.js?v=16";
+import { createCableRoute } from "./cableRoute.js?v=17";
 import {
     buildHut, buildLetters, buildPylons, buildScreens, buildStations, buildSummitCross, buildVillage, paintTerrain, plantForest,
-} from "./structures.js?v=16";
-import { Terrain } from "./Terrain.js?v=16";
-import { VoxelWorld } from "./VoxelWorld.js?v=16";
+} from "./structures.js?v=17";
+import { Terrain } from "./Terrain.js?v=17";
+import { VoxelWorld } from "./VoxelWorld.js?v=17";
 
 /** Generates the whole valley: terrain, buildings, forest and light. */
 export function createValley() {

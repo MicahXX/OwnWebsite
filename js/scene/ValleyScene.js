@@ -1,26 +1,31 @@
 import {
     Color, DirectionalLight, Fog, HemisphereLight, NoToneMapping, PCFShadowMap, PerspectiveCamera, Scene,
-} from "../../vendor/three.bundle.js?v=16";
-import { SummitLight } from "./SummitLight.js?v=16";
-import { CableCar } from "./CableCar.js?v=16";
-import { CameraRig } from "./CameraRig.js?v=16";
-import { Clouds } from "./Clouds.js?v=16";
-import { createBackdrop } from "./createBackdrop.js?v=16";
-import { createRenderer } from "./createRenderer.js?v=16";
-import { Debris } from "./Debris.js?v=16";
-import { Journey } from "./Journey.js?v=16";
-import { Lake } from "./Lake.js?v=16";
-import { LampGlow } from "./LampGlow.js?v=16";
-import { Lightning } from "./Lightning.js?v=16";
-import { ProjectScreens } from "./ProjectScreens.js?v=16";
-import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=16";
-import { Sky } from "./Sky.js?v=16";
-import { Smoke } from "./Smoke.js?v=16";
-import { FallingSnow } from "./FallingSnow.js?v=16";
-import { createStops } from "./stops.js?v=16";
-import { ValleyMesh } from "./ValleyMesh.js?v=16";
+} from "../../vendor/three.bundle.js?v=17";
+import { SummitLight } from "./SummitLight.js?v=17";
+import { CableCar } from "./CableCar.js?v=17";
+import { CameraRig } from "./CameraRig.js?v=17";
+import { Clouds } from "./Clouds.js?v=17";
+import { createBackdrop } from "./createBackdrop.js?v=17";
+import { createRenderer } from "./createRenderer.js?v=17";
+import { Debris } from "./Debris.js?v=17";
+import { Journey } from "./Journey.js?v=17";
+import { Lake } from "./Lake.js?v=17";
+import { LampGlow } from "./LampGlow.js?v=17";
+import { Lightning } from "./Lightning.js?v=17";
+import { ProjectScreens } from "./ProjectScreens.js?v=17";
+import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=17";
+import { Sky } from "./Sky.js?v=17";
+import { Smoke } from "./Smoke.js?v=17";
+import { FallingSnow } from "./FallingSnow.js?v=17";
+import { createStops } from "./stops.js?v=17";
+import { ValleyMesh } from "./ValleyMesh.js?v=17";
 
 const SHADOW_REACH = 150;
+/** Phones redraw shadows and the mirror image less often than the picture itself. */
+const COMPACT_SHADOW_INTERVAL = 4;
+const COMPACT_MIRROR_INTERVAL = 2;
+/** Preparing the graphics card ahead is optional; the first frame does whatever is left. */
+const PREPARE_MS = 1200;
 
 /** Longer steps would push flying blocks through the ground. */
 const MAX_DEBRIS_STEP = 1 / 20;
@@ -31,6 +36,7 @@ export class ValleyScene {
     #compact;
     #settled = false;
     #height = 1;
+    #riseFrames = 0;
 
     /**
      * @param {HTMLCanvasElement} canvas
@@ -63,7 +69,7 @@ export class ValleyScene {
         const allStops = createStops(valley.terrain, this.cableCar);
         this.journey = new Journey(stops.map(name => allStops[name]));
         this.sky = new Sky();
-        this.lake = new Lake({ resolution: compact ? 512 : 1024 });
+        this.lake = new Lake({ resolution: compact ? 512 : 1024, interval: compact ? COMPACT_MIRROR_INTERVAL : 1 });
         this.clouds = new Clouds();
         this.beacon = new SummitLight(valley.terrain);
         this.lightning = new Lightning();
@@ -75,8 +81,22 @@ export class ValleyScene {
         const parts = [
             this.mesh, this.debris, this.glow, this.screens, this.cableCar, this.sky, this.lake, this.clouds, this.smoke, this.snowfall, this.beacon, this.lightning,
         ];
-        this.scene.add(this.ambient, this.light, this.light.target, createBackdrop(), ...parts.map(part => part.object));
+        this.scene.add(this.ambient, this.light, this.light.target, ...parts.map(part => part.object));
         blockUniforms.uRise.value = instant ? RISE_DURATION : 0;
+    }
+
+    /**
+     * Builds the landscape and prepares the graphics card; call once before the first frame.
+     * @param {(share: number) => void} onProgress gets the finished share of blocks, 0 to 1
+     */
+    async build(onProgress) {
+        await this.mesh.build(onProgress);
+        this.scene.add(await createBackdrop());
+        // Some drivers never report that they are done, so this wait needs an end.
+        await Promise.race([
+            this.renderer.compileAsync(this.scene, this.camera),
+            new Promise(resolve => { setTimeout(resolve, PREPARE_MS); }),
+        ]);
     }
 
     #createLight() {
@@ -92,12 +112,17 @@ export class ValleyScene {
         return light;
     }
 
-    resize(width, height) {
+    /**
+     * @param {number} width
+     * @param {number} height
+     * @param {number} visibleHeight part of the height that browser bars leave free
+     */
+    resize(width, height, visibleHeight) {
         this.#height = height;
         this.renderer.setPixelRatio(this.pixelRatio);
         this.renderer.setSize(width, height, false);
         this.rig.resize(width, height);
-        this.journey.resize(this.camera.aspect, this.camera.fov, height);
+        this.journey.resize(this.camera.aspect, this.camera.fov, visibleHeight);
     }
 
     /** Lowers the rendering resolution one step when a device cannot keep up. */
@@ -164,8 +189,10 @@ export class ValleyScene {
     #advanceRise(dt) {
         if (this.#settled) return;
         blockUniforms.uRise.value += dt;
-        this.renderer.shadowMap.needsUpdate = true;
-        if (blockUniforms.uRise.value < RISE_DURATION) return;
+        const finished = blockUniforms.uRise.value >= RISE_DURATION;
+        const interval = this.#compact ? COMPACT_SHADOW_INTERVAL : 1;
+        if (finished || this.#riseFrames++ % interval === 0) this.renderer.shadowMap.needsUpdate = true;
+        if (!finished) return;
         this.#settled = true;
         this.mesh.settle();
         for (const part of [this.glow, this.screens, this.cableCar, this.smoke, this.beacon]) part.object.visible = true;

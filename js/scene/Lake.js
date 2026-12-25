@@ -1,10 +1,11 @@
-import { CircleGeometry, Color, Reflector, ShaderMaterial, Vector3 } from "../../vendor/three.bundle.js?v=16";
-import { LAKE, WATER_LEVEL } from "../world/layout.js?v=16";
+import { CircleGeometry, Color, Reflector, ShaderMaterial, Vector3 } from "../../vendor/three.bundle.js?v=17";
+import { LAKE, WATER_LEVEL } from "../world/layout.js?v=17";
 
 /** Lake surface with a live mirror image, broken up by small waves. */
 export class Lake {
-    /** @param {{resolution: number}} options width of the mirror image in pixels */
-    constructor({ resolution }) {
+    /** @param {{resolution: number, interval: number}} options width of the mirror image in pixels,
+     *   `interval` redraws the mirror image only every so many frames */
+    constructor({ resolution, interval }) {
         const geometry = new CircleGeometry(1, 56).scale(LAKE.rx * 1.14, LAKE.rz * 1.14, 1);
         this.object = new Reflector(geometry, {
             textureWidth: resolution,
@@ -52,6 +53,10 @@ export class Lake {
                     }`,
             },
         });
+        // Image and projection are skipped together, so an older image still lies in the right place.
+        const drawMirror = this.object.onBeforeRender.bind(this.object);
+        let frame = 0;
+        this.object.onBeforeRender = (...args) => { if (frame++ % interval === 0) drawMirror(...args); };
         this.object.rotation.x = -Math.PI / 2;
         this.object.position.set(LAKE.x, WATER_LEVEL, LAKE.z);
     }

@@ -1,6 +1,6 @@
-import { MathUtils } from "../../vendor/three.bundle.js?v=16";
-import { blendState, cloneState } from "./blendState.js?v=16";
-import { createMood } from "./moods.js?v=16";
+import { MathUtils } from "../../vendor/three.bundle.js?v=17";
+import { blendState, cloneState } from "./blendState.js?v=17";
+import { createMood } from "./moods.js?v=17";
 
 const SCREEN_COUNT = 4;
 /** Extra distance halfway between two neighbouring stops, so passing scenery has room. */

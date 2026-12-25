@@ -1,4 +1,4 @@
-import { Vector2 } from "../../vendor/three.bundle.js?v=16";
+import { Vector2 } from "../../vendor/three.bundle.js?v=17";
 
 const DRAG_TOLERANCE = 7;
 /** Size of the hole; from far away a single block would be too small to notice. */

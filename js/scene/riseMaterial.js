@@ -1,4 +1,4 @@
-import { MeshDepthMaterial, MeshLambertMaterial } from "../../vendor/three.bundle.js?v=16";
+import { MeshDepthMaterial, MeshLambertMaterial } from "../../vendor/three.bundle.js?v=17";
 
 /** Uniforms shared by every block material, so one assignment updates them all. */
 export const blockUniforms = {
@@ -30,7 +30,7 @@ const RISE_BODY = /* glsl */`
         float scatter = fract(sin(dot(column, vec2(12.9898, 78.233))) * 43758.5453);
         if (aLight.z > 0.5) {
             float t = clamp((uRise - 1.9 - (column.x - 55.0) / 97.0 * 0.9 - position.y * 0.014 - scatter * 0.12) / 0.6, 0.0, 1.0);
-            transformed.y += (1.0 - t * t) * 90.0;
+            transformed.y += (1.0 - t * t) * 170.0;
         } else {
             float wait = min(distance(column, vec2(104.0, 131.0)) / 85.0, 2.4);
             float t = clamp((uRise - wait - scatter * 0.25) / 0.9, 0.0, 1.0);

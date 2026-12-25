@@ -1,15 +1,17 @@
-import { BlockEditor } from "./scene/BlockEditor.js?v=16";
-import { BlockPointer } from "./scene/BlockPointer.js?v=16";
-import { ValleyScene } from "./scene/ValleyScene.js?v=16";
-import { Flights } from "./ui/Flights.js?v=16";
-import { FrameMonitor } from "./ui/FrameMonitor.js?v=16";
-import { Navigation } from "./ui/Navigation.js?v=16";
-import { rememberOpening, wasOpeningSeen } from "./ui/openingSeen.js?v=16";
-import { PointerInput } from "./ui/PointerInput.js?v=16";
-import { ScrollRide } from "./ui/ScrollRide.js?v=16";
-import { setupCopyButtons } from "./ui/setupCopyButtons.js?v=16";
-import { showFlatPage } from "./ui/showFlatPage.js?v=16";
-import { createValley } from "./world/createValley.js?v=16";
+import { BlockEditor } from "./scene/BlockEditor.js?v=17";
+import { BlockPointer } from "./scene/BlockPointer.js?v=17";
+import { ValleyScene } from "./scene/ValleyScene.js?v=17";
+import { Flights } from "./ui/Flights.js?v=17";
+import { FrameMonitor } from "./ui/FrameMonitor.js?v=17";
+import { loadingScreen } from "./ui/loadingScreen.js?v=17";
+import { Navigation } from "./ui/Navigation.js?v=17";
+import { rememberOpening, wasOpeningSeen } from "./ui/openingSeen.js?v=17";
+import { PointerInput } from "./ui/PointerInput.js?v=17";
+import { ScrollRide } from "./ui/ScrollRide.js?v=17";
+import { setupCopyButtons } from "./ui/setupCopyButtons.js?v=17";
+import { showFlatPage } from "./ui/showFlatPage.js?v=17";
+import { TextShade } from "./ui/TextShade.js?v=17";
+import { createValley } from "./world/createValley.js?v=17";
 
 /** Longest step for flying blocks; bigger steps would push them through the ground. */
 const MAX_FRAME_SECONDS = 1 / 20;
@@ -17,6 +19,12 @@ const MAX_FRAME_SECONDS = 1 / 20;
 const MAX_TRAVEL_SECONDS = 0.4;
 /** Time the browser gets to bring lost 3D back, e.g. after the computer slept. */
 const RECOVERY_MS = 4000;
+/** Pictures and fonts that take longer than this no longer hold up the page. */
+const PATIENCE_MS = 6000;
+
+const wait = ms => new Promise(resolve => { setTimeout(resolve, ms); });
+/** Reports progress and gives the browser a moment to show it before the next heavy step. */
+const report = share => { loadingScreen.progress(share); return wait(30); };
 
 const canvas = document.getElementById("valley");
 const stops = [...document.querySelectorAll("[data-stop]")];
@@ -36,15 +44,25 @@ function updateShade() {
 
 addEventListener("scroll", updateShade, { passive: true });
 updateShade();
+new TextShade(document.querySelector(".shade .veil"), [...document.querySelectorAll(".column")]);
 
-function startValley() {
+async function startValley() {
+    await report(0.5);
     const valley = createValley();
+    await report(0.7);
     // The opening plays once, at the lake; everyone else glides in over the finished valley.
     const instant = calm || !startsWithScenery || ride.position > 0.5 || wasOpeningSeen();
     rememberOpening();
     const scene = new ValleyScene(canvas, valley, {
         compact: Math.min(innerWidth, innerHeight) < 640, instant, stops: stops.map(stop => stop.dataset.stop),
     });
+    let recovery;
+    canvas.addEventListener("webglcontextlost", () => {
+        recovery = setTimeout(() => showFlatPage("the graphics connection was lost"), RECOVERY_MS);
+    });
+    canvas.addEventListener("webglcontextrestored", () => clearTimeout(recovery));
+
+    await scene.build(share => loadingScreen.progress(0.7 + share * 0.2));
     const { journey } = scene;
     // Reduced motion keeps the browser's plain jumps.
     const flights = calm ? null : new Flights({ ride, journey, stops });
@@ -57,17 +75,21 @@ function startValley() {
         if (/^[1-9]$/.test(event.key)) navigation.go(Number(event.key) - 1);
     });
 
-    const resize = () => scene.resize(innerWidth, innerHeight);
+    // The canvas ignores phone address bars, so sliding them in and out never redraws it at a new size.
+    let size = "";
+    const resize = () => {
+        const { clientWidth, clientHeight } = canvas;
+        if (size === `${clientWidth}x${clientHeight}`) return;
+        size = `${clientWidth}x${clientHeight}`;
+        scene.resize(clientWidth, clientHeight, innerHeight);
+    };
     addEventListener("resize", resize);
     resize();
     journey.update(ride.position, 0);
     if (instant && !calm) journey.arrive();
 
-    let recovery;
-    canvas.addEventListener("webglcontextlost", () => {
-        recovery = setTimeout(() => showFlatPage("the graphics connection was lost"), RECOVERY_MS);
-    });
-    canvas.addEventListener("webglcontextrestored", () => clearTimeout(recovery));
+    await report(0.95);
+    await Promise.race([Promise.all([scene.screens.ready, document.fonts.ready]), wait(PATIENCE_MS)]);
 
     let last = performance.now();
     let time = 0;
@@ -88,8 +110,10 @@ function startValley() {
         if (elapsed < 1) monitor.tick(elapsed);
     };
 
-    // The page only switches to the valley once a frame has really been drawn.
+    // One frame behind the cover: the browser prepares all graphics now, not during the opening.
     drawFrame(last);
+    await loadingScreen.finish();
+    last = performance.now();
     scene.renderer.setAnimationLoop(now => {
         try {
             drawFrame(now);
@@ -103,7 +127,7 @@ function startValley() {
 }
 
 try {
-    startValley();
+    await startValley();
 } catch (error) {
     // Without WebGL the page falls back to a painted sky and plain project pictures.
     console.warn("3D valley unavailable, showing the flat page.", error);

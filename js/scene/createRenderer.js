@@ -1,4 +1,4 @@
-import { WebGLRenderer } from "../../vendor/three.bundle.js?v=16";
+import { WebGLRenderer } from "../../vendor/three.bundle.js?v=17";
 
 /** From best looking to most likely to work. */
 const ATTEMPTS = [
