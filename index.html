@@ -225,7 +225,10 @@
     // If the 3D code cannot even load, show the flat page with its pictures instead of an empty background.
     addEventListener("error", event => {
         const page = document.documentElement.classList;
-        if ((event.target !== window && event.target.type !== "module") || page.contains("valley-ready") || page.contains("flat")) return;
+        // Only this site's own code counts; hosts and browser extensions add scripts that ad blockers stop.
+        const source = event.target === window ? event.filename : event.target.type === "module" && event.target.src;
+        const own = ["js/", "vendor/"].some(folder => source && source.startsWith(new URL(folder, document.baseURI).href));
+        if (!own || page.contains("valley-ready") || page.contains("flat")) return;
         page.add("flat");
         import("./js/ui/showFlatPage.js?v=17").then(({ showFlatPage }) => showFlatPage(event.message || "a file of this page was blocked or did not load"));
     }, true);
