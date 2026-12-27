@@ -1,24 +1,26 @@
 import {
-    Color, DirectionalLight, Fog, HemisphereLight, NoToneMapping, PCFShadowMap, PerspectiveCamera, Scene,
-} from "../../vendor/three.bundle.js?v=18";
-import { SummitLight } from "./SummitLight.js?v=18";
-import { CableCar } from "./CableCar.js?v=18";
-import { CameraRig } from "./CameraRig.js?v=18";
-import { Clouds } from "./Clouds.js?v=18";
-import { createBackdrop } from "./createBackdrop.js?v=18";
-import { createRenderer } from "./createRenderer.js?v=18";
-import { Debris } from "./Debris.js?v=18";
-import { Journey } from "./Journey.js?v=18";
-import { Lake } from "./Lake.js?v=18";
-import { LampGlow } from "./LampGlow.js?v=18";
-import { Lightning } from "./Lightning.js?v=18";
-import { ProjectScreens } from "./ProjectScreens.js?v=18";
-import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=18";
-import { Sky } from "./Sky.js?v=18";
-import { Smoke } from "./Smoke.js?v=18";
-import { FallingSnow } from "./FallingSnow.js?v=18";
-import { createStops } from "./stops.js?v=18";
-import { ValleyMesh } from "./ValleyMesh.js?v=18";
+    DirectionalLight, HemisphereLight, MathUtils, NoToneMapping, PCFShadowMap, PerspectiveCamera, Scene, Vector4,
+} from "../../vendor/three.bundle.js?v=19";
+import { airUniforms } from "./air.js?v=19";
+import { SummitLight } from "./SummitLight.js?v=19";
+import { CableCar } from "./CableCar.js?v=19";
+import { CameraRig } from "./CameraRig.js?v=19";
+import { Clouds } from "./Clouds.js?v=19";
+import { createBackdrop } from "./createBackdrop.js?v=19";
+import { createRenderer } from "./createRenderer.js?v=19";
+import { Debris } from "./Debris.js?v=19";
+import { Finish } from "./Finish.js?v=19";
+import { Journey } from "./Journey.js?v=19";
+import { Lake } from "./Lake.js?v=19";
+import { LampGlow } from "./LampGlow.js?v=19";
+import { Lightning } from "./Lightning.js?v=19";
+import { ProjectScreens } from "./ProjectScreens.js?v=19";
+import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=19";
+import { Sky } from "./Sky.js?v=19";
+import { Smoke } from "./Smoke.js?v=19";
+import { FallingSnow } from "./FallingSnow.js?v=19";
+import { createStops } from "./stops.js?v=19";
+import { ValleyMesh } from "./ValleyMesh.js?v=19";
 
 const SHADOW_REACH = 150;
 /** Phones redraw shadows and the mirror image less often than the picture itself. */
@@ -37,6 +39,11 @@ export class ValleyScene {
     #settled = false;
     #height = 1;
     #riseFrames = 0;
+    #textSide = 0;
+    /** Where the visitor points: position and strength of the carried light. */
+    #spark = new Vector4(0, 0, 0, 0);
+    /** Whether text covers the left part of the picture. */
+    textBeside = false;
 
     /**
      * @param {HTMLCanvasElement} canvas
@@ -55,7 +62,7 @@ export class ValleyScene {
         this.pixelRatio = Math.min(devicePixelRatio, compact ? 1.5 : 1.75);
 
         this.scene = new Scene();
-        this.scene.fog = new Fog(new Color(), 100, 600);
+        this.finish = new Finish(this.renderer, { samples: compact ? 2 : 4 });
         this.camera = new PerspectiveCamera(42, 1, 0.5, 1800);
 
         this.ambient = new HemisphereLight();
@@ -92,9 +99,13 @@ export class ValleyScene {
     async build(onProgress) {
         await this.mesh.build(onProgress);
         this.scene.add(await createBackdrop());
+        // Prepared for the picture that the finishing pass reads, not for the canvas.
+        this.renderer.setRenderTarget(this.finish.target);
+        const compiled = this.renderer.compileAsync(this.scene, this.camera);
+        this.renderer.setRenderTarget(null);
         // Some drivers never report that they are done, so this wait needs an end.
         await Promise.race([
-            this.renderer.compileAsync(this.scene, this.camera),
+            compiled,
             new Promise(resolve => { setTimeout(resolve, PREPARE_MS); }),
         ]);
     }
@@ -121,6 +132,7 @@ export class ValleyScene {
         this.#height = height;
         this.renderer.setPixelRatio(this.pixelRatio);
         this.renderer.setSize(width, height, false);
+        this.finish.resize();
         this.rig.resize(width, height);
         this.journey.resize(this.camera.aspect, this.camera.fov, visibleHeight);
     }
@@ -130,6 +142,7 @@ export class ValleyScene {
         if (this.pixelRatio <= 0.75) return;
         this.pixelRatio = Math.max(0.75, this.pixelRatio * 0.8);
         this.renderer.setPixelRatio(this.pixelRatio);
+        this.finish.resize();
     }
 
     /** Rebuilds geometry, light halos and shadows after blocks were changed. */
@@ -148,20 +161,15 @@ export class ValleyScene {
         const { ride, screens, mood } = this.journey.state;
         const { camera } = this;
 
-        this.scene.fog.color.copy(mood.horizon);
-        // Fog starts behind the subject, however far away the camera has to stand.
-        const reach = camera.position.distanceTo(this.rig.target);
-        this.scene.fog.near = reach + 40;
-        this.scene.fog.far = reach + 560;
+        this.#fillAir(mood, time, dt);
         this.ambient.color.copy(mood.ambientSky);
         this.ambient.groundColor.copy(mood.ambientGround);
         this.ambient.intensity = mood.ambientPower;
         this.#aimLight(mood);
         blockUniforms.uLamps.value = mood.lamps;
 
-        this.sky.update(mood, { camera, time, pixelRatio: this.pixelRatio });
+        this.sky.update(mood, { camera, pixelRatio: this.pixelRatio });
         this.screens.update(screens);
-        this.lake.update(camera, time);
         this.clouds.update(mood, time);
         this.beacon.update(mood.beacon, camera, time);
         this.lightning.update(mood.storm, camera, time);
@@ -171,7 +179,39 @@ export class ValleyScene {
         this.glow.update(camera, mood.lamps, pixels);
         this.snowfall.update(camera, time, mood.snow, pixels);
         this.debris.update(Math.min(dt, MAX_DEBRIS_STEP));
+        this.renderer.setRenderTarget(this.finish.target);
         this.renderer.render(this.scene, camera);
+        this.#textSide = MathUtils.damp(this.#textSide, this.textBeside ? 1 : 0, 6, dt);
+        this.finish.render({ textSide: this.#textSide, time });
+    }
+
+    /** Lights the surroundings of a block, or lets the light go out when given nothing. */
+    carrySpark(block) {
+        if (!block) return void (this.#spark.w = 0);
+        this.#spark.set(block.x + 0.5, block.y + 1.5, block.z + 0.5, 1);
+    }
+
+    #fillAir(mood, time, dt) {
+        const air = airUniforms;
+        air.uTime.value = time;
+        air.uTop.value.copy(mood.top);
+        air.uHorizon.value.copy(mood.horizon);
+        air.uGlow.value.copy(mood.glow);
+        air.uGlowDirection.value.copy(mood.glowAt).normalize();
+        air.uMoonLight.value.copy(mood.moonLight);
+        air.uMoonDirection.value.copy(mood.moonAt).normalize();
+        // Haze starts at the subject, however far away the camera has to stand.
+        air.uHazeStart.value = this.camera.position.distanceTo(this.rig.target) * 0.9;
+        air.uHazeDepth.value = mood.hazeDepth;
+        air.uMist.value = mood.mist;
+
+        const spark = air.uSpark.value;
+        const { x, y, z, w } = this.#spark;
+        // A new light starts where it is needed instead of flying in from the last place.
+        if (spark.w < 0.02) spark.set(x, y, z, spark.w);
+        const follow = 1 - Math.exp(-9 * dt);
+        if (w > 0) spark.set(spark.x + (x - spark.x) * follow, spark.y + (y - spark.y) * follow, spark.z + (z - spark.z) * follow, spark.w);
+        spark.w = MathUtils.damp(spark.w, w * (2.3 + Math.sin(time * 9) * 0.12 + Math.sin(time * 23) * 0.08), 5, dt);
     }
 
     #aimLight(mood) {

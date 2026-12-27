@@ -1,5 +1,6 @@
-import { BoxGeometry, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=18";
-import { fbm, hash2 } from "../world/noise.js?v=18";
+import { BoxGeometry, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=19";
+import { fbm, hash2 } from "../world/noise.js?v=19";
+import { inAir } from "./air.js?v=19";
 
 const CELL = 9;
 const THICKNESS = 4;
@@ -27,7 +28,7 @@ export class Clouds {
                 matrices.push(cube.matrix.clone());
             }
         }
-        const material = new MeshLambertMaterial({ color: "#56575b", transparent: true });
+        const material = inAir(new MeshLambertMaterial({ transparent: true }));
         this.object = new InstancedMesh(new BoxGeometry(1, 1, 1), material, matrices.length);
         matrices.forEach((matrix, i) => this.object.setMatrixAt(i, matrix));
         this.object.frustumCulled = false;
@@ -36,6 +37,7 @@ export class Clouds {
     /** @param {import("./moods.js").Mood} mood */
     update(mood, time) {
         this.object.position.set(104 + Math.sin(time * 0.03) * 12, ALTITUDE - (1 - mood.fogSea) * 14, 88);
+        this.object.material.color.copy(mood.fogSeaColor);
         this.object.material.opacity = mood.fogSea * 0.94;
         this.object.visible = mood.fogSea > 0.01;
     }

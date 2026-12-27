@@ -1,8 +1,8 @@
-import { BufferGeometry, Group, Mesh } from "../../vendor/three.bundle.js?v=18";
-import { buildChunkGeometry, CHUNK } from "../world/ChunkMesher.js?v=18";
-import { SIZE } from "../world/layout.js?v=18";
-import { breathe } from "./breathe.js?v=18";
-import { createBlockDepthMaterial, createBlockMaterial } from "./riseMaterial.js?v=18";
+import { BufferGeometry, Group, Mesh } from "../../vendor/three.bundle.js?v=19";
+import { buildChunkGeometry, CHUNK } from "../world/ChunkMesher.js?v=19";
+import { SIZE } from "../world/layout.js?v=19";
+import { breathe } from "./breathe.js?v=19";
+import { createBlockDepthMaterial, createBlockMaterial } from "./riseMaterial.js?v=19";
 
 /** Renders the voxel world as a grid of chunks and rebuilds only the edited ones. */
 export class ValleyMesh {

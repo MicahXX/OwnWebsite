@@ -1,9 +1,9 @@
-import { BufferAttribute, BufferGeometry, Color, Mesh } from "../../vendor/three.bundle.js?v=18";
-import { SIZE } from "../world/layout.js?v=18";
-import { hash2 } from "../world/noise.js?v=18";
-import { Terrain } from "../world/Terrain.js?v=18";
-import { breathe } from "./breathe.js?v=18";
-import { createBlockMaterial } from "./riseMaterial.js?v=18";
+import { BufferAttribute, BufferGeometry, Color, Mesh } from "../../vendor/three.bundle.js?v=19";
+import { SIZE } from "../world/layout.js?v=19";
+import { hash2 } from "../world/noise.js?v=19";
+import { Terrain } from "../world/Terrain.js?v=19";
+import { breathe } from "./breathe.js?v=19";
+import { createBlockMaterial } from "./riseMaterial.js?v=19";
 
 /** Rings around the detailed world: blocks get coarser with distance. */
 const RINGS = [
@@ -12,12 +12,12 @@ const RINGS = [
 ];
 const LAYER = 2;
 
-const SNOW = new Color("#808186");
-const ROCK = new Color("#4a4a4e");
-const FOREST = new Color("#3c3e40");
-const MEADOW = new Color("#434446");
-const NEEDLES = new Color("#36383a");
-const FROSTED = new Color("#7c7e83");
+const SNOW = new Color("#8a929e");
+const ROCK = new Color("#4b4f56");
+const FOREST = new Color("#35403f");
+const MEADOW = new Color("#414a47");
+const NEEDLES = new Color("#2f3b3a");
+const FROSTED = new Color("#85909b");
 
 /** Collects quads in the attribute layout of the block material. */
 class QuadBuilder {

@@ -1,4 +1,5 @@
-import { BoxGeometry, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=18";
+import { BoxGeometry, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=19";
+import { inAir } from "./air.js?v=19";
 
 const PUFFS = 7;
 const LIFETIME = 9;
@@ -10,7 +11,7 @@ export class Smoke {
 
     constructor(chimneys) {
         this.#chimneys = chimneys;
-        const material = new MeshLambertMaterial({ color: "#8a8a90", transparent: true, opacity: 0.35 });
+        const material = inAir(new MeshLambertMaterial({ color: "#8a93a0", transparent: true, opacity: 0.35 }));
         this.object = new InstancedMesh(new BoxGeometry(1, 1, 1), material, chimneys.length * PUFFS);
         this.object.frustumCulled = false;
     }

@@ -1,5 +1,6 @@
-import { BoxGeometry, Color, DynamicDrawUsage, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=18";
-import { Block, BLOCK_STYLE } from "../world/blocks.js?v=18";
+import { BoxGeometry, Color, DynamicDrawUsage, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=19";
+import { Block, BLOCK_STYLE } from "../world/blocks.js?v=19";
+import { inAir } from "./air.js?v=19";
 
 const CAPACITY = 700;
 const GRAVITY = 26;
@@ -15,7 +16,7 @@ export class Debris {
 
     constructor(world) {
         this.#world = world;
-        this.object = new InstancedMesh(new BoxGeometry(1, 1, 1), new MeshLambertMaterial(), CAPACITY);
+        this.object = new InstancedMesh(new BoxGeometry(1, 1, 1), inAir(new MeshLambertMaterial()), CAPACITY);
         this.object.instanceMatrix.setUsage(DynamicDrawUsage);
         this.object.frustumCulled = false;
         this.#cube.scale.setScalar(0);

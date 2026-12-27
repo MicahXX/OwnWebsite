@@ -1,5 +1,5 @@
-import { AdditiveBlending, BoxGeometry, Group, Mesh, PlaneGeometry, PointLight, ShaderMaterial } from "../../vendor/three.bundle.js?v=18";
-import { CROSS, SUMMIT } from "../world/layout.js?v=18";
+import { AdditiveBlending, BoxGeometry, Group, Mesh, PlaneGeometry, PointLight, ShaderMaterial } from "../../vendor/three.bundle.js?v=19";
+import { CROSS, SUMMIT } from "../world/layout.js?v=19";
 
 const BEAM_HEIGHT = 190;
 const HALO_SIZE = 46;
@@ -53,7 +53,7 @@ export class SummitLight {
                 varying vec2 vUv;
                 void main() {
                     ${alphaCode}
-                    gl_FragColor = vec4(vec3(0.42, 0.86, 0.95) * alpha * uStrength, 1.0);
+                    gl_FragColor = vec4(vec3(0.2, 0.72, 0.95) * alpha * uStrength, 1.0);
                 }`,
         });
     }

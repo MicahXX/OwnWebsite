@@ -1,5 +1,5 @@
-import { BufferAttribute, BufferGeometry, Points, ShaderMaterial, Vector3 } from "../../vendor/three.bundle.js?v=18";
-import { hash2 } from "../world/noise.js?v=18";
+import { BufferAttribute, BufferGeometry, Points, ShaderMaterial, Vector3 } from "../../vendor/three.bundle.js?v=19";
+import { hash2 } from "../world/noise.js?v=19";
 
 const BOX = 90;
 
@@ -31,7 +31,7 @@ export class FallingSnow {
                 varying float vFade;
                 void main() {
                     if (vFade < 0.02) discard;
-                    gl_FragColor = vec4(vec3(0.85), vFade * 0.6);
+                    gl_FragColor = vec4(vec3(0.7, 0.8, 0.9), vFade * 0.5);
                 }`,
         }));
         this.object.frustumCulled = false;

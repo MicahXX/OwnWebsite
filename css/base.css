@@ -14,13 +14,15 @@
 
 :root {
     color-scheme: dark;
-    --background: #0c0c0d;
-    --paper: #f2f1ed;
-    --soft: #c3c3c8;
-    --muted: #a2a2a7;
-    --line: #ffffff24;
+    /* Night blue instead of black, so page and valley share one air. */
+    --background: #0a1118;
+    --background-rgb: 10 17 24;
+    --paper: #f4f2ec;
+    --soft: #d5dce3;
+    --muted: #b3bec9;
+    --line: #c9dcec33;
     --accent: #93dce8;
-    --gold: #c8aa64;
+    --gold: #ffc27a;
     --heading: "Space Grotesk", "Arial", sans-serif;
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --dock-space: 7.5rem;
@@ -37,13 +39,13 @@ html {
     background: var(--background);
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: #606068 var(--background);
+    scrollbar-color: #5d6b78 var(--background);
 }
 
 body {
     margin: 0;
     color: var(--paper);
-    font: 400 1rem/1.65 "Inter", sans-serif;
+    font: 400 1.0625rem/1.65 "Inter", sans-serif;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
@@ -102,7 +104,7 @@ button {
     opacity: 1;
 }
 
-/* The text side fades to the page black, so copy always reads as on a plain page. */
+/* The valley is already out of focus behind the text; this darkens it until every word reads easily. */
 .shade {
     position: fixed;
     inset: 0;
@@ -118,13 +120,13 @@ button {
 }
 
 .shade::before {
-    background: linear-gradient(90deg, var(--background) 30%, #0c0c0de0 43%, #0c0c0d00 66%);
+    background: linear-gradient(90deg, rgb(var(--background-rgb) / 0.9) 34%, rgb(var(--background-rgb) / 0.7) 43%, rgb(var(--background-rgb) / 0) 52%);
     opacity: 0;
 }
 
-/* On the home screen the shade lies on the water instead, under the subtitle and buttons. */
+/* On the home screen the shade lies on the water instead, just enough for the subtitle and buttons. */
 .shade::after {
-    background: linear-gradient(0deg, var(--background) 14%, #0c0c0de0 30%, #0c0c0d00 44%);
+    background: linear-gradient(0deg, rgb(var(--background-rgb) / 0.78), rgb(var(--background-rgb) / 0.5) 22%, rgb(var(--background-rgb) / 0) 38%);
 }
 
 .riding .shade::before {

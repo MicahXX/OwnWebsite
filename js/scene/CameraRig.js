@@ -1,4 +1,4 @@
-import { MathUtils, Vector2, Vector3 } from "../../vendor/three.bundle.js?v=18";
+import { MathUtils, Vector2, Vector3 } from "../../vendor/three.bundle.js?v=19";
 
 const FOV_WIDE = 42;
 const FOV_TALL = 58;

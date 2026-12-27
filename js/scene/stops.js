@@ -1,10 +1,11 @@
-import { Vector3 } from "../../vendor/three.bundle.js?v=18";
-import { HUT, SCREENS, STATIONS, SUMMIT } from "../world/layout.js?v=18";
+import { Vector3 } from "../../vendor/three.bundle.js?v=19";
+import { HUT, SCREENS, STATIONS, SUMMIT } from "../world/layout.js?v=19";
 
 /**
  * @typedef {object} Framing
  * @property {number} fill share of the viewport width the subject takes up
  * @property {[number, number]} anchor where the subject sits, from -1 (left/bottom) to 1 (right/top)
+ * @property {number} [lift] how much higher the subject moves in short windows, where it also gets smaller, so text below it stays clear
  * @property {Partial<Framing>} [low] changes for very low viewports, e.g. phones held sideways
  */
 
@@ -38,14 +39,14 @@ export function createStops(terrain, cableCar) {
         target: new Vector3(screen.x, sites.screens[i] + 3 + screen.height / 2, screen.z),
         yaw: -9, pitch: 4, span: screen.width + 4, ride: 0.7 + i * 0.06,
         wide: { fill: 0.5, anchor: [0.42, 0.06] }, tall: tall(0.94),
-        mood: "screening", screen: i,
+        mood: i === SCREENS.length - 1 ? "firstLight" : "screening", screen: i,
     }]));
 
     return {
         // Portfolio page
         lake: {
             target: new Vector3(104, 25, 95), yaw: 0, pitch: 4, span: 97, ride: 0.1,
-            wide: { fill: 0.6, anchor: [-0.29, 0.06], low: { fill: 0.46, anchor: [-0.42, 0.62] } },
+            wide: { fill: 0.56, anchor: [-0.3, -0.06], lift: 0.15, low: { fill: 0.46, anchor: [-0.42, 0.62] } },
             tall: { fill: 0.9, anchor: [0, 0.12], low: { anchor: [0, 0.4] } },
         },
         village: {
@@ -62,8 +63,8 @@ export function createStops(terrain, cableCar) {
         },
         ...screenStops,
         summit: {
-            // Low behind the cross, looking out over the clouds and the storm.
-            target: summit, yaw: 112, pitch: 3, span: 15, ride: 1, mood: "storm",
+            // Low behind the cross, looking out over the clouds into the sunrise.
+            target: summit, yaw: 112, pitch: 3, span: 15, ride: 1, mood: "dawn",
             wide: { fill: 0.2, anchor: [0.44, 0.06] }, tall: tall(0.32, 0.62),
         },
 

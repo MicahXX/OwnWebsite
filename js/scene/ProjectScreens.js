@@ -1,8 +1,8 @@
-import { Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from "../../vendor/three.bundle.js?v=18";
-import { SCREENS } from "../world/layout.js?v=18";
+import { Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from "../../vendor/three.bundle.js?v=19";
+import { SCREENS } from "../world/layout.js?v=19";
 
-/** Remaining brightness of a screen that is switched off. */
-const OFF = 0.015;
+/** Remaining brightness of a screen nobody is watching; the picture stays recognisable. */
+const OFF = 0.11;
 
 /** Project pictures on the mountainside. A screen lights up only while the ride is near it. */
 export class ProjectScreens {

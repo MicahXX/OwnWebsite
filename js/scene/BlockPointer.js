@@ -1,4 +1,4 @@
-import { BoxGeometry, EdgesGeometry, LineBasicMaterial, LineSegments, Raycaster, Vector2 } from "../../vendor/three.bundle.js?v=18";
+import { BoxGeometry, EdgesGeometry, LineBasicMaterial, LineSegments, Raycaster, Vector2 } from "../../vendor/three.bundle.js?v=19";
 
 const REACH = 420;
 
@@ -14,7 +14,7 @@ export class BlockPointer {
         this.#scene = scene;
         this.outline = new LineSegments(
             new EdgesGeometry(new BoxGeometry(1.02, 1.02, 1.02)),
-            new LineBasicMaterial({ color: "#93dce8", fog: false }),
+            new LineBasicMaterial({ color: "#ffc27a" }),
         );
         this.outline.visible = false;
         scene.scene.add(this.outline);
@@ -42,5 +42,6 @@ export class BlockPointer {
     highlight(block) {
         this.outline.visible = Boolean(block);
         if (block) this.outline.position.set(block.x + 0.5, block.y + 0.5, block.z + 0.5);
+        this.#scene.carrySpark(block);
     }
 }

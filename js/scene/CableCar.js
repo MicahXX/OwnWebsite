@@ -1,4 +1,5 @@
-import { BoxGeometry, Curve, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, TubeGeometry, Vector3 } from "../../vendor/three.bundle.js?v=18";
+import { BoxGeometry, Curve, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, TubeGeometry, Vector3 } from "../../vendor/three.bundle.js?v=19";
+import { inAir } from "./air.js?v=19";
 
 class CableCurve extends Curve {
     constructor(route, offset) {
@@ -17,7 +18,7 @@ class CableCurve extends Curve {
 export class CableCar {
     #route;
     #cabin;
-    #glass = new MeshLambertMaterial({ color: "#8a6f3d", emissive: "#c8a052" });
+    #glass = inAir(new MeshLambertMaterial({ color: "#8a6f3d", emissive: "#ff9d3f" }));
 
     constructor(route) {
         this.#route = route;
@@ -30,9 +31,9 @@ export class CableCar {
 
     #createCabin() {
         const cabin = new Group();
-        const paper = new MeshLambertMaterial({ color: "#f2f1ed" });
+        const paper = inAir(new MeshLambertMaterial({ color: "#f2f1ed" }));
         const accent = new MeshBasicMaterial({ color: "#93dce8" });
-        const dark = new MeshLambertMaterial({ color: "#2b2b2e" });
+        const dark = inAir(new MeshLambertMaterial({ color: "#2b2b2e" }));
         const parts = [
             [paper, [6, 1.9, 4], [0, -7.2, 0]],
             [accent, [6.04, 0.25, 4.04], [0, -6.1, 0]],
@@ -65,6 +66,6 @@ export class CableCar {
         const behind = this.#route.pointAt(Math.max(0, t - 0.01));
         this.#cabin.position.set(x, y, z);
         this.#cabin.rotation.set(Math.sin(time * 0.9) * 0.025, Math.atan2(-(ahead.z - behind.z), ahead.x - behind.x), Math.sin(time * 0.7) * 0.02);
-        this.#glass.emissiveIntensity = 0.25 + lamps * 0.75;
+        this.#glass.emissiveIntensity = 0.4 + lamps * 1.5;
     }
 }

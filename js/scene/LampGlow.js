@@ -1,6 +1,6 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from "../../vendor/three.bundle.js?v=18";
-import { Block } from "../world/blocks.js?v=18";
-import { SIZE } from "../world/layout.js?v=18";
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from "../../vendor/three.bundle.js?v=19";
+import { Block } from "../world/blocks.js?v=19";
+import { SIZE } from "../world/layout.js?v=19";
 
 /** Soft halos around lanterns: a cheap stand-in for a full bloom pass. */
 export class LampGlow {
@@ -26,7 +26,7 @@ export class LampGlow {
                 uniform float uStrength;
                 void main() {
                     float falloff = max(0.0, 1.0 - length(gl_PointCoord - 0.5) * 2.0);
-                    gl_FragColor = vec4(vec3(1.0, 0.76, 0.42) * falloff * falloff * uStrength, 1.0);
+                    gl_FragColor = vec4(vec3(1.0, 0.5, 0.17) * falloff * falloff * uStrength, 1.0);
                 }`,
         }));
         this.object.frustumCulled = false;
@@ -51,7 +51,7 @@ export class LampGlow {
 
     update(camera, strength, viewportHeight) {
         const { uniforms } = this.object.material;
-        uniforms.uStrength.value = strength * 0.34;
+        uniforms.uStrength.value = strength * 0.3;
         uniforms.uScale.value = viewportHeight / (2 * Math.tan((camera.fov * Math.PI) / 360));
     }
 }

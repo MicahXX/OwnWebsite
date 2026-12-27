@@ -1,4 +1,5 @@
-import { MeshDepthMaterial, MeshLambertMaterial } from "../../vendor/three.bundle.js?v=18";
+import { MeshDepthMaterial, MeshLambertMaterial } from "../../vendor/three.bundle.js?v=19";
+import { injectAir } from "./air.js?v=19";
 
 /** Uniforms shared by every block material, so one assignment updates them all. */
 export const blockUniforms = {
@@ -24,7 +25,7 @@ const RISE_HEADER = /* glsl */`
  */
 const RISE_BODY = /* glsl */`
     // The name glows a little, so it stays paper white at night.
-    vLamp = vec2(aLight.x, aLight.y + aLight.z * 0.3);
+    vLamp = vec2(aLight.x, aLight.y + aLight.z * 0.42);
     if (uRise < ${RISE_DURATION.toFixed(1)}) {
         vec2 column = aCell + modelMatrix[3].xz;
         float scatter = fract(sin(dot(column, vec2(12.9898, 78.233))) * 43758.5453);
@@ -47,19 +48,23 @@ function injectRise(shader) {
         .replace("#include <begin_vertex>", `#include <begin_vertex>\n${RISE_BODY}`);
 }
 
-/** Lit material for voxel geometry: vertex colours plus warm baked lamp light. */
+/** Lit material for voxel geometry: vertex colours, warm baked lamp light and the light the visitor carries. */
 export function createBlockMaterial() {
     const material = new MeshLambertMaterial({ vertexColors: true });
     material.onBeforeCompile = shader => {
         injectRise(shader);
+        injectAir(shader);
         shader.fragmentShader = shader.fragmentShader
-            .replace("#include <common>", "#include <common>\nvarying vec2 vLamp;\nuniform float uLamps;")
+            .replace("#include <common>", "#include <common>\nvarying vec2 vLamp;\nuniform float uLamps;\nuniform vec4 uSpark;")
             .replace("#include <emissivemap_fragment>", /* glsl */`
                 // Soft limit: snow next to several lanterns must not burn out to white.
                 // Light sources skip this, otherwise their own light bleaches them.
                 float lamp = (1.0 - step(0.9, vLamp.y)) * vLamp.x * vLamp.x / (1.0 + vLamp.x * vLamp.x * 1.4);
-                totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.7, 0.34) * lamp * 2.6 * uLamps;
-                totalEmissiveRadiance += diffuseColor.rgb * vLamp.y * (0.25 + 0.6 * uLamps);
+                totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.58, 0.24) * lamp * 3.4 * uLamps;
+                // Lamps are far brighter than paper; the finishing pass turns that into glow.
+                totalEmissiveRadiance += diffuseColor.rgb * vLamp.y * (0.25 + 0.6 * uLamps) * (vLamp.y > 0.9 ? 5.0 : 1.0);
+                vec3 toSpark = uSpark.xyz - (floor(vAirWorld * 2.0) + 0.5) / 2.0;
+                totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.46, 0.16) * uSpark.w / (1.0 + dot(toSpark, toSpark) * 0.045);
             `);
     };
     return material;

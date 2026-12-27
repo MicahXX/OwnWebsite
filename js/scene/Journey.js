@@ -1,10 +1,14 @@
-import { MathUtils } from "../../vendor/three.bundle.js?v=18";
-import { blendState, cloneState } from "./blendState.js?v=18";
-import { createMood } from "./moods.js?v=18";
+import { MathUtils } from "../../vendor/three.bundle.js?v=19";
+import { blendState, cloneState } from "./blendState.js?v=19";
+import { createMood } from "./moods.js?v=19";
 
 const SCREEN_COUNT = 4;
 /** Extra distance halfway between two neighbouring stops, so passing scenery has room. */
 const SCROLL_ARC = 14;
+/** Window heights between which `lift` sets in: none at the first, all of it at the second. */
+const LIFT_HEIGHTS = [880, 620];
+/** Share of its size that a fully lifted subject keeps. */
+const LIFTED_SIZE = 0.78;
 
 const easeInOut = t => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
@@ -39,11 +43,13 @@ export class Journey {
         const halfWidth = Math.tan(MathUtils.degToRad(fov / 2)) * aspect;
         this.#states = this.#stops.map(stop => {
             const framing = aspect < 0.95 ? stop.tall : stop.wide;
-            const { fill, anchor } = height < (aspect < 0.95 ? 700 : 520) ? { ...framing, ...framing.low } : framing;
+            const low = height < (aspect < 0.95 ? 700 : 520);
+            const { fill, anchor } = low ? { ...framing, ...framing.low } : framing;
+            const short = low || !framing.lift ? 0 : MathUtils.clamp((LIFT_HEIGHTS[0] - height) / (LIFT_HEIGHTS[0] - LIFT_HEIGHTS[1]), 0, 1);
             return {
                 camera: {
                     target: stop.target.clone(), yaw: stop.yaw, pitch: stop.pitch,
-                    distance: stop.span / fill / (2 * halfWidth), anchorX: anchor[0], anchorY: anchor[1],
+                    distance: stop.span / (fill * MathUtils.lerp(1, LIFTED_SIZE, short)) / (2 * halfWidth), anchorX: anchor[0], anchorY: anchor[1] + short * (framing.lift ?? 0),
                 },
                 ride: stop.ride,
                 screens: Object.fromEntries(Array.from({ length: SCREEN_COUNT }, (_, i) => [i, stop.screen === i ? 1 : 0])),
