@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nox Aeterna</title>
+    <meta name="claude:search" content="Nox Aeterna is an interactive dark fantasy journey in the browser, rendered live in 3D. You carry the last ember with the cursor and scroll through a dead kingdom: an ash valley under a black sun, a causeway of kneeling stone knights, a flooded cathedral of candles and an enthroned giant. Giving the ember away relights the sun. In the mood of soulslike games, best on a desktop graphics card." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><circle cx='16' cy='16' r='9' fill='%23ff7a2f' opacity='.35'/><circle cx='16' cy='16' r='4.5' fill='%23ffe2b0'/></svg>" />
+    <script type="module" crossorigin src="./assets/index-Ntp_hKPH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7i217JSw.css">
+  </head>
+  <body>
+    <canvas aria-hidden="true"></canvas>
+    <main class="said">
+      <h1>Nox Aeterna</h1>
+      <p>Once upon a time there was a knight named Alan. He was on his way home.</p>
+      <p>One night he found a little spark. It was the very last one in the world.</p>
+      <p>“Please help me,” said the spark. “There is a land where the Darkness has hidden the sun. Nobody there can sleep.”</p>
+      <p>So Alan followed the little spark. He never once asked where it was taking him.</p>
+      <p>They walked for a very long time. Alan forgot the way home. Then he forgot that he had one.</p>
+      <p>And then the spark said: “We are here.”</p>
+      <p>It is the middle of the day. The sun is black.</p>
+      <p>These people knelt to wait for the morning. They never got to rest.</p>
+      <p>One of them is not waiting. He is on guard.</p>
+      <p>“I carried it too. Give it to me and you can rest.”</p>
+      <p>He was a traveller too. He followed the spark here.</p>
+      <p>“Is it morning? Please say it’s morning.”</p>
+      <p>The spark has led others here before me.</p>
+      <p>In the water I can see this place with the sun up.</p>
+      <p>The Darkness lives inside this god. Only the sun can kill it.</p>
+      <p>“Let go. It knows the way.”</p>
+      <p>The sun is up. Look back.</p>
+      <p>The Darkness has left its face. It is a god again.</p>
+      <p>They can finally rest.</p>
+      <p>I brought them the light. Now I can go home.</p>
+      <p>The sun went down again, the way it should.</p>
+      <p>God was watching me the whole time.</p>
+      <p>“Catch it. You know what it is now.”</p>
+    </main>
+    <div id="road"></div>
+    <button id="hold" type="button" hidden aria-label="Kindle. Press and hold."></button>
+    <div id="guide" role="status">
+      <svg viewBox="0 0 28 36" aria-hidden="true"><circle class="lap" cx="14" cy="17.5" r="22" pathLength="1" /><rect x="5" y="3" width="18" height="29" rx="9" /><path class="press" d="M14 3.6A8.4 8.4 0 0 0 5.6 12v3.6H14z" /><path class="wheel" d="M14 9v4.5" /><path class="up" d="M10.5 7L14 3.5 17.5 7" /><path class="down" d="M10.5 28.5L14 32l3.5-3.5" /></svg>
+      <span></span>
+    </div>
+    <div id="haste" aria-hidden="true"><i></i><p><span></span><b></b><b></b><b></b></p><em><u></u><s></s></em></div>
+    <div id="prompt" role="status"><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle class="seat" r="34" /><circle class="ring" r="34" /><g class="mouse"><rect x="-9" y="-14.5" width="18" height="29" rx="9" /><path d="M0-14A8.4 8.4 0 0 0-8.4-5.5V-2H0z" /></g></svg><b></b><span></span></div>
+    <div id="keys" aria-hidden="true"><span data-key="W">W</span><span data-key="A">A</span><span data-key="S">S</span><span data-key="D">D</span><span data-key="Shift">Shift</span><span data-key="Space">Space</span></div>
+    <div id="arms" aria-hidden="true"><p data-key="Strike"><b>Click</b> strike</p><p data-key="Strong"><b>Hold click</b> strong strike</p><p data-key="Ward"><b>Right click</b> parry</p><p data-key="Roll"><b>Q</b> roll</p></div>
+    <div id="lives" aria-hidden="true"><p>Alan<i></i><em></em><s><u></u></s></p><p><b></b><i></i><em></em></p></div>
+    <div id="doom" aria-hidden="true"><b></b><output></output><i><u></u><u></u></i></div>
+    <div id="voice" role="status"></div>
+    <section id="prologue" aria-live="polite" hidden><svg width="0" height="0" aria-hidden="true"><filter id="cut" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="4" result="w" /><feDisplacementMap in="SourceGraphic" in2="w" scale="9" result="d" /><feTurbulence type="fractalNoise" baseFrequency=".35 .5" numOctaves="2" seed="9" /><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  .9 .9 0 0 -.62" result="g" /><feComposite in="g" in2="d" operator="in" /><feBlend in2="d" mode="soft-light" /></filter></svg><div class="book"></div><small></small></section>
+    <div id="trail" aria-hidden="true"></div>
+    <section id="start" class="menu" aria-label="Start">
+      <p class="name" aria-hidden="true">Nox Aeterna</p>
+      <p class="alpha">Alpha Version 1.0</p>
+      <p class="chapter"></p>
+      <div class="notes">
+        <p><strong>This is very graphics intensive.</strong> Everything here is drawn live and it will work your computer hard. A desktop PC is recommended.</p>
+        <p class="windowed"><strong>Go full screen.</strong> It is made to fill everything you can see. F11 works too.</p>
+        <p>Use a mouse and turn the sound on.</p>
+        <p id="machine" hidden></p>
+        <p id="won" hidden><strong>You carry the Evening Star.</strong> You saw it through to the end.</p>
+      </div>
+      <button id="enter" type="button" disabled>Enter</button>
+      <div class="choices"><button data-fullscreen class="windowed" type="button">Full screen</button><button data-chapters type="button">Chapters</button><button data-settings type="button">Settings</button><button data-credits type="button">Credits</button><button data-exit type="button">Exit</button></div>
+      <p id="progress" role="status">Loading</p>
+    </section>
+    <dialog id="settings" class="menu" aria-labelledby="settings-title">
+      <form method="dialog">
+        <h2 id="settings-title">Settings</h2>
+        <fieldset><legend>Graphics</legend>
+          <label><input type="radio" name="graphics" value="auto" />Auto</label><label><input type="radio" name="graphics" value="low" />Low</label><label><input type="radio" name="graphics" value="medium" />Medium</label><label><input type="radio" name="graphics" value="high" />High</label><label><input type="radio" name="graphics" value="ultra" />Ultra</label>
+          <p>What you need for about 40 frames a second at 1080p. If it stutters go down one step.</p>
+          <p id="yours"></p>
+        </fieldset>
+        <fieldset id="flame" hidden><legend>Flame</legend>
+          <label><input type="radio" name="flame" value="ember" />Ember</label><label><input type="radio" name="flame" value="star" />Evening Star</label>
+        </fieldset>
+        <div class="row"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" /></div>
+        <div class="row"><label for="mouse">Mouse speed</label><input id="mouse" type="range" min="20" max="300" step="5" /></div>
+        <fieldset><legend>Camera</legend>
+          <label><input type="radio" name="motion" value="full" />Moving</label><label><input type="radio" name="motion" value="still" />Still</label>
+          <p>Still fades between places instead of flying. Choose it if motion makes you dizzy.</p>
+        </fieldset>
+        <div class="choices"><button type="submit">Back</button><button id="fullscreen" data-fullscreen type="button">Go full screen</button><button id="forget" type="button">Forget my progress</button><button id="leave" type="button" hidden>Exit to start screen</button></div>
+      </form>
+    </dialog>
+    <dialog id="pause" class="menu" aria-labelledby="pause-title">
+      <form method="dialog">
+        <h2 id="pause-title">Paused</h2>
+        <p>Click anywhere to resume.</p>
+        <div class="choices"><button type="submit" autofocus>Resume</button><button data-settings type="button">Settings</button></div>
+      </form>
+    </dialog>
+    <dialog id="phone" class="menu" aria-labelledby="phone-title">
+      <form method="dialog">
+        <h2 id="phone-title">Made for PC</h2>
+        <p>You are on a phone or a tablet. Nox Aeterna needs a desktop PC with a good graphics card and a mouse or a keyboard.</p>
+        <p>Here it will run badly or not at all. It can also make your device hot and drain the battery.</p>
+        <div class="choices"><button type="submit" autofocus>Continue anyway</button></div>
+      </form>
+    </dialog>
+    <dialog id="farewell" class="menu" aria-labelledby="farewell-title">
+      <form method="dialog">
+        <h2 id="farewell-title">Goodbye</h2>
+        <p>You can close this tab now. Ctrl and W does it.</p>
+        <div class="choices"><button type="submit" autofocus>Come back</button></div>
+      </form>
+    </dialog>
+    <dialog id="warning" class="menu" aria-labelledby="warning-title">
+      <form method="dialog">
+        <h2 id="warning-title">Trigger and content warning</h2>
+        <p>This story is dark in places. It has:</p>
+        <ul>
+          <li>death</li>
+          <li>mentions and discussion of god</li>
+          <li>violence and blood</li>
+          <li>whispers and heavy breathing</li>
+          <li>sudden loud sounds</li>
+          <li>bright flashes of light</li>
+        </ul>
+        <p>You can stop at any time with Esc or P.</p>
+        <div class="choices"><button id="onward" type="submit" value="go" autofocus>I understand</button><button type="submit">Back</button></div>
+      </form>
+    </dialog>
+    <dialog id="gate" class="menu" aria-labelledby="gate-title">
+      <form method="dialog">
+        <h2 id="gate-title">Full screen only</h2>
+        <p>Nox Aeterna has to fill your whole screen. Go full screen to play or press F11.</p>
+        <div class="choices"><button id="fill" data-fullscreen type="button" autofocus>Go full screen</button><button id="unready" type="submit">Back</button></div>
+      </form>
+    </dialog>
+    <dialog id="chapters" class="menu" aria-labelledby="chapters-title">
+      <form method="dialog">
+        <h2 id="chapters-title">Chapters</h2>
+        <button data-play type="button"><i class="flame" aria-hidden="true"></i><span class="number"></span><span class="title"></span><span class="under">Play</span></button>
+        <ol start="2"></ol>
+        <div class="choices"><button type="submit">Back</button></div>
+      </form>
+    </dialog>
+    <dialog id="beneath" class="menu" aria-label="Something underneath">
+      <form method="dialog">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+        <div class="lines" role="status"></div>
+        <div class="choices"><button data-listen type="button" hidden>Listen</button><a data-keep hidden>Take it with you</a><button type="submit" autofocus>Back</button></div>
+      </form>
+    </dialog>
+    <dialog id="credits" class="menu" aria-labelledby="credits-title">
+      <form method="dialog">
+        <h2 id="credits-title" class="said">Credits</h2>
+        <div class="maker"><p>a world by</p><a href="https://micahcode.com" target="_blank" rel="noopener">Micah</a></div>
+        <div class="mine"><p>the story, the voice, the coding</p><small>with the help of Claude</small></div>
+        <div class="people"></div>
+        <p class="thanks">Thank you for playing.</p>
+        <div class="choices"><button type="submit">Back</button></div>
+      </form>
+    </dialog>
+    <button data-settings class="tool" type="button" aria-label="Settings"><kbd aria-hidden="true"></kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7" /><circle cx="12" cy="6" r="2" /><circle cx="8" cy="14" r="2" /></svg></button>
+    <button data-sound class="tool" type="button" aria-pressed="true" aria-label="Sound is on. Turn it off."><kbd aria-hidden="true">M</kbd>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" /><path class="waves" d="M13 7.5q1.6 2.5 0 5M15.4 5.4q3 4.6 0 9.2" /><path class="mute" d="M13.5 8l4 4M17.5 8l-4 4" /></svg>
+    </button>
+  </body>
+</html>
