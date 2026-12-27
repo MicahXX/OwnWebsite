@@ -1,6 +1,6 @@
-import { BoxGeometry, Color, DynamicDrawUsage, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=20";
-import { Block, BLOCK_STYLE } from "../world/blocks.js?v=20";
-import { inAir } from "./air.js?v=20";
+import { BoxGeometry, Color, DynamicDrawUsage, InstancedMesh, MeshLambertMaterial, Object3D } from "../../vendor/three.bundle.js?v=21";
+import { Block, BLOCK_STYLE } from "../world/blocks.js?v=21";
+import { inAir } from "./air.js?v=21";
 
 const CAPACITY = 700;
 const GRAVITY = 26;

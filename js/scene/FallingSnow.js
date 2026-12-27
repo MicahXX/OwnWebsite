@@ -1,5 +1,5 @@
-import { BufferAttribute, BufferGeometry, Points, ShaderMaterial, Vector3 } from "../../vendor/three.bundle.js?v=20";
-import { hash2 } from "../world/noise.js?v=20";
+import { BufferAttribute, BufferGeometry, Points, ShaderMaterial, Vector3 } from "../../vendor/three.bundle.js?v=21";
+import { hash2 } from "../world/noise.js?v=21";
 
 const BOX = 90;
 

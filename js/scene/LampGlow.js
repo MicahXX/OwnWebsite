@@ -1,6 +1,6 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from "../../vendor/three.bundle.js?v=20";
-import { Block } from "../world/blocks.js?v=20";
-import { SIZE } from "../world/layout.js?v=20";
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from "../../vendor/three.bundle.js?v=21";
+import { Block } from "../world/blocks.js?v=21";
+import { SIZE } from "../world/layout.js?v=21";
 
 /** Soft halos around lanterns: a cheap stand-in for a full bloom pass. */
 export class LampGlow {

@@ -1,4 +1,4 @@
-import { hash2 } from "./noise.js?v=20";
+import { hash2 } from "./noise.js?v=21";
 
 /**
  * Alan, the knight of Nox Aeterna, built from small blocks. Every part is a list of boxes

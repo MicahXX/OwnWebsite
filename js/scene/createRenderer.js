@@ -1,4 +1,4 @@
-import { WebGLRenderer } from "../../vendor/three.bundle.js?v=20";
+import { WebGLRenderer } from "../../vendor/three.bundle.js?v=21";
 
 /** From fastest to most likely to work. Edges are smoothed in the finishing pass, not by the canvas. */
 const ATTEMPTS = [

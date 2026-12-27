@@ -1,6 +1,6 @@
-import { CircleGeometry, Color, Reflector, ShaderMaterial } from "../../vendor/three.bundle.js?v=20";
-import { LAKE, WATER_LEVEL } from "../world/layout.js?v=20";
-import { AIR, airUniforms } from "./air.js?v=20";
+import { CircleGeometry, Color, Reflector, ShaderMaterial } from "../../vendor/three.bundle.js?v=21";
+import { LAKE, WATER_LEVEL } from "../world/layout.js?v=21";
+import { AIR, airUniforms } from "./air.js?v=21";
 
 /** Lake surface with a live mirror image, broken up by small waves and glints of moonlight. */
 export class Lake {

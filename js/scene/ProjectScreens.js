@@ -1,5 +1,5 @@
-import { Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from "../../vendor/three.bundle.js?v=20";
-import { SCREENS } from "../world/layout.js?v=20";
+import { Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from "../../vendor/three.bundle.js?v=21";
+import { SCREENS } from "../world/layout.js?v=21";
 
 /** Remaining brightness of a screen nobody is watching; the picture stays recognisable. */
 const OFF = 0.11;

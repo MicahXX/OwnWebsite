@@ -1,10 +1,10 @@
 import {
     BoxGeometry, BufferAttribute, BufferGeometry, Color, Group, MathUtils, Mesh, MeshBasicMaterial, MeshLambertMaterial, Vector3,
-} from "../../vendor/three.bundle.js?v=20";
-import { Block } from "../world/blocks.js?v=20";
-import { buildPart, KNIGHT_PARTS, KNIGHT_SCALE } from "../world/knight.js?v=20";
-import { KNIGHT } from "../world/layout.js?v=20";
-import { injectAir } from "./air.js?v=20";
+} from "../../vendor/three.bundle.js?v=21";
+import { Block } from "../world/blocks.js?v=21";
+import { buildPart, KNIGHT_PARTS, KNIGHT_SCALE } from "../world/knight.js?v=21";
+import { KNIGHT } from "../world/layout.js?v=21";
+import { injectAir } from "./air.js?v=21";
 
 const DOWN = new Vector3(0, -1, 0);
 /** Length of an upper arm and of a forearm up to the middle of the fist. */
@@ -13,6 +13,8 @@ const GRAVITY = 60;
 /** Height above the letters from which he drops in. */
 const DROP = 46;
 const FLAMES = 20;
+/** Seconds of the leap at the window: he is down, the cut begins, how long it takes. */
+const LEAP = { crouch: 0.2, cut: 0.86, cutting: 0.13 };
 const NIGHT = new Color(0.05, 0.055, 0.06);
 const FIRELIGHT = new Color(0.95, 0.42, 0.15);
 
@@ -35,10 +37,12 @@ export class Knight {
     #lift = 0;
     #turn = 0;
     #nod = 0;
+    /** @type {{t: number, camera: object, from: Vector3}|null} */
+    #leap = null;
     #landed = false;
     /** The visitor points at him: he lifts the sword and it catches fire. */
     noticed = false;
-    /** He has been clicked and stays with his sword raised. */
+    /** He has been clicked and is on his way into the game. */
     called = false;
     /** Told whenever he has landed, because his shadow has to be drawn. */
     onLand = () => {};
@@ -119,15 +123,64 @@ export class Knight {
         return { x: Math.floor(x), y: Math.round(y) + 3, z: Math.floor(z) + 2 };
     }
 
-    /** Middle of his chest in window pixels, for the way into the game. */
-    screenPosition = { x: 0, y: 0 };
+    /** Where his sword has met the window, -1 to 1 in both directions; null until then. */
+    hit = null;
 
-    /** @param {import("../../vendor/three.bundle.js").PerspectiveCamera} camera */
-    locate(camera) {
-        const at = this.object.position.clone();
-        at.y += 4.5;
-        at.project(camera);
-        this.screenPosition = { x: (at.x + 1) / 2 * innerWidth, y: (1 - at.y) / 2 * innerHeight };
+    /** He leaps off the letter at the window and strikes it. @param {import("../../vendor/three.bundle.js").PerspectiveCamera} camera */
+    attack(camera) {
+        this.called = true;
+        this.#leap = { t: 0, camera, from: this.object.position.clone() };
+    }
+
+    /** Back on his letter as if nothing had happened. */
+    rest() {
+        this.#leap = this.hit = null;
+        this.called = this.noticed = false;
+        this.#lift = 0;
+        this.object.position.set(KNIGHT.x, KNIGHT.y, KNIGHT.z);
+        this.object.rotation.set(0, 0, 0);
+    }
+
+    /** One moment of the leap: he crouches, flies, hangs in the air with the sword behind his head, cuts. */
+    #strike(dt, breath) {
+        const leap = this.#leap;
+        const { camera, from } = leap;
+        leap.t += dt;
+        const { smoothstep, lerp } = MathUtils;
+        const crouch = smoothstep(leap.t, 0, LEAP.crouch) * (1 - smoothstep(leap.t, LEAP.crouch, LEAP.crouch + 0.1));
+        const air = MathUtils.clamp((leap.t - LEAP.crouch) / (LEAP.cut - LEAP.crouch), 0, 1);
+        const way = 1 - (1 - air) ** 2.1;
+        const cut = MathUtils.clamp((leap.t - LEAP.cut) / LEAP.cutting, 0, 1) ** 1.6;
+        const drawn = smoothstep(leap.t, LEAP.crouch, LEAP.cut - 0.12);
+
+        // A place close before the lens, whatever part of the valley it looks at.
+        const eye = camera.position;
+        const at = new Vector3(0.02, -0.02, 0.5).unproject(camera).sub(eye).normalize().multiplyScalar(lerp(17, 14.5, cut)).add(eye);
+        const up = new Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+        at.addScaledVector(up, -19 * KNIGHT_SCALE);
+        const { position } = this.object;
+        position.lerpVectors(from, at, way);
+        position.y += Math.sin(way * Math.PI) * 7 - crouch * 0.6;
+        const facing = eye.clone();
+        facing.y = lerp(position.y, eye.y - 19 * KNIGHT_SCALE, way);
+        this.object.lookAt(facing);
+        this.object.rotateX(lerp(0, -0.12, drawn) + cut * 0.34);
+        this.object.rotateZ(lerp(0, -0.22, drawn) + cut * 0.42);
+        this.#figure.scale.set(1 + crouch * 0.10, 1 - crouch * 0.22, 1 + crouch * 0.10).multiplyScalar(KNIGHT_SCALE);
+
+        // Grip and blade: from beside the helmet, back over the right shoulder, down across the glass.
+        const lift = smoothstep(this.#lift, 0, 1);
+        this.#sword.position.set(lerp(lerp(-5.5, -3.5, drawn), 1.5, cut), lerp(lerp(15 + lift * 1.5, 29, drawn), 17, cut), lerp(lerp(5.5, 2, drawn), 9.5, cut));
+        this.#sword.rotation.set(lerp(lerp(-0.12, -0.95, drawn), 1.35, cut), 0, lerp(lerp(-(Math.PI - 0.16), -(Math.PI + 0.45), drawn), -(Math.PI - 0.75), cut));
+        this.#sword.updateMatrix();
+        for (const arm of this.#arms) this.#hold(arm, lerp(lift, 0.35, drawn), breath);
+        this.#head.rotation.set(lerp(-0.05, 0.12, cut), 0, 0);
+        this.#cape.forEach((piece, i) => piece.rotation.set((i ? 0.22 : 0.75) * smoothstep(air, 0, 0.35) + Math.sin(leap.t * 26 - i) * 0.09, 0, Math.sin(leap.t * 19 - i) * 0.05));
+
+        if (cut < 1) return;
+        this.object.updateMatrixWorld(true);
+        const { x, y } = this.#sword.localToWorld(new Vector3(0, -11, 0)).project(camera);
+        this.hit = { x: MathUtils.clamp(x, -0.5, 0.5), y: MathUtils.clamp(y, -0.5, 0.5) };
     }
 
     /**
@@ -137,11 +190,16 @@ export class Knight {
      */
     update(time, dt, pointer) {
         if (!this.object.visible) return;
-        this.#stand(Math.min(dt, 1 / 20));
+        if (!this.#leap) this.#stand(Math.min(dt, 1 / 20));
         const awake = this.noticed || this.called;
         this.#lift = MathUtils.damp(this.#lift, awake ? 1 : 0, awake ? 7 : 4, dt);
         const lift = MathUtils.smoothstep(this.#lift, 0, 1);
         const breath = Math.sin(time * 1.7);
+        if (this.#leap) {
+            this.#strike(Math.min(dt, 1 / 20), breath);
+            this.#burn(time, Math.max(lift, 0.4), 0.55);
+            return;
+        }
 
         this.#turn = MathUtils.damp(this.#turn, awake ? 0 : MathUtils.clamp((pointer.x + 0.5) * 0.7, -0.6, 0.6), 4, dt);
         this.#nod = MathUtils.damp(this.#nod, awake ? -0.05 : MathUtils.clamp(0.1 + pointer.y * 0.25, -0.15, 0.3), 4, dt);
@@ -203,10 +261,10 @@ export class Knight {
     }
 
     /** The last spark circles him. While the sword is raised it is in the blade. */
-    #burn(time, lift) {
+    #burn(time, lift, glow = 1) {
         const angle = time * 0.8;
         this.#ember.color.setRGB(9, 4.2, 1.2);
-        this.#armour.emissive.lerpColors(NIGHT, FIRELIGHT, lift * (0.85 + Math.sin(time * 11) * 0.1 + Math.sin(time * 27) * 0.05));
+        this.#armour.emissive.lerpColors(NIGHT, FIRELIGHT, glow * lift * (0.85 + Math.sin(time * 11) * 0.1 + Math.sin(time * 27) * 0.05));
         this.#spark.position.set(8.5 + Math.cos(angle) * 2, 25 + Math.sin(time * 1.4) * 1.5, 3 + Math.sin(angle) * 3);
         this.#spark.scale.setScalar((1.15 + Math.sin(time * 7) * 0.2) * Math.max(0.001, 1 - lift));
         this.#flames.forEach((piece, i) => {

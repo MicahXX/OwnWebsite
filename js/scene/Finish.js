@@ -1,6 +1,6 @@
 import {
     HalfFloatType, Mesh, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, UnsignedByteType, Vector2, WebGLRenderTarget,
-} from "../../vendor/three.bundle.js?v=20";
+} from "../../vendor/three.bundle.js?v=21";
 
 const LEVELS = 6;
 
@@ -121,9 +121,10 @@ export class Finish {
 
     /**
      * Turns the drawn picture into the final one on the canvas.
-     * @param {{textSide: number, time: number}} frame `textSide` blurs the left part, 0 to 1
+     * @param {{textSide: number, time: number, target?: WebGLRenderTarget|null}} frame `textSide` blurs the left part, 0 to 1;
+     *   `target` gets the picture instead of the canvas
      */
-    render({ textSide, time }) {
+    render({ textSide, time, target = null }) {
         let image = this.target;
         for (const { down } of this.#levels) {
             this.#shrink.uniforms.uImage.value = image.texture;
@@ -144,7 +145,7 @@ export class Finish {
         uniforms.uSoft.value = image.texture;
         uniforms.uTextSide.value = textSide;
         uniforms.uSeconds.value = time;
-        this.#draw(this.#combine, null);
+        this.#draw(this.#combine, target);
     }
 
     #draw(material, target) {

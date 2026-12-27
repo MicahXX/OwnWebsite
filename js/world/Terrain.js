@@ -1,5 +1,5 @@
-import { clamp01, fbm, noise2, ridged, smoothstep } from "./noise.js?v=20";
-import { HUT, LAKE, LETTERS, SCREENS, SIZE, STATIONS, SUMMIT } from "./layout.js?v=20";
+import { clamp01, fbm, noise2, ridged, smoothstep } from "./noise.js?v=21";
+import { HUT, LAKE, LETTERS, SCREENS, SIZE, STATIONS, SUMMIT } from "./layout.js?v=21";
 
 const VALLEY_FLOOR = 12;
 

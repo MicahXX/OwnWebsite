@@ -1,27 +1,28 @@
 import {
     DirectionalLight, HemisphereLight, MathUtils, NoToneMapping, PCFShadowMap, PerspectiveCamera, Scene, Vector4,
-} from "../../vendor/three.bundle.js?v=20";
-import { airUniforms } from "./air.js?v=20";
-import { SummitLight } from "./SummitLight.js?v=20";
-import { CableCar } from "./CableCar.js?v=20";
-import { CameraRig } from "./CameraRig.js?v=20";
-import { Clouds } from "./Clouds.js?v=20";
-import { createBackdrop } from "./createBackdrop.js?v=20";
-import { createRenderer } from "./createRenderer.js?v=20";
-import { Debris } from "./Debris.js?v=20";
-import { Finish } from "./Finish.js?v=20";
-import { Journey } from "./Journey.js?v=20";
-import { Knight } from "./Knight.js?v=20";
-import { Lake } from "./Lake.js?v=20";
-import { LampGlow } from "./LampGlow.js?v=20";
-import { Lightning } from "./Lightning.js?v=20";
-import { ProjectScreens } from "./ProjectScreens.js?v=20";
-import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=20";
-import { Sky } from "./Sky.js?v=20";
-import { Smoke } from "./Smoke.js?v=20";
-import { FallingSnow } from "./FallingSnow.js?v=20";
-import { createStops } from "./stops.js?v=20";
-import { ValleyMesh } from "./ValleyMesh.js?v=20";
+} from "../../vendor/three.bundle.js?v=21";
+import { airUniforms } from "./air.js?v=21";
+import { SummitLight } from "./SummitLight.js?v=21";
+import { CableCar } from "./CableCar.js?v=21";
+import { CameraRig } from "./CameraRig.js?v=21";
+import { Clouds } from "./Clouds.js?v=21";
+import { createBackdrop } from "./createBackdrop.js?v=21";
+import { createRenderer } from "./createRenderer.js?v=21";
+import { Debris } from "./Debris.js?v=21";
+import { Finish } from "./Finish.js?v=21";
+import { Journey } from "./Journey.js?v=21";
+import { Knight } from "./Knight.js?v=21";
+import { Lake } from "./Lake.js?v=21";
+import { LampGlow } from "./LampGlow.js?v=21";
+import { Lightning } from "./Lightning.js?v=21";
+import { ProjectScreens } from "./ProjectScreens.js?v=21";
+import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=21";
+import { Sky } from "./Sky.js?v=21";
+import { Shatter } from "./Shatter.js?v=21";
+import { Smoke } from "./Smoke.js?v=21";
+import { FallingSnow } from "./FallingSnow.js?v=21";
+import { createStops } from "./stops.js?v=21";
+import { ValleyMesh } from "./ValleyMesh.js?v=21";
 
 const SHADOW_REACH = 150;
 /** Phones redraw shadows and the mirror image less often than the picture itself. */
@@ -38,6 +39,10 @@ export class ValleyScene {
     #valley;
     #compact;
     #settled = false;
+    /** The window as glass, made as soon as the visitor shows interest in the knight. */
+    #shatter = null;
+    #breaking = false;
+    #onBroken = () => {};
     #height = 1;
     #riseFrames = 0;
     #textSide = 0;
@@ -168,6 +173,7 @@ export class ValleyScene {
      * @param {{time: number, dt: number}} frame
      */
     render({ time, dt }) {
+        if (this.#breaking) return this.#break(dt);
         this.#advanceRise(dt);
         const { ride, screens, mood } = this.journey.state;
         const { camera } = this;
@@ -195,6 +201,33 @@ export class ValleyScene {
         this.renderer.render(this.scene, camera);
         this.#textSide = MathUtils.damp(this.#textSide, this.textBeside ? 1 : 0, 6, dt);
         this.finish.render({ textSide: this.#textSide, time });
+        if (!this.knight?.hit) return;
+        // His sword is at the glass: from here on the window shows this picture until it breaks.
+        this.#shatter.prepare();
+        this.finish.render({ textSide: this.#textSide, time, target: this.#shatter.picture });
+        this.#shatter.begin(this.knight.hit);
+        this.#breaking = true;
+    }
+
+    /** The knight leaps at the window and breaks it. @param {() => void} onBroken told once nothing is left of it */
+    breakOut(onBroken) {
+        this.#shatter ??= new Shatter(this.renderer);
+        this.#onBroken = onBroken;
+        this.knight.attack(this.camera);
+    }
+
+    /** Puts everything back, the window and the knight. */
+    mend() {
+        this.#breaking = false;
+        this.knight.rest();
+    }
+
+    #break(dt) {
+        this.#shatter.render(Math.min(dt, MAX_DEBRIS_STEP));
+        if (!this.#shatter.over) return;
+        const done = this.#onBroken;
+        this.#onBroken = () => {};
+        done();
     }
 
     /** Lights the surroundings of a block, or lets the light go out when given nothing. */
@@ -211,8 +244,8 @@ export class ValleyScene {
             this.knight.object.visible = here;
             this.renderer.shadowMap.needsUpdate = true;
         }
+        if (this.knight.noticed) this.#shatter ??= new Shatter(this.renderer);
         this.knight.update(time, dt, this.pointer);
-        this.knight.locate(this.camera);
     }
 
     #fillAir(mood, time, dt) {

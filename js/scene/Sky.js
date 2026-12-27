@@ -1,8 +1,8 @@
 import {
     AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Group, Mesh, Points, ShaderMaterial, SphereGeometry,
-} from "../../vendor/three.bundle.js?v=20";
-import { hash2 } from "../world/noise.js?v=20";
-import { AIR, airUniforms } from "./air.js?v=20";
+} from "../../vendor/three.bundle.js?v=21";
+import { hash2 } from "../world/noise.js?v=21";
+import { AIR, airUniforms } from "./air.js?v=21";
 
 const RADIUS = 900;
 const STAR_COUNT = 1400;
