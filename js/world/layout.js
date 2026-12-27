@@ -13,6 +13,9 @@ export const LAKE = Object.freeze({ x: 104, z: 131, rx: 62, rz: 27 });
 /** The monument spelling the name on the north shore of the lake. */
 export const LETTERS = Object.freeze({ centerX: 104, z: 93, baseY: 13, depth: 4 });
 
+/** Where the knight stands: the middle of the top of the I. */
+export const KNIGHT = Object.freeze({ x: 88.5, y: 37, z: 95 });
+
 export const SUMMIT = Object.freeze({ x: 142, z: 13 });
 
 /** Summit cross, measured in blocks above the summit: top, crossbar, and reach of the bar to each side. */

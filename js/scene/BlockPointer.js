@@ -1,8 +1,8 @@
-import { BoxGeometry, EdgesGeometry, LineBasicMaterial, LineSegments, Raycaster, Vector2 } from "../../vendor/three.bundle.js?v=19";
+import { BoxGeometry, EdgesGeometry, LineBasicMaterial, LineSegments, Raycaster, Vector2 } from "../../vendor/three.bundle.js?v=20";
 
 const REACH = 420;
 
-/** Finds the block or project screen under the pointer and outlines it. */
+/** Finds the block, project screen or knight under the pointer and outlines blocks. */
 export class BlockPointer {
     #raycaster = new Raycaster();
     #pointer = new Vector2();
@@ -23,7 +23,7 @@ export class BlockPointer {
     /**
      * @param {number} clientX
      * @param {number} clientY
-     * @returns {{block: object|null, href: string|null, direction: number[]}}
+     * @returns {{block: object|null, href: string|null, knight: boolean, direction: number[]}}
      */
     pick(clientX, clientY) {
         const { clientWidth, clientHeight } = this.#scene.renderer.domElement;
@@ -34,14 +34,15 @@ export class BlockPointer {
         return {
             block,
             href: this.#scene.screens.linkAt(this.#raycaster, block?.distance),
+            knight: this.#scene.knight?.isAt(this.#raycaster, block?.distance) ?? false,
             direction: direction.toArray(),
         };
     }
 
-    /** Outlines a picked block, or hides the outline when given nothing. */
-    highlight(block) {
+    /** Outlines a picked block, or hides the outline when given nothing. `lit` is lit up without an outline. */
+    highlight(block, lit = null) {
         this.outline.visible = Boolean(block);
         if (block) this.outline.position.set(block.x + 0.5, block.y + 0.5, block.z + 0.5);
-        this.#scene.carrySpark(block);
+        this.#scene.carrySpark(block ?? lit);
     }
 }

@@ -1,5 +1,5 @@
-import { BoxGeometry, Curve, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, TubeGeometry, Vector3 } from "../../vendor/three.bundle.js?v=19";
-import { inAir } from "./air.js?v=19";
+import { BoxGeometry, Curve, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, TubeGeometry, Vector3 } from "../../vendor/three.bundle.js?v=20";
+import { inAir } from "./air.js?v=20";
 
 class CableCurve extends Curve {
     constructor(route, offset) {

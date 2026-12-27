@@ -1,17 +1,18 @@
-import { BlockEditor } from "./scene/BlockEditor.js?v=19";
-import { BlockPointer } from "./scene/BlockPointer.js?v=19";
-import { ValleyScene } from "./scene/ValleyScene.js?v=19";
-import { Flights } from "./ui/Flights.js?v=19";
-import { FrameMonitor } from "./ui/FrameMonitor.js?v=19";
-import { loadingScreen } from "./ui/loadingScreen.js?v=19";
-import { Navigation } from "./ui/Navigation.js?v=19";
-import { rememberOpening, wasOpeningSeen } from "./ui/openingSeen.js?v=19";
-import { PointerInput } from "./ui/PointerInput.js?v=19";
-import { ScrollRide } from "./ui/ScrollRide.js?v=19";
-import { setupCopyButtons } from "./ui/setupCopyButtons.js?v=19";
-import { showFlatPage } from "./ui/showFlatPage.js?v=19";
-import { startPosition } from "./ui/startPosition.js?v=19";
-import { createValley } from "./world/createValley.js?v=19";
+import { BlockEditor } from "./scene/BlockEditor.js?v=20";
+import { BlockPointer } from "./scene/BlockPointer.js?v=20";
+import { ValleyScene } from "./scene/ValleyScene.js?v=20";
+import { enterGame } from "./ui/enterGame.js?v=20";
+import { Flights } from "./ui/Flights.js?v=20";
+import { FrameMonitor } from "./ui/FrameMonitor.js?v=20";
+import { loadingScreen } from "./ui/loadingScreen.js?v=20";
+import { Navigation } from "./ui/Navigation.js?v=20";
+import { rememberOpening, wasOpeningSeen } from "./ui/openingSeen.js?v=20";
+import { PointerInput } from "./ui/PointerInput.js?v=20";
+import { ScrollRide } from "./ui/ScrollRide.js?v=20";
+import { setupCopyButtons } from "./ui/setupCopyButtons.js?v=20";
+import { showFlatPage } from "./ui/showFlatPage.js?v=20";
+import { startPosition } from "./ui/startPosition.js?v=20";
+import { createValley } from "./world/createValley.js?v=20";
 
 /** Longest step for flying blocks; bigger steps would push them through the ground. */
 const MAX_FRAME_SECONDS = 1 / 20;
@@ -30,6 +31,8 @@ const canvas = document.getElementById("valley");
 const stops = [...document.querySelectorAll("[data-stop]")];
 /** Same condition as in the stylesheets: portrait screens show the text below the valley. */
 const textBelow = matchMedia("(max-width: 760px), (max-aspect-ratio: 19/20)");
+/** The knight only comes to windows that are at least as large as on a laptop, and used with a mouse or touchpad. */
+const laptop = matchMedia("(min-width: 1024px) and (min-height: 520px) and (any-pointer: fine)");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 startPosition();
@@ -57,7 +60,9 @@ async function startValley() {
     rememberOpening();
     const scene = new ValleyScene(canvas, valley, {
         compact: Math.min(innerWidth, innerHeight) < 640, instant, stops: stops.map(stop => stop.dataset.stop),
+        knight: startsWithScenery ? { calm } : null,
     });
+    const { knight } = scene;
     let recovery;
     canvas.addEventListener("webglcontextlost", () => {
         recovery = setTimeout(() => showFlatPage("the graphics connection was lost"), RECOVERY_MS);
@@ -69,7 +74,9 @@ async function startValley() {
     // Reduced motion keeps the browser's plain jumps.
     const flights = calm ? null : new Flights({ ride, journey, stops });
     const editor = new BlockEditor(valley.world, scene);
-    const input = new PointerInput(canvas, { pointer: new BlockPointer(valley.world, scene), editor });
+    const input = new PointerInput(canvas, {
+        pointer: new BlockPointer(valley.world, scene), editor, knight, onKnight: () => enterGame(knight, { calm }),
+    });
     const monitor = new FrameMonitor(() => scene.reduceQuality());
 
     addEventListener("keydown", event => {
@@ -110,6 +117,8 @@ async function startValley() {
         editor.update(dt);
         const { classList } = document.documentElement;
         scene.textBeside = classList.contains("riding") && !classList.contains("flying") && !textBelow.matches;
+        scene.knightWanted = laptop.matches && !textBelow.matches;
+        scene.pointer = input.offset;
         scene.render({ time, dt: travel });
         if (elapsed < 1) monitor.tick(elapsed);
     };

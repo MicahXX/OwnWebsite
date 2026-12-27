@@ -1,26 +1,27 @@
 import {
     DirectionalLight, HemisphereLight, MathUtils, NoToneMapping, PCFShadowMap, PerspectiveCamera, Scene, Vector4,
-} from "../../vendor/three.bundle.js?v=19";
-import { airUniforms } from "./air.js?v=19";
-import { SummitLight } from "./SummitLight.js?v=19";
-import { CableCar } from "./CableCar.js?v=19";
-import { CameraRig } from "./CameraRig.js?v=19";
-import { Clouds } from "./Clouds.js?v=19";
-import { createBackdrop } from "./createBackdrop.js?v=19";
-import { createRenderer } from "./createRenderer.js?v=19";
-import { Debris } from "./Debris.js?v=19";
-import { Finish } from "./Finish.js?v=19";
-import { Journey } from "./Journey.js?v=19";
-import { Lake } from "./Lake.js?v=19";
-import { LampGlow } from "./LampGlow.js?v=19";
-import { Lightning } from "./Lightning.js?v=19";
-import { ProjectScreens } from "./ProjectScreens.js?v=19";
-import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=19";
-import { Sky } from "./Sky.js?v=19";
-import { Smoke } from "./Smoke.js?v=19";
-import { FallingSnow } from "./FallingSnow.js?v=19";
-import { createStops } from "./stops.js?v=19";
-import { ValleyMesh } from "./ValleyMesh.js?v=19";
+} from "../../vendor/three.bundle.js?v=20";
+import { airUniforms } from "./air.js?v=20";
+import { SummitLight } from "./SummitLight.js?v=20";
+import { CableCar } from "./CableCar.js?v=20";
+import { CameraRig } from "./CameraRig.js?v=20";
+import { Clouds } from "./Clouds.js?v=20";
+import { createBackdrop } from "./createBackdrop.js?v=20";
+import { createRenderer } from "./createRenderer.js?v=20";
+import { Debris } from "./Debris.js?v=20";
+import { Finish } from "./Finish.js?v=20";
+import { Journey } from "./Journey.js?v=20";
+import { Knight } from "./Knight.js?v=20";
+import { Lake } from "./Lake.js?v=20";
+import { LampGlow } from "./LampGlow.js?v=20";
+import { Lightning } from "./Lightning.js?v=20";
+import { ProjectScreens } from "./ProjectScreens.js?v=20";
+import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=20";
+import { Sky } from "./Sky.js?v=20";
+import { Smoke } from "./Smoke.js?v=20";
+import { FallingSnow } from "./FallingSnow.js?v=20";
+import { createStops } from "./stops.js?v=20";
+import { ValleyMesh } from "./ValleyMesh.js?v=20";
 
 const SHADOW_REACH = 150;
 /** Phones redraw shadows and the mirror image less often than the picture itself. */
@@ -44,14 +45,18 @@ export class ValleyScene {
     #spark = new Vector4(0, 0, 0, 0);
     /** Whether text covers the left part of the picture. */
     textBeside = false;
+    /** Whether the window is large enough for the knight. */
+    knightWanted = false;
+    /** Pointer offset from the screen centre, -1 to 1. */
+    pointer = { x: 0, y: 0 };
 
     /**
      * @param {HTMLCanvasElement} canvas
      * @param {ReturnType<import("../world/createValley.js").createValley>} valley
-     * @param {{compact: boolean, instant: boolean, stops: string[]}} options `compact` lowers detail for phones,
-     *   `instant` skips the opening animation, `stops` names the camera stops in page order
+     * @param {{compact: boolean, instant: boolean, stops: string[], knight: {calm: boolean}|null}} options `compact` lowers detail
+     *   for phones, `instant` skips the opening animation, `stops` names the camera stops in page order, `knight` puts Alan on the name
      */
-    constructor(canvas, valley, { compact, instant, stops }) {
+    constructor(canvas, valley, { compact, instant, stops, knight = null }) {
         this.#valley = valley;
         this.#compact = compact;
         this.renderer = createRenderer(canvas);
@@ -84,6 +89,12 @@ export class ValleyScene {
         this.snowfall = new FallingSnow(compact ? 900 : 2200);
         this.smoke.object.visible = false;
         this.cableCar.object.visible = false;
+
+        this.knight = knight && new Knight(valley.world, knight);
+        if (this.knight) {
+            this.scene.add(this.knight.object);
+            this.knight.onLand = () => { this.renderer.shadowMap.needsUpdate = true; };
+        }
 
         const parts = [
             this.mesh, this.debris, this.glow, this.screens, this.cableCar, this.sky, this.lake, this.clouds, this.smoke, this.snowfall, this.beacon, this.lightning,
@@ -179,6 +190,7 @@ export class ValleyScene {
         this.glow.update(camera, mood.lamps, pixels);
         this.snowfall.update(camera, time, mood.snow, pixels);
         this.debris.update(Math.min(dt, MAX_DEBRIS_STEP));
+        this.#updateKnight(time, dt);
         this.renderer.setRenderTarget(this.finish.target);
         this.renderer.render(this.scene, camera);
         this.#textSide = MathUtils.damp(this.#textSide, this.textBeside ? 1 : 0, 6, dt);
@@ -189,6 +201,18 @@ export class ValleyScene {
     carrySpark(block) {
         if (!block) return void (this.#spark.w = 0);
         this.#spark.set(block.x + 0.5, block.y + 1.5, block.z + 0.5, 1);
+    }
+
+    /** He comes once the valley has settled, and leaves when the window gets too small for him. */
+    #updateKnight(time, dt) {
+        if (!this.knight) return;
+        const here = this.#settled && this.knightWanted;
+        if (here !== this.knight.object.visible) {
+            this.knight.object.visible = here;
+            this.renderer.shadowMap.needsUpdate = true;
+        }
+        this.knight.update(time, dt, this.pointer);
+        this.knight.locate(this.camera);
     }
 
     #fillAir(mood, time, dt) {

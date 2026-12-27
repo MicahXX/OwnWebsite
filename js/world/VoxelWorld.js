@@ -1,5 +1,5 @@
-import { Block, BLOCK_STYLE } from "./blocks.js?v=19";
-import { SIZE } from "./layout.js?v=19";
+import { Block, BLOCK_STYLE } from "./blocks.js?v=20";
+import { SIZE } from "./layout.js?v=20";
 
 const STRIDE_Z = SIZE.x;
 const STRIDE_Y = SIZE.x * SIZE.z;

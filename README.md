@@ -35,6 +35,7 @@ Common changes:
 - Light, sky, mist, moon and sun: `js/scene/moods.js`. The portfolio runs through one night: moonlight at the lake, sunrise at the summit
 - Glow, blur behind text, grain: `js/scene/Finish.js`
 - Text and background colours: the top of `css/base.css`
+- The knight on the name: his blocks in `js/world/knight.js`, his movement in `js/scene/Knight.js`, the window size he needs in `js/main.js` (`laptop`)
 - Flight when a dock link is used: `depart` in `js/scene/Journey.js`
 
 Both pages share the same valley. Each section names its camera stop with `data-stop="name"`; the names are the keys in `stops.js`, and a stop picks its light with `mood`.

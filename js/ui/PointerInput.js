@@ -1,18 +1,22 @@
-import { Vector2 } from "../../vendor/three.bundle.js?v=19";
+import { Vector2 } from "../../vendor/three.bundle.js?v=20";
 
 const DRAG_TOLERANCE = 7;
 /** Size of the hole; from far away a single block would be too small to notice. */
 const RIDE_SMASH_RADIUS = 1.8;
 
-/** Routes pointer events on the canvas to project links or breaks the block under it. */
+/** Routes pointer events on the canvas to project links and the knight, or breaks the block under it. */
 export class PointerInput {
     /** Pointer offset from the screen centre, -1 to 1. */
     offset = new Vector2();
     #pointer;
     #editor;
     #hover = null;
+    #knight;
+    #onKnight;
 
-    constructor(canvas, { pointer, editor }) {
+    constructor(canvas, { pointer, editor, knight = null, onKnight = () => {} }) {
+        this.#knight = knight;
+        this.#onKnight = onKnight;
         this.#pointer = pointer;
         this.#editor = editor;
         let press = null;
@@ -36,7 +40,8 @@ export class PointerInput {
 
     #activate({ clientX, clientY }) {
         const hit = this.#pointer.pick(clientX, clientY);
-        if (hit.href) this.#open(hit.href);
+        if (hit.knight) this.#onKnight();
+        else if (hit.href) this.#open(hit.href);
         else if (hit.block) this.#editor.smash(hit.block, hit.direction.map(value => value * -7), RIDE_SMASH_RADIUS);
     }
 
@@ -48,7 +53,9 @@ export class PointerInput {
     /** Refreshes the outline under a resting mouse while the camera moves. */
     update() {
         const hit = this.#hover && this.#pointer.pick(this.#hover.x, this.#hover.y);
-        this.#pointer.highlight(hit && !hit.href ? hit.block : null);
-        this.canvas.style.cursor = hit?.href ? "pointer" : hit?.block ? "crosshair" : "";
+        const link = hit?.href || hit?.knight;
+        if (this.#knight) this.#knight.noticed = Boolean(hit?.knight);
+        this.#pointer.highlight(hit && !link ? hit.block : null, hit?.knight ? this.#knight.fire : null);
+        this.canvas.style.cursor = link ? "pointer" : hit?.block ? "crosshair" : "";
     }
 }

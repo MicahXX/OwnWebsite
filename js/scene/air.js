@@ -1,5 +1,5 @@
-import { Color, Vector3, Vector4 } from "../../vendor/three.bundle.js?v=19";
-import { WATER_LEVEL } from "../world/layout.js?v=19";
+import { Color, Vector3, Vector4 } from "../../vendor/three.bundle.js?v=20";
+import { WATER_LEVEL } from "../world/layout.js?v=20";
 
 /** Shared by everything that stands in the open, so sky, mist and light always match. */
 export const airUniforms = {
