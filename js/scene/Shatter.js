@@ -1,7 +1,7 @@
 import {
     AdditiveBlending, BufferAttribute, BufferGeometry, DoubleSide, HalfFloatType, MathUtils, Mesh, PerspectiveCamera, PlaneGeometry, Points, Scene,
     ShaderMaterial, SRGBColorSpace, TextureLoader, Vector2, WebGLRenderTarget,
-} from "../../vendor/three.bundle.js?v=21";
+} from "../../vendor/three.bundle.js?v=23";
 
 const BEHIND = "img/veyrholt.webp";
 /** Seconds after the blow: the cracks jump on, the glass gives way, the dark comes, everything is over. */

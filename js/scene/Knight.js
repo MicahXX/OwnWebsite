@@ -1,10 +1,10 @@
 import {
     BoxGeometry, BufferAttribute, BufferGeometry, Color, Group, MathUtils, Mesh, MeshBasicMaterial, MeshLambertMaterial, Vector3,
-} from "../../vendor/three.bundle.js?v=21";
-import { Block } from "../world/blocks.js?v=21";
-import { buildPart, KNIGHT_PARTS, KNIGHT_SCALE } from "../world/knight.js?v=21";
-import { KNIGHT } from "../world/layout.js?v=21";
-import { injectAir } from "./air.js?v=21";
+} from "../../vendor/three.bundle.js?v=23";
+import { Block } from "../world/blocks.js?v=23";
+import { buildPart, KNIGHT_PARTS, KNIGHT_SCALE } from "../world/knight.js?v=23";
+import { KNIGHT } from "../world/layout.js?v=23";
+import { injectAir } from "./air.js?v=23";
 
 const DOWN = new Vector3(0, -1, 0);
 /** Length of an upper arm and of a forearm up to the middle of the fist. */

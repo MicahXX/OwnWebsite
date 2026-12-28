@@ -1,9 +1,9 @@
-import { BufferAttribute, BufferGeometry, Color, Mesh } from "../../vendor/three.bundle.js?v=21";
-import { SIZE } from "../world/layout.js?v=21";
-import { hash2 } from "../world/noise.js?v=21";
-import { Terrain } from "../world/Terrain.js?v=21";
-import { breathe } from "./breathe.js?v=21";
-import { createBlockMaterial } from "./riseMaterial.js?v=21";
+import { BufferAttribute, BufferGeometry, Color, Mesh } from "../../vendor/three.bundle.js?v=23";
+import { SIZE } from "../world/layout.js?v=23";
+import { hash2 } from "../world/noise.js?v=23";
+import { Terrain } from "../world/Terrain.js?v=23";
+import { breathe } from "./breathe.js?v=23";
+import { createBlockMaterial } from "./riseMaterial.js?v=23";
 
 /** Rings around the detailed world: blocks get coarser with distance. */
 const RINGS = [

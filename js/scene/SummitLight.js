@@ -1,5 +1,5 @@
-import { AdditiveBlending, BoxGeometry, Group, Mesh, PlaneGeometry, PointLight, ShaderMaterial } from "../../vendor/three.bundle.js?v=21";
-import { CROSS, SUMMIT } from "../world/layout.js?v=21";
+import { AdditiveBlending, BoxGeometry, Group, Mesh, PlaneGeometry, PointLight, ShaderMaterial } from "../../vendor/three.bundle.js?v=23";
+import { CROSS, SUMMIT } from "../world/layout.js?v=23";
 
 const BEAM_HEIGHT = 190;
 const HALO_SIZE = 46;

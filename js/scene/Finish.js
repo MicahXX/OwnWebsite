@@ -1,6 +1,6 @@
 import {
     HalfFloatType, Mesh, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, UnsignedByteType, Vector2, WebGLRenderTarget,
-} from "../../vendor/three.bundle.js?v=21";
+} from "../../vendor/three.bundle.js?v=23";
 
 const LEVELS = 6;
 

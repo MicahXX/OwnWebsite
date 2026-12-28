@@ -1,18 +1,18 @@
-import { BlockEditor } from "./scene/BlockEditor.js?v=21";
-import { BlockPointer } from "./scene/BlockPointer.js?v=21";
-import { ValleyScene } from "./scene/ValleyScene.js?v=21";
-import { enterGame } from "./ui/enterGame.js?v=21";
-import { Flights } from "./ui/Flights.js?v=21";
-import { FrameMonitor } from "./ui/FrameMonitor.js?v=21";
-import { loadingScreen } from "./ui/loadingScreen.js?v=21";
-import { Navigation } from "./ui/Navigation.js?v=21";
-import { rememberOpening, wasOpeningSeen } from "./ui/openingSeen.js?v=21";
-import { PointerInput } from "./ui/PointerInput.js?v=21";
-import { ScrollRide } from "./ui/ScrollRide.js?v=21";
-import { setupCopyButtons } from "./ui/setupCopyButtons.js?v=21";
-import { showFlatPage } from "./ui/showFlatPage.js?v=21";
-import { startPosition } from "./ui/startPosition.js?v=21";
-import { createValley } from "./world/createValley.js?v=21";
+import { BlockEditor } from "./scene/BlockEditor.js?v=23";
+import { BlockPointer } from "./scene/BlockPointer.js?v=23";
+import { ValleyScene } from "./scene/ValleyScene.js?v=23";
+import { enterGame } from "./ui/enterGame.js?v=23";
+import { Flights } from "./ui/Flights.js?v=23";
+import { FrameMonitor } from "./ui/FrameMonitor.js?v=23";
+import { loadingScreen } from "./ui/loadingScreen.js?v=23";
+import { Navigation } from "./ui/Navigation.js?v=23";
+import { rememberOpening, wasOpeningSeen } from "./ui/openingSeen.js?v=23";
+import { PointerInput } from "./ui/PointerInput.js?v=23";
+import { ScrollRide } from "./ui/ScrollRide.js?v=23";
+import { setupCopyButtons } from "./ui/setupCopyButtons.js?v=23";
+import { showFlatPage } from "./ui/showFlatPage.js?v=23";
+import { startPosition } from "./ui/startPosition.js?v=23";
+import { createValley } from "./world/createValley.js?v=23";
 
 /** Longest step for flying blocks; bigger steps would push them through the ground. */
 const MAX_FRAME_SECONDS = 1 / 20;

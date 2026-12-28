@@ -1,5 +1,5 @@
-import { Vector3 } from "../../vendor/three.bundle.js?v=21";
-import { HUT, SCREENS, STATIONS, SUMMIT } from "../world/layout.js?v=21";
+import { Vector3 } from "../../vendor/three.bundle.js?v=23";
+import { HUT, SCREENS, STATIONS, SUMMIT } from "../world/layout.js?v=23";
 
 /**
  * @typedef {object} Framing

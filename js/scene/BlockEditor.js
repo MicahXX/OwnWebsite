@@ -1,4 +1,4 @@
-import { Block } from "../world/blocks.js?v=21";
+import { Block } from "../world/blocks.js?v=23";
 
 const LAMP_REACH = 15;
 /** The valley repairs itself this long after the last broken block. */

@@ -70,6 +70,10 @@
     opacity: 0.45;
 }
 
+.dock .dock-hire {
+    color: var(--gold);
+}
+
 /* Touch screens keep the last tapped link "hovered", so this is for mice only. */
 @media (hover: hover) {
     .dock a:hover {

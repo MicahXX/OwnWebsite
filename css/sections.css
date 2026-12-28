@@ -400,6 +400,47 @@ main {
     font-weight: 500;
 }
 
+.project .reviews-title {
+    margin: 1.4rem 0 0.9rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.lead + .offer {
+    margin-top: 1.5rem;
+}
+
+.steps {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding-left: 1.4rem;
+    color: var(--soft);
+}
+
+.steps li::marker {
+    color: var(--gold);
+    font-family: var(--heading);
+}
+
+.steps b {
+    color: var(--paper);
+    font-weight: 500;
+}
+
+.hire-link {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-color: #ffc27a73;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+}
+
+.hire-link:hover {
+    color: var(--accent);
+}
+
 blockquote {
     padding: 1.2rem 0;
     border-top: 1px solid var(--line);
@@ -563,7 +604,7 @@ blockquote a:hover {
 }
 
 /* Narrow phones: long addresses stay in one piece */
-@media (max-width: 380px) {
+@media (max-width: 420px) {
     .contacts :is(a, div) {
         grid-template-columns: 4.2rem 1fr;
     }

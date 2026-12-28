@@ -1,7 +1,7 @@
-import { Block } from "./blocks.js?v=21";
-import { CROSS, HUT, LAKE, LETTERS, SCREENS, SIZE, STATIONS, SUMMIT } from "./layout.js?v=21";
-import { hash2 } from "./noise.js?v=21";
-import { WORDMARK } from "./wordmark.js?v=21";
+import { Block } from "./blocks.js?v=23";
+import { CROSS, HUT, LAKE, LETTERS, SCREENS, SIZE, STATIONS, SUMMIT } from "./layout.js?v=23";
+import { hash2 } from "./noise.js?v=23";
+import { WORDMARK } from "./wordmark.js?v=23";
 
 /** Ground cover: snow higher up, bare rock on cliffs, grass and patchy snow in the valley. */
 export function paintTerrain(world, terrain) {

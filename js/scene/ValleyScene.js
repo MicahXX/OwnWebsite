@@ -1,28 +1,28 @@
 import {
     DirectionalLight, HemisphereLight, MathUtils, NoToneMapping, PCFShadowMap, PerspectiveCamera, Scene, Vector4,
-} from "../../vendor/three.bundle.js?v=21";
-import { airUniforms } from "./air.js?v=21";
-import { SummitLight } from "./SummitLight.js?v=21";
-import { CableCar } from "./CableCar.js?v=21";
-import { CameraRig } from "./CameraRig.js?v=21";
-import { Clouds } from "./Clouds.js?v=21";
-import { createBackdrop } from "./createBackdrop.js?v=21";
-import { createRenderer } from "./createRenderer.js?v=21";
-import { Debris } from "./Debris.js?v=21";
-import { Finish } from "./Finish.js?v=21";
-import { Journey } from "./Journey.js?v=21";
-import { Knight } from "./Knight.js?v=21";
-import { Lake } from "./Lake.js?v=21";
-import { LampGlow } from "./LampGlow.js?v=21";
-import { Lightning } from "./Lightning.js?v=21";
-import { ProjectScreens } from "./ProjectScreens.js?v=21";
-import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=21";
-import { Sky } from "./Sky.js?v=21";
-import { Shatter } from "./Shatter.js?v=21";
-import { Smoke } from "./Smoke.js?v=21";
-import { FallingSnow } from "./FallingSnow.js?v=21";
-import { createStops } from "./stops.js?v=21";
-import { ValleyMesh } from "./ValleyMesh.js?v=21";
+} from "../../vendor/three.bundle.js?v=23";
+import { airUniforms } from "./air.js?v=23";
+import { SummitLight } from "./SummitLight.js?v=23";
+import { CableCar } from "./CableCar.js?v=23";
+import { CameraRig } from "./CameraRig.js?v=23";
+import { Clouds } from "./Clouds.js?v=23";
+import { createBackdrop } from "./createBackdrop.js?v=23";
+import { createRenderer } from "./createRenderer.js?v=23";
+import { Debris } from "./Debris.js?v=23";
+import { Finish } from "./Finish.js?v=23";
+import { Journey } from "./Journey.js?v=23";
+import { Knight } from "./Knight.js?v=23";
+import { Lake } from "./Lake.js?v=23";
+import { LampGlow } from "./LampGlow.js?v=23";
+import { Lightning } from "./Lightning.js?v=23";
+import { ProjectScreens } from "./ProjectScreens.js?v=23";
+import { blockUniforms, RISE_DURATION } from "./riseMaterial.js?v=23";
+import { Sky } from "./Sky.js?v=23";
+import { Shatter } from "./Shatter.js?v=23";
+import { Smoke } from "./Smoke.js?v=23";
+import { FallingSnow } from "./FallingSnow.js?v=23";
+import { createStops } from "./stops.js?v=23";
+import { ValleyMesh } from "./ValleyMesh.js?v=23";
 
 const SHADOW_REACH = 150;
 /** Phones redraw shadows and the mirror image less often than the picture itself. */
