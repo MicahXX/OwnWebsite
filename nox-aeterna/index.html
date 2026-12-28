@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><circle cx='16' cy='16' r='9' fill='%23ff7a2f' opacity='.35'/><circle cx='16' cy='16' r='4.5' fill='%23ffe2b0'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-kwAF9rL0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C9TI8sWp.css">
+    <script type="module" crossorigin src="./assets/index-BEMdkoMB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BzgDk7Qw.css">
   </head>
   <body>
     <canvas aria-hidden="true"></canvas>
@@ -44,17 +44,18 @@
       <svg viewBox="0 0 28 36" aria-hidden="true"><circle class="lap" cx="14" cy="17.5" r="22" pathLength="1" /><rect x="5" y="3" width="18" height="29" rx="9" /><path class="press" d="M14 3.6A8.4 8.4 0 0 0 5.6 12v3.6H14z" /><path class="wheel" d="M14 9v4.5" /><path class="up" d="M10.5 7L14 3.5 17.5 7" /><path class="down" d="M10.5 28.5L14 32l3.5-3.5" /></svg>
       <span></span>
     </div>
-    <div id="prompt" role="status"><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle class="seat" r="34" /><circle class="ring" r="34" /><g class="mouse"><rect x="-9" y="-14.5" width="18" height="29" rx="9" /><path d="M0-14A8.4 8.4 0 0 0-8.4-5.5V-2H0z" /></g></svg><b></b><span></span></div>
-    <div id="keys" aria-hidden="true"><span data-key="W">W</span><span data-key="A">A</span><span data-key="S">S</span><span data-key="D">D</span><span data-key="Shift">Shift</span><span data-key="Space">Space</span></div>
-    <div id="arms" aria-hidden="true"><p data-key="Strike"><b>Click</b> strike</p><p data-key="Strong"><b>Hold click</b> strong strike</p><p data-key="Ward"><b>Right click</b> parry</p><p data-key="Roll"><b>Q</b> roll</p></div>
-    <div id="lives" aria-hidden="true"><p>Alan<i></i><em></em><s><u></u></s></p><p><b></b><i></i><em></em></p></div>
+    <div id="lives" aria-hidden="true"><p><strong>Alan</strong><small></small><i></i><em></em><s><u></u></s></p><p><b></b><i></i><em></em></p></div>
     <div id="doom" aria-hidden="true"><b></b><output></output><i><u></u><u></u></i></div>
+    <div id="growth" aria-hidden="true"><p><span></span><b></b></p><i><u></u></i></div>
+    <div id="belt" aria-hidden="true"></div>
+    <div id="gains" role="status"></div>
+    <div id="reach" role="status"><kbd>E</kbd><span></span></div>
     <div id="voice" role="status"></div>
     <section id="prologue" aria-live="polite" hidden><svg width="0" height="0" aria-hidden="true"><filter id="cut" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="4" result="w" /><feDisplacementMap in="SourceGraphic" in2="w" scale="9" result="d" /><feTurbulence type="fractalNoise" baseFrequency=".35 .5" numOctaves="2" seed="9" /><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  .9 .9 0 0 -.62" result="g" /><feComposite in="g" in2="d" operator="in" /><feBlend in2="d" mode="soft-light" /></filter></svg><div class="book"></div><small></small></section>
     <div id="trail" aria-hidden="true"></div>
     <section id="start" class="menu" aria-label="Start">
       <p class="name" aria-hidden="true">Nox Aeterna</p>
-      <p class="alpha">Alpha Version 1.3</p>
+      <p class="alpha">Alpha Version 1.4</p>
       <p class="chapter"></p>
       <div class="notes">
         <p><strong>This is very graphics intensive.</strong> Everything here is drawn live and it will work your computer hard. A desktop PC is recommended.</p>
@@ -91,7 +92,22 @@
       <form method="dialog">
         <h2 id="pause-title">Paused</h2>
         <p>Click anywhere to resume.</p>
+        <dl class="controls">
+          <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Run</dd></div><div><dt><kbd>Click</kbd></dt><dd>Strike</dd></div>
+          <div><dt><kbd>Shift</kbd></dt><dd>Run faster</dd></div><div><dt><kbd>Hold click</kbd></dt><dd>Strong strike</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>Jump and climb</dd></div><div><dt><kbd>Right click</kbd></dt><dd>Parry</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>Pick up</dd></div><div><dt><kbd>Q</kbd></dt><dd>Roll</dd></div>
+          <div><dt><kbd>I</kbd></dt><dd>Backpack</dd></div><div><dt><kbd>Tab</kbd></dt><dd>Watch one enemy</dd></div>
+          <div><dt><kbd>M</kbd></dt><dd>Sound on or off</dd></div><div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Use your belt</dd></div>
+        </dl>
         <div class="choices"><button type="submit" autofocus>Resume</button><button data-settings type="button">Settings</button></div>
+      </form>
+    </dialog>
+    <dialog id="backpack" class="menu" aria-labelledby="backpack-title">
+      <form method="dialog">
+        <h2 id="backpack-title">Backpack</h2>
+        <div class="bag"><div class="has"><div class="worn"></div><div class="goods"></div></div><div class="about" aria-live="polite"></div><div class="self"></div></div>
+        <div class="choices"><button type="submit">Back</button></div>
       </form>
     </dialog>
     <dialog id="phone" class="menu" aria-labelledby="phone-title">
@@ -158,6 +174,7 @@
       </form>
     </dialog>
     <button data-settings class="tool" type="button" aria-label="Settings"><kbd aria-hidden="true"></kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7" /><circle cx="12" cy="6" r="2" /><circle cx="8" cy="14" r="2" /></svg></button>
+    <button data-backpack class="tool" type="button" aria-label="Backpack"><kbd aria-hidden="true">I</kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8.5a5 5 0 0 1 10 0V17H5zM8 4V2.8h4V4M5 11.5h10M8.5 11.5v2h3v-2" /></svg></button>
     <button data-sound class="tool" type="button" aria-pressed="true" aria-label="Sound is on. Turn it off."><kbd aria-hidden="true">M</kbd>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" /><path class="waves" d="M13 7.5q1.6 2.5 0 5M15.4 5.4q3 4.6 0 9.2" /><path class="mute" d="M13.5 8l4 4M17.5 8l-4 4" /></svg>
     </button>
