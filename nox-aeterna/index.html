@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><circle cx='16' cy='16' r='9' fill='%23ff7a2f' opacity='.35'/><circle cx='16' cy='16' r='4.5' fill='%23ffe2b0'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-Df8zGOEn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C19pGT80.css">
+    <script type="module" crossorigin src="./assets/index-Burp45s7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ChkXQ2TU.css">
   </head>
   <body>
     <canvas aria-hidden="true"></canvas>
@@ -55,37 +55,33 @@
     <div id="trail" aria-hidden="true"></div>
     <section id="start" class="menu" aria-label="Start">
       <p class="name" aria-hidden="true">Nox Aeterna</p>
-      <p class="alpha">Alpha Version 1.5</p>
       <p class="chapter"></p>
+      <button id="enter" type="button" disabled>Enter</button>
+      <p id="progress" role="status">Loading</p>
+      <div class="choices"><button data-chapters type="button">Chapters</button><button data-settings type="button">Settings</button><button data-exit type="button">Exit</button></div>
+      <div class="corner"><span class="alpha">Alpha Version 2.0, still unfinished</span><button data-page="news" type="button">Changelog</button></div><div class="corner right"><button data-credits type="button">Credits</button></div>
       <div class="notes">
-        <p><strong>This is very graphics intensive.</strong> Everything here is drawn live and it will work your computer hard. A desktop PC is recommended.</p>
-        <p class="windowed"><strong>Go full screen.</strong> It is made to fill everything you can see. F11 works too.</p>
-        <p>Use a mouse and turn the sound on.</p>
+        <p>Best on a strong desktop PC with a mouse and the sound on.<span class="windowed"> <button data-fullscreen type="button">Go full screen</button></span></p>
         <p id="machine" hidden></p>
         <p id="won" hidden><strong>You carry the Morning Star.</strong> You saw it through to the end.</p>
       </div>
-      <button id="enter" type="button" disabled>Enter</button>
-      <div class="choices"><button data-fullscreen class="windowed" type="button">Full screen</button><button data-chapters type="button">Chapters</button><button data-page="keys" type="button">Controls</button><button data-page="news" type="button">What’s new</button><button data-settings type="button">Settings</button><button data-credits type="button">Credits</button><button data-exit type="button">Exit</button></div>
-      <p id="progress" role="status">Loading</p>
     </section>
-    <dialog id="settings" class="menu" aria-labelledby="settings-title">
+    <dialog id="settings" class="menu page" aria-labelledby="settings-title">
       <form method="dialog">
         <h2 id="settings-title">Settings</h2>
-        <fieldset><legend>Graphics</legend>
-          <label><input type="radio" name="graphics" value="auto" />Auto</label><label><input type="radio" name="graphics" value="low" />Low</label><label><input type="radio" name="graphics" value="medium" />Medium</label><label><input type="radio" name="graphics" value="high" />High</label><label><input type="radio" name="graphics" value="ultra" />Ultra</label>
-          <p>What you need for about 40 frames a second at 1080p. If it stutters go down one step.</p>
-          <p id="yours"></p>
-        </fieldset>
-        <div class="pair"><div class="row"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" /></div>
-        <div class="row"><label for="mouse">Mouse speed</label><input id="mouse" type="range" min="20" max="300" step="5" /></div></div>
-        <div class="pair"><fieldset id="flame" hidden><legend>Flame</legend>
-          <label><input type="radio" name="flame" value="ember" />Ember</label><label><input type="radio" name="flame" value="star" />Morning Star</label>
-        </fieldset>
-        <fieldset><legend>Camera</legend>
-          <label><input type="radio" name="motion" value="full" />Moving</label><label><input type="radio" name="motion" value="still" />Still</label>
-          </fieldset></div>
-        <p class="aside">Still fades between places instead of flying. Choose it if motion makes you dizzy.</p>
-        <div class="choices"><button type="submit">Back</button><button data-page="keys" type="button">Controls</button><button id="fullscreen" data-fullscreen type="button">Go full screen</button><button id="forget" type="button">Forget my progress</button><button id="leave" type="button" hidden>Exit to start screen</button></div>
+        <div class="sets">
+          <div class="set" role="radiogroup" aria-labelledby="set-graphics"><span id="set-graphics">Graphics</span>
+            <div class="pick five"><label><input type="radio" name="graphics" value="auto" />Auto</label><label><input type="radio" name="graphics" value="low" />Low</label><label><input type="radio" name="graphics" value="medium" />Medium</label><label><input type="radio" name="graphics" value="high" />High</label><label><input type="radio" name="graphics" value="ultra" />Ultra</label></div>
+            <p id="yours"></p><p>Below each one is what you need for about 40 frames a second at 1080p. If it stutters go down one step.</p></div>
+          <div class="set"><label for="volume">Volume</label><div class="slide"><input id="volume" type="range" min="0" max="100" /><output for="volume"></output></div></div>
+          <div class="set"><label for="mouse">Mouse speed</label><div class="slide"><input id="mouse" type="range" min="20" max="300" step="5" /><output for="mouse"></output></div></div>
+          <div class="set" role="radiogroup" aria-labelledby="set-camera"><span id="set-camera">Camera</span>
+            <div class="pick"><label><input type="radio" name="motion" value="full" />Moving</label><label><input type="radio" name="motion" value="still" />Still</label></div>
+            <p>Still fades between places instead of flying. Choose it if motion makes you dizzy.</p></div>
+          <div class="set" id="flame" role="radiogroup" aria-labelledby="set-flame" hidden><span id="set-flame">Flame</span>
+            <div class="pick"><label><input type="radio" name="flame" value="ember" />Ember</label><label><input type="radio" name="flame" value="star" />Morning Star</label></div></div>
+        </div>
+        <div class="choices"><button type="submit"><kbd aria-hidden="true">Esc</kbd>Back</button><button data-page="keys" type="button">Controls</button><button id="fullscreen" data-fullscreen type="button">Go full screen</button><button id="leave" type="button" hidden>Exit to start screen</button></div>
       </form>
     </dialog>
     <dialog id="pause" class="menu" aria-labelledby="pause-title">
@@ -117,16 +113,17 @@
           <section><h3>Walk</h3><dl><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><i>or</i><kbd>Arrows</kbd></dt><dd>Run</dd></div><div><dt><kbd>Shift</kbd></dt><dd>Run faster</dd></div><div><dt><kbd>Space</kbd></dt><dd>Jump. At a ledge Alan climbs up</dd></div><div><dt><kbd>Q</kbd></dt><dd>Roll</dd></div><div><dt><kbd>Mouse</kbd></dt><dd>Look around</dd></div></dl></section>
           <section><h3>Fight</h3><dl><div><dt><kbd>Click</kbd></dt><dd>Strike. Click again to go on</dd></div><div><dt><kbd>Hold click</kbd><i>or</i><kbd>R</kbd></dt><dd>Strong strike</dd></div><div><dt><kbd>Right click</kbd><i>or</i><kbd>F</kbd></dt><dd>Parry, just before a blow lands</dd></div><div><dt><kbd>Space</kbd><i>then</i><kbd>Click</kbd></dt><dd>Strike from above</dd></div><div><dt><kbd>Tab</kbd><i>or</i><kbd>C</kbd></dt><dd>Watch one enemy, or let go</dd></div><div><dt><kbd>Wheel</kbd></dt><dd>Watch the next one</dd></div></dl></section>
           <section><h3>Carry</h3><dl><div><dt><kbd>E</kbd></dt><dd>Pick up, open a chest</dd></div><div><dt><kbd>I</kbd></dt><dd>Backpack</dd></div><div><dt><kbd>1</kbd></dt><dd>Drink from your flask</dd></div><div><dt><kbd>2</kbd></dt><dd>Throw a fire pot</dd></div><div><dt><kbd>3</kbd></dt><dd>Set your sword on fire</dd></div></dl></section>
-          <section><h3>Game</h3><dl><div><dt><kbd>Esc</kbd><i>or</i><kbd>P</kbd></dt><dd>Settings</dd></div><div><dt><kbd>M</kbd></dt><dd>Sound on or off</dd></div><div><dt><kbd>F11</kbd></dt><dd>Full screen</dd></div></dl></section>
+          <section><h3>Game</h3><dl><div><dt><kbd>Esc</kbd><i>or</i><kbd>P</kbd></dt><dd>Settings</dd></div><div><dt>Hold <kbd>Esc</kbd></dt><dd>Leave full screen</dd></div><div><dt><kbd>M</kbd></dt><dd>Sound on or off</dd></div><div><dt><kbd>F11</kbd></dt><dd>Full screen</dd></div></dl></section>
         </div>
-        <div class="choices"><button type="submit" autofocus>Back</button></div>
+        <div class="choices"><button type="submit" autofocus><kbd aria-hidden="true">Esc</kbd>Back</button></div>
       </form>
     </dialog>
     <dialog id="news" class="menu page" aria-labelledby="news-title">
       <form method="dialog">
-        <h2 id="news-title">What’s new</h2>
+        <h2 id="news-title">Changelog</h2>
+        <div class="views" aria-hidden="true"></div>
         <div class="told"><nav class="versions" aria-label="Versions"></nav><div class="told-of" aria-live="polite"></div></div>
-        <div class="choices"><button type="submit" autofocus>Back</button></div>
+        <div class="choices"><button type="submit" autofocus><kbd aria-hidden="true">Esc</kbd>Back</button></div>
       </form>
     </dialog>
     <dialog id="phone" class="menu" aria-labelledby="phone-title">
@@ -167,12 +164,12 @@
         <div class="choices"><button id="fill" data-fullscreen type="button" autofocus>Go full screen</button><button id="unready" type="submit">Back</button></div>
       </form>
     </dialog>
-    <dialog id="chapters" class="menu" aria-labelledby="chapters-title">
+    <dialog id="chapters" class="menu page" aria-labelledby="chapters-title">
       <form method="dialog">
         <h2 id="chapters-title">Chapters</h2>
-        <button data-play type="button"><i class="flame" aria-hidden="true"></i><span class="number"></span><span class="title"></span><span class="under">Play</span></button>
+        <button data-play type="button"><img src="./told/one.webp" alt="" loading="lazy" /><i class="flame" aria-hidden="true"></i><span class="number"></span><span class="title"></span><span class="under">Play</span></button>
         <ol start="2"></ol>
-        <div class="choices"><button type="submit">Back</button></div>
+        <div class="choices"><button type="submit"><kbd aria-hidden="true">Esc</kbd>Back</button></div>
       </form>
     </dialog>
     <dialog id="beneath" class="menu" aria-label="Something underneath">
