@@ -9,8 +9,8 @@
     <meta name="description" content="A dark world in your browser. One knight, the last spark and a black sun. Nothing to install." />
     <meta property="og:type" content="website" /><meta property="og:title" content="Nox Aeterna" /><meta property="og:description" content="A dark world in your browser. One knight, the last spark and a black sun. Nothing to install." /><meta property="og:url" content="https://micahcode.com/nox-aeterna/" /><meta property="og:image" content="https://micahcode.com/nox-aeterna/card.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><circle cx='16' cy='16' r='9' fill='%23ff7a2f' opacity='.35'/><circle cx='16' cy='16' r='4.5' fill='%23ffe2b0'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-mP-S5OQ8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BbYA6FoU.css">
+    <script type="module" crossorigin src="./assets/index-DTTGZ9oH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DiwZuD0b.css">
   </head>
   <body>
     <canvas aria-hidden="true"></canvas>
@@ -61,8 +61,8 @@
       <i class="glow" aria-hidden="true"></i>
       <button id="enter" type="button" disabled>Enter</button>
       <p id="progress" role="status">Loading</p>
-      <div class="choices"><button data-chapters type="button">Chapters</button><button data-settings type="button">Settings</button><button data-credits type="button">Credits</button><button data-exit type="button">Exit</button></div>
-      <div class="corner"><span class="alpha">Alpha Version 2.0</span><button data-page="news" type="button">Changelog</button></div>
+      <div class="choices"><button id="anew" type="button">Start over</button><button data-runs type="button">Playthroughs</button><button data-chapters type="button">Chapters</button><button data-settings type="button">Settings</button><button data-credits type="button">Credits</button><button data-exit type="button">Exit</button></div>
+      <div class="corner"><span class="alpha">Alpha Version 2.1</span><button data-page="news" type="button">Changelog</button></div>
       <div class="notes">
         <p>Best on a strong desktop PC with a mouse and the sound on.<span class="windowed"> <button data-fullscreen type="button">Go full screen</button></span></p>
         <p id="machine" hidden></p>
@@ -165,6 +165,14 @@
         <h2 id="gate-title">Full screen only</h2>
         <p>Nox Aeterna has to fill your whole screen. Go full screen to play or press F11.</p>
         <div class="choices"><button id="fill" data-fullscreen type="button" autofocus>Go full screen</button><button id="unready" type="submit">Back</button></div>
+      </form>
+    </dialog>
+    <dialog id="runs" class="menu page" aria-labelledby="runs-title">
+      <form method="dialog">
+        <h2 id="runs-title">Playthroughs</h2>
+        <p role="status"></p>
+        <ol></ol>
+        <div class="choices"><button data-new type="button">New playthrough</button><button type="submit"><kbd aria-hidden="true">Esc</kbd>Back</button></div>
       </form>
     </dialog>
     <dialog id="chapters" class="menu page" aria-labelledby="chapters-title">
