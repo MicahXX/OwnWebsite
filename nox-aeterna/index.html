@@ -9,18 +9,19 @@
     <meta name="description" content="A dark world in your browser. One knight, the last spark and a black sun. Nothing to install." />
     <meta property="og:type" content="website" /><meta property="og:title" content="Nox Aeterna" /><meta property="og:description" content="A dark world in your browser. One knight, the last spark and a black sun. Nothing to install." /><meta property="og:url" content="https://micahcode.com/nox-aeterna/" /><meta property="og:image" content="https://micahcode.com/nox-aeterna/card.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><circle cx='16' cy='16' r='9' fill='%23ff7a2f' opacity='.35'/><circle cx='16' cy='16' r='4.5' fill='%23ffe2b0'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-DTTGZ9oH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DiwZuD0b.css">
+    <script type="module" crossorigin src="./assets/index-BtLc7NE0.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/parts-73GYmzwi.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dnl1GM8r.css">
   </head>
   <body>
     <canvas aria-hidden="true"></canvas>
     <main class="said">
       <h1>Nox Aeterna</h1>
-      <p>Once upon a time there was a knight named Alan. He was on his way home.</p>
-      <p>One night he found a little spark. It was the very last one in the world.</p>
-      <p>“Please help me,” said the spark. “There is a land where the Darkness has hidden the sun. Nobody there can sleep.”</p>
-      <p>So Alan followed the little spark. He never once asked where it was taking him.</p>
-      <p>They walked for a very long time. Alan forgot the way home. Then he forgot that he had one.</p>
+      <p>Before the long night there was a knight. His name was Alan. He was on his way home.</p>
+      <p>One night he found a spark. It was the last one in the world.</p>
+      <p>It said: “There is a land where the Darkness has hidden the sun. Nobody there can sleep.”</p>
+      <p>So Alan followed it. He never once asked where it was taking him.</p>
+      <p>They walked until he forgot the way home. Then he forgot that he had one.</p>
       <p>And then the spark said: “We are here.”</p>
       <p>It is the middle of the day. The sun is black.</p>
       <p>These people knelt to wait for the morning. They never got to rest.</p>
@@ -51,7 +52,7 @@
     <div id="growth" aria-hidden="true"><p><span></span><b></b></p><i><u></u></i></div>
     <div id="belt" aria-hidden="true"></div>
     <div id="gains" role="status"></div>
-    <div id="reach" role="status"><kbd>E</kbd><span></span></div>
+    <div id="reach" role="status"><kbd data-key="take">E</kbd><span></span></div>
     <div id="voice" role="status"></div>
     <section id="prologue" hidden><p class="said" aria-live="polite"></p><small></small></section>
     <div id="trail" aria-hidden="true"></div>
@@ -62,9 +63,9 @@
       <button id="enter" type="button" disabled>Enter</button>
       <p id="progress" role="status">Loading</p>
       <div class="choices"><button id="anew" type="button">Start over</button><button data-runs type="button">Playthroughs</button><button data-chapters type="button">Chapters</button><button data-settings type="button">Settings</button><button data-credits type="button">Credits</button><button data-exit type="button">Exit</button></div>
-      <div class="corner"><span class="alpha">Alpha Version 2.1</span><button data-page="news" type="button">Changelog</button></div>
+      <div class="corner"><span class="alpha">Alpha Version 2.2</span><button data-page="news" type="button">Changelog</button><button data-page="terms" type="button">Terms and contact</button></div>
       <div class="notes">
-        <p>Best on a strong desktop PC with a mouse and the sound on.<span class="windowed"> <button data-fullscreen type="button">Go full screen</button></span></p>
+        <p>Best on a strong desktop PC with a mouse and the sound on.<span class="windowed"> Press <kbd>F11</kbd> for full screen.</span></p>
         <p id="machine" hidden></p>
         <p id="won" hidden><strong>You carry the Morning Star.</strong> You saw it through to the end.</p>
       </div>
@@ -72,19 +73,44 @@
     <dialog id="settings" class="menu page" aria-labelledby="settings-title">
       <form method="dialog">
         <h2 id="settings-title">Settings</h2>
-        <div class="sets">
-          <div class="set" role="radiogroup" aria-labelledby="set-graphics"><span id="set-graphics">Graphics</span>
-            <div class="pick five"><label><input type="radio" name="graphics" value="auto" />Auto</label><label><input type="radio" name="graphics" value="low" />Low</label><label><input type="radio" name="graphics" value="medium" />Medium</label><label><input type="radio" name="graphics" value="high" />High</label><label><input type="radio" name="graphics" value="ultra" />Ultra</label></div>
-            <p id="yours"></p><p>Below each one is what you need for about 40 frames a second at 1080p. If it stutters go down one step.</p></div>
-          <div class="set"><label for="volume">Volume</label><div class="slide"><input id="volume" type="range" min="0" max="100" /><output for="volume"></output></div></div>
-          <div class="set"><label for="mouse">Mouse speed</label><div class="slide"><input id="mouse" type="range" min="20" max="300" step="5" /><output for="mouse"></output></div></div>
-          <div class="set" role="radiogroup" aria-labelledby="set-camera"><span id="set-camera">Camera</span>
-            <div class="pick"><label><input type="radio" name="motion" value="full" />Moving</label><label><input type="radio" name="motion" value="still" />Still</label></div>
-            <p>Still fades between places instead of flying. Choose it if motion makes you dizzy.</p></div>
-          <div class="set" id="flame" role="radiogroup" aria-labelledby="set-flame" hidden><span id="set-flame">Flame</span>
-            <div class="pick"><label><input type="radio" name="flame" value="ember" />Ember</label><label><input type="radio" name="flame" value="star" />Morning Star</label></div></div>
+        <div class="parts">
+          <div class="versions" role="tablist" aria-labelledby="settings-title" aria-orientation="vertical"><button type="button" role="tab" id="tab-picture" value="picture" aria-controls="part-picture">Graphics</button><button type="button" role="tab" id="tab-sound" value="sound" aria-controls="part-sound">Sound</button><button type="button" role="tab" id="tab-camera" value="camera" aria-controls="part-camera">Camera</button><button type="button" role="tab" id="tab-subtitles" value="subtitles" aria-controls="part-subtitles">Subtitles</button><button type="button" role="tab" id="tab-controls" value="controls" aria-controls="part-controls">Controls</button></div>
+          <div class="sets" role="tabpanel" id="part-picture" data-part="picture" aria-labelledby="tab-picture" hidden>
+            <div class="set" role="radiogroup" aria-labelledby="set-graphics"><span id="set-graphics">Quality</span>
+              <div class="pick five"><label><input type="radio" name="graphics" value="auto" />Auto</label><label><input type="radio" name="graphics" value="low" />Low</label><label><input type="radio" name="graphics" value="medium" />Medium</label><label><input type="radio" name="graphics" value="high" />High</label><label><input type="radio" name="graphics" value="ultra" />Ultra</label></div>
+              <p id="yours"></p><p>Below each one is what you need for about 40 frames a second at 1080p. If it stutters go down one step.</p></div>
+            <div class="set"><span>Screen</span><p class="full">Press <kbd>F11</kbd> to go in or out of full screen.</p></div>
+            <div class="set" id="flame" hidden role="radiogroup" aria-labelledby="set-star"><span id="set-star">Flame</span><div class="pick"><label><input type="radio" name="star" value="no" data-turn />Ember</label><label><input type="radio" name="star" value="yes" data-turn />Morning Star</label></div></div>
+          </div>
+          <div class="sets" role="tabpanel" id="part-sound" data-part="sound" aria-labelledby="tab-sound" hidden>
+            <div class="set"><label for="volume">Everything</label><div class="slide"><input id="volume" type="range" min="0" max="100" step="1" /><output for="volume"></output></div></div>
+            <div class="set"><label for="music">Music</label><div class="slide"><input id="music" type="range" min="0" max="100" step="1" /><output for="music"></output></div></div>
+            <div class="set"><label for="voices">Voices</label><div class="slide"><input id="voices" type="range" min="0" max="100" step="1" /><output for="voices"></output></div></div>
+            <div class="set"><label for="effects">Effects</label><div class="slide"><input id="effects" type="range" min="0" max="100" step="1" /><output for="effects"></output></div><p>Steel, steps, enemies and the menus.</p></div>
+            <div class="set"><label for="land">Surroundings</label><div class="slide"><input id="land" type="range" min="0" max="100" step="1" /><output for="land"></output></div><p>Wind, water and fire.</p></div>
+          </div>
+          <div class="sets" role="tabpanel" id="part-camera" data-part="camera" aria-labelledby="tab-camera" hidden>
+            <div class="set"><label for="mouse">Mouse sideways</label><div class="slide"><input id="mouse" type="range" min="20" max="300" step="5" data-as="times" /><output for="mouse"></output></div></div>
+            <div class="set"><label for="rise">Mouse up and down</label><div class="slide"><input id="rise" type="range" min="20" max="300" step="5" data-as="times" /><output for="rise"></output></div></div>
+            <div class="set"><label for="stick">Controller stick</label><div class="slide"><input id="stick" type="range" min="20" max="300" step="5" data-as="times" /><output for="stick"></output></div></div>
+            <div class="set" role="radiogroup" aria-labelledby="set-flipped"><span id="set-flipped">Up and down</span><div class="pick"><label><input type="radio" name="flipped" value="no" data-turn />Normal</label><label><input type="radio" name="flipped" value="yes" data-turn />Reversed</label></div></div>
+            <div class="set" role="radiogroup" aria-labelledby="set-trails"><span id="set-trails">Turns by itself</span><div class="pick"><label><input type="radio" name="trails" value="yes" data-turn />Yes</label><label><input type="radio" name="trails" value="no" data-turn />No</label></div><p>It comes round a little when Alan runs sideways.</p></div>
+            <div class="set"><label for="shake">Shaking</label><div class="slide"><input id="shake" type="range" min="0" max="100" step="1" /><output for="shake"></output></div><p>When something heavy hits the ground.</p></div>
+            <div class="set" role="radiogroup" aria-labelledby="set-still"><span id="set-still">Between places</span><div class="pick"><label><input type="radio" name="still" value="no" data-turn />Fly</label><label><input type="radio" name="still" value="yes" data-turn />Fade</label></div><p>Choose Fade if motion makes you dizzy.</p></div>
+          </div>
+          <div class="sets" role="tabpanel" id="part-subtitles" data-part="subtitles" aria-labelledby="tab-subtitles" hidden>
+            <div class="set" role="radiogroup" aria-labelledby="set-subtitles"><span id="set-subtitles">Subtitles</span><div class="pick"><label><input type="radio" name="subtitles" value="yes" data-turn />On</label><label><input type="radio" name="subtitles" value="no" data-turn />Off</label></div></div>
+            <div class="set" role="radiogroup" aria-labelledby="set-names"><span id="set-names">Who speaks</span><div class="pick"><label><input type="radio" name="names" value="yes" data-turn />Shown</label><label><input type="radio" name="names" value="no" data-turn />Hidden</label></div></div>
+            <div class="set"><label for="size">Size</label><div class="slide"><input id="size" type="range" min="80" max="180" step="5" /><output for="size"></output></div></div>
+            <div class="set" role="radiogroup" aria-labelledby="set-shade"><span id="set-shade">Behind the words</span><div class="pick"><label><input type="radio" name="shade" value="none" />Nothing</label><label><input type="radio" name="shade" value="soft" />Soft shade</label><label><input type="radio" name="shade" value="dark" />Dark</label></div></div>
+            <div class="trial" aria-hidden="true"><div class="sample"><b>The Darkness</b><span>Closer. Let me see what I let go.</span></div></div>
+          </div>
+          <div class="keys" role="tabpanel" id="part-controls" data-part="controls" aria-labelledby="tab-controls" hidden>
+            <div class="binds"></div>
+            <p class="more">Hold strike and let go for a strong strike. Strike in the air to come down sword first. With somebody in his eyes the wheel moves on to the next one. <span id="keys-full">Hold Esc to leave full screen.</span></p>
+          </div>
         </div>
-        <div class="choices"><button type="submit"><kbd aria-hidden="true">Esc</kbd>Back</button><button data-page="keys" type="button">Controls</button><button id="fullscreen" data-fullscreen type="button">Go full screen</button><button id="leave" type="button" hidden>Exit to start screen</button></div>
+        <div class="choices"><button type="submit"><kbd aria-hidden="true">Esc</kbd>Back</button><button data-reset type="button">Reset this page</button><button id="leave" type="button" hidden>Exit to start screen</button><p class="says" role="status"></p></div>
       </form>
     </dialog>
     <dialog id="pause" class="menu" aria-labelledby="pause-title">
@@ -92,14 +118,14 @@
         <h2 id="pause-title">Paused</h2>
         <p>Click anywhere to resume.</p>
         <dl class="controls">
-          <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Run</dd></div><div><dt><kbd>Click</kbd></dt><dd>Strike</dd></div>
-          <div><dt><kbd>Shift</kbd></dt><dd>Run faster</dd></div><div><dt><kbd>Hold click</kbd></dt><dd>Strong strike</dd></div>
-          <div><dt><kbd>Space</kbd></dt><dd>Jump and climb</dd></div><div><dt><kbd>Right click</kbd></dt><dd>Parry</dd></div>
-          <div><dt><kbd>E</kbd></dt><dd>Pick up</dd></div><div><dt><kbd>Q</kbd></dt><dd>Roll</dd></div>
-          <div><dt><kbd>I</kbd><kbd>M</kbd></dt><dd>Backpack and map</dd></div><div><dt><kbd>Tab</kbd></dt><dd>Watch one enemy</dd></div>
-          <div><dt><kbd>N</kbd></dt><dd>Sound on or off</dd></div><div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Use your belt</dd></div>
+          <div><dt><kbd data-key="forward">W</kbd><kbd data-key="left">A</kbd><kbd data-key="back">S</kbd><kbd data-key="right">D</kbd></dt><dd>Run</dd></div><div><dt><kbd data-key="strike">Click</kbd></dt><dd>Strike</dd></div>
+          <div><dt><kbd data-key="sprint">Shift</kbd></dt><dd>Run faster</dd></div><div><dt><kbd>Hold click</kbd></dt><dd>Strong strike</dd></div>
+          <div><dt><kbd data-key="jump">Space</kbd></dt><dd>Jump and climb</dd></div><div><dt><kbd data-key="parry">Right click</kbd></dt><dd>Parry</dd></div>
+          <div><dt><kbd data-key="take">E</kbd></dt><dd>Pick up</dd></div><div><dt><kbd data-key="roll">Q</kbd></dt><dd>Roll</dd></div>
+          <div><dt><kbd data-key="backpack">I</kbd><kbd data-key="map">M</kbd></dt><dd>Backpack and map</dd></div><div><dt><kbd data-key="watch">Tab</kbd></dt><dd>Watch one enemy</dd></div>
+          <div><dt><kbd data-key="sound">N</kbd></dt><dd>Sound on or off</dd></div><div><dt><kbd data-key="drink">1</kbd><kbd data-key="pot">2</kbd><kbd data-key="resin">3</kbd></dt><dd>Use your belt</dd></div>
         </dl>
-        <div class="choices"><button type="submit" autofocus>Resume</button><button data-photo type="submit">Photo mode</button><button data-page="keys" type="button">All controls</button><button data-settings type="button">Settings</button></div>
+        <div class="choices"><button type="submit" autofocus>Resume</button><button data-photo type="submit">Photo mode</button><button data-settings="controls" type="button">All controls</button><button data-settings type="button">Settings</button></div>
       </form>
     </dialog>
     <dialog id="backpack" class="menu" aria-labelledby="backpack-title">
@@ -109,14 +135,13 @@
         <div class="choices"><button type="submit">Back</button></div>
       </form>
     </dialog>
-    <dialog id="keys" class="menu page" aria-labelledby="keys-title">
+    <dialog id="terms" class="menu page" aria-labelledby="terms-title">
       <form method="dialog">
-        <h2 id="keys-title">Controls</h2>
-        <div class="groups">
-          <section><h3>Walk</h3><dl><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><i>or</i><kbd>Arrows</kbd></dt><dd>Run</dd></div><div><dt><kbd>Shift</kbd></dt><dd>Run faster</dd></div><div><dt><kbd>Space</kbd></dt><dd>Jump. At a ledge Alan climbs up</dd></div><div><dt><kbd>Q</kbd></dt><dd>Roll</dd></div><div><dt><kbd>Mouse</kbd></dt><dd>Look around</dd></div></dl></section>
-          <section><h3>Fight</h3><dl><div><dt><kbd>Click</kbd></dt><dd>Strike. Click again to go on</dd></div><div><dt><kbd>Hold click</kbd><i>or</i><kbd>R</kbd></dt><dd>Strong strike</dd></div><div><dt><kbd>Right click</kbd><i>or</i><kbd>F</kbd></dt><dd>Parry, just before a blow lands</dd></div><div><dt><kbd>Space</kbd><i>then</i><kbd>Click</kbd></dt><dd>Strike from above</dd></div><div><dt><kbd>Tab</kbd><i>or</i><kbd>C</kbd></dt><dd>Watch one enemy, or let go</dd></div><div><dt><kbd>Wheel</kbd></dt><dd>Watch the next one</dd></div></dl></section>
-          <section><h3>Carry</h3><dl><div><dt><kbd>E</kbd></dt><dd>Pick up, open a chest</dd></div><div><dt><kbd>I</kbd></dt><dd>Backpack</dd></div><div><dt><kbd>M</kbd></dt><dd>Map of the land</dd></div><div><dt><kbd>1</kbd></dt><dd>Drink from your flask</dd></div><div><dt><kbd>2</kbd></dt><dd>Throw a fire pot</dd></div><div><dt><kbd>3</kbd></dt><dd>Set your sword on fire</dd></div></dl></section>
-          <section><h3>Game</h3><dl><div><dt><kbd>Esc</kbd><i>or</i><kbd>P</kbd></dt><dd>Settings</dd></div><div id="keys-full"><dt>Hold <kbd>Esc</kbd></dt><dd>Leave full screen</dd></div><div><dt><kbd>O</kbd></dt><dd>Photo mode</dd></div><div><dt><kbd>N</kbd></dt><dd>Sound on or off</dd></div><div><dt><kbd>F11</kbd></dt><dd>Full screen</dd></div></dl></section>
+        <h2 id="terms-title">Terms and contact</h2>
+        <div class="terms">
+          <section class="first"><h3>Your work, your name</h3><p>Nox Aeterna uses models, sounds, music, pictures and movements that other people made. They all stay theirs. Everyone stands in the credits.</p><p>If something of yours is in here and you do not want that, write to me and I will take it out. The same goes for your name in the credits. Just tell me what it is.</p><p class="mail"><a href="mailto:micahcodegg@gmail.com?subject=Nox%20Aeterna">micahcodegg@gmail.com</a></p></section>
+          <section><h3>The game</h3><p>I am Micah and I make this game for free. There are no ads and nothing to buy. You may play it, film it and share pictures of it.</p><p>It is an alpha. Things change, things break and a saved run can get lost.</p><p>Dark Souls, Elden Ring and Sekiro inspired it. It does not belong to them or to the people who made them.</p></section>
+          <section><h3>What is saved</h3><p>Your settings and your runs stay in this browser on your computer. Nobody else gets them, me included. If you clear the data of this page they are gone.</p><p>There are no accounts, no cookies and nothing that follows you around. The page is hosted by GitHub, which sees the address of every visitor. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a></p></section>
         </div>
         <div class="choices"><button type="submit" autofocus><kbd aria-hidden="true">Esc</kbd>Back</button></div>
       </form>
@@ -163,8 +188,8 @@
     <dialog id="gate" class="menu" aria-labelledby="gate-title">
       <form method="dialog">
         <h2 id="gate-title">Full screen only</h2>
-        <p>Nox Aeterna has to fill your whole screen. Go full screen to play or press F11.</p>
-        <div class="choices"><button id="fill" data-fullscreen type="button" autofocus>Go full screen</button><button id="unready" type="submit">Back</button></div>
+        <p>Nox Aeterna has to fill your whole screen. Press <kbd>F11</kbd>.</p>
+        <div class="choices"><button id="unready" type="submit" autofocus>Back</button></div>
       </form>
     </dialog>
     <dialog id="runs" class="menu page" aria-labelledby="runs-title">
@@ -196,14 +221,15 @@
         <div class="maker"><p>a world by</p><a href="https://micahcode.com" target="_blank" rel="noopener">Micah</a></div>
         <div class="mine"><p>the story, the voice, the coding</p></div>
         <div class="people"></div>
+        <p class="wish">Something of yours is in here and you do not want that? Or your name should not stand here? <button data-page="terms" type="button">Write to me</button></p>
         <p class="thanks">Thank you for playing.</p>
         <div class="choices"><button type="submit">Back</button></div>
       </form>
     </dialog>
-    <button data-settings class="tool" type="button" aria-label="Settings"><kbd aria-hidden="true"></kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7" /><circle cx="12" cy="6" r="2" /><circle cx="8" cy="14" r="2" /></svg></button>
-    <button data-backpack class="tool" type="button" aria-label="Backpack"><kbd aria-hidden="true">I</kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8.5a5 5 0 0 1 10 0V17H5zM8 4V2.8h4V4M5 11.5h10M8.5 11.5v2h3v-2" /></svg></button>
-    <button data-map class="tool" type="button" aria-label="Map"><kbd aria-hidden="true">M</kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5l4.500-2 5 2 4.500-2v11l-4.500 2-5-2-4.500 2zM7.500 3.500v11M12.500 5.500v11" /></svg></button>
-    <button data-sound class="tool" type="button" aria-pressed="true" aria-label="Sound is on. Turn it off."><kbd aria-hidden="true">N</kbd>
+    <button data-settings class="tool" type="button" aria-label="Settings"><kbd aria-hidden="true"><i data-key="settings">P</i></kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7" /><circle cx="12" cy="6" r="2" /><circle cx="8" cy="14" r="2" /></svg></button>
+    <button data-backpack class="tool" type="button" aria-label="Backpack"><kbd aria-hidden="true" data-key="backpack">I</kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8.5a5 5 0 0 1 10 0V17H5zM8 4V2.8h4V4M5 11.5h10M8.5 11.5v2h3v-2" /></svg></button>
+    <button data-map class="tool" type="button" aria-label="Map"><kbd aria-hidden="true" data-key="map">M</kbd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5l4.500-2 5 2 4.500-2v11l-4.500 2-5-2-4.500 2zM7.500 3.500v11M12.500 5.500v11" /></svg></button>
+    <button data-sound class="tool" type="button" aria-pressed="true" aria-label="Sound is on. Turn it off."><kbd aria-hidden="true" data-key="sound">N</kbd>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" /><path class="waves" d="M13 7.5q1.6 2.5 0 5M15.4 5.4q3 4.6 0 9.2" /><path class="mute" d="M13.5 8l4 4M17.5 8l-4 4" /></svg>
     </button>
   </body>
