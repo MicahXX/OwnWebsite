@@ -14,205 +14,203 @@
     <meta property="og:image" content="https://micahcode.com/img/preview.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The name MICAH built from blocks at a mountain lake at night">
+    <meta property="og:image:alt" content="The name MICAH in front of a blue moon made of blocks">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#0a1118">
+    <meta name="theme-color" content="#0a0e18">
     <link rel="icon" type="image/png" href="img/moon.png">
     <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/base.css?v=23">
-    <link rel="stylesheet" href="css/sections.css?v=23">
-    <link rel="stylesheet" href="css/dock.css?v=23">
-    <link rel="modulepreload" href="vendor/three.bundle.js?v=23">
-    <link rel="modulepreload" href="js/main.js?v=23">
-    <link rel="modulepreload" href="js/scene/BlockEditor.js?v=23">
-    <link rel="modulepreload" href="js/scene/BlockPointer.js?v=23">
-    <link rel="modulepreload" href="js/scene/CableCar.js?v=23">
-    <link rel="modulepreload" href="js/scene/CameraRig.js?v=23">
-    <link rel="modulepreload" href="js/scene/Clouds.js?v=23">
-    <link rel="modulepreload" href="js/scene/Debris.js?v=23">
-    <link rel="modulepreload" href="js/scene/FallingSnow.js?v=23">
-    <link rel="modulepreload" href="js/scene/Finish.js?v=23">
-    <link rel="modulepreload" href="js/scene/Journey.js?v=23">
-    <link rel="modulepreload" href="js/scene/Knight.js?v=23">
-    <link rel="modulepreload" href="js/scene/Lake.js?v=23">
-    <link rel="modulepreload" href="js/scene/LampGlow.js?v=23">
-    <link rel="modulepreload" href="js/scene/Lightning.js?v=23">
-    <link rel="modulepreload" href="js/scene/ProjectScreens.js?v=23">
-    <link rel="modulepreload" href="js/scene/Shatter.js?v=23">
-    <link rel="modulepreload" href="js/scene/Sky.js?v=23">
-    <link rel="modulepreload" href="js/scene/Smoke.js?v=23">
-    <link rel="modulepreload" href="js/scene/SummitLight.js?v=23">
-    <link rel="modulepreload" href="js/scene/ValleyMesh.js?v=23">
-    <link rel="modulepreload" href="js/scene/ValleyScene.js?v=23">
-    <link rel="modulepreload" href="js/scene/air.js?v=23">
-    <link rel="modulepreload" href="js/scene/blendState.js?v=23">
-    <link rel="modulepreload" href="js/scene/breathe.js?v=23">
-    <link rel="modulepreload" href="js/scene/createBackdrop.js?v=23">
-    <link rel="modulepreload" href="js/scene/createRenderer.js?v=23">
-    <link rel="modulepreload" href="js/scene/moods.js?v=23">
-    <link rel="modulepreload" href="js/scene/riseMaterial.js?v=23">
-    <link rel="modulepreload" href="js/scene/stops.js?v=23">
-    <link rel="modulepreload" href="js/ui/Flights.js?v=23">
-    <link rel="modulepreload" href="js/ui/FrameMonitor.js?v=23">
-    <link rel="modulepreload" href="js/ui/Navigation.js?v=23">
-    <link rel="modulepreload" href="js/ui/PointerInput.js?v=23">
-    <link rel="modulepreload" href="js/ui/ScrollRide.js?v=23">
-    <link rel="modulepreload" href="js/ui/enterGame.js?v=23">
-    <link rel="modulepreload" href="js/ui/loadingScreen.js?v=23">
-    <link rel="modulepreload" href="js/ui/openingSeen.js?v=23">
-    <link rel="modulepreload" href="js/ui/setupCopyButtons.js?v=23">
-    <link rel="modulepreload" href="js/ui/showFlatPage.js?v=23">
-    <link rel="modulepreload" href="js/ui/startPosition.js?v=23">
-    <link rel="modulepreload" href="js/world/ChunkMesher.js?v=23">
-    <link rel="modulepreload" href="js/world/Terrain.js?v=23">
-    <link rel="modulepreload" href="js/world/VoxelWorld.js?v=23">
-    <link rel="modulepreload" href="js/world/blocks.js?v=23">
-    <link rel="modulepreload" href="js/world/cableRoute.js?v=23">
-    <link rel="modulepreload" href="js/world/createValley.js?v=23">
-    <link rel="modulepreload" href="js/world/knight.js?v=23">
-    <link rel="modulepreload" href="js/world/layout.js?v=23">
-    <link rel="modulepreload" href="js/world/noise.js?v=23">
-    <link rel="modulepreload" href="js/world/structures.js?v=23">
-    <link rel="modulepreload" href="js/world/wordmark.js?v=23">
-    <noscript><style>#loading { display: none; } .picture { display: block !important; }</style></noscript>
+    <link rel="stylesheet" href="css/site.css?v=24">
+    <script type="module" src="js/site.js?v=24"></script>
+    <script type="module" src="js/order.js?v=24"></script>
+    <script type="module" src="js/moon.js?v=24"></script>
+    <script type="module" src="js/hire.js?v=24"></script>
 </head>
 <body>
-<div id="loading" role="status"><span class="sign" aria-hidden="true"></span><span class="spoken">Loading</span></div>
-<canvas id="valley" aria-hidden="true"></canvas>
-<div class="shade" aria-hidden="true"></div>
-
-<main>
-    <section id="home" class="stop" data-stop="station">
-        <div class="column">
-            <img class="avatar" src="img/micah.webp" alt="" width="84" height="84">
+<a class="skip" href="#content">Skip to the content</a>
+<main id="content">
+    <section id="start" class="hero services wrap" data-tint="#0a0e18">
+        <canvas id="moon" data-picture="img/moon.png" aria-hidden="true"></canvas>
+        <h1 aria-label="I build your website, mod or plugin"><span aria-hidden="true">I build your</span> <span id="word" aria-hidden="true">website</span></h1>
+        <div class="picks" role="group" aria-label="Services">
+            <button type="button" data-pick="website" aria-pressed="true">Website <b>from €300</b></button>
+            <button type="button" data-pick="mod" aria-pressed="false">Mod <b>from €70</b></button>
+            <button type="button" data-pick="plugin" aria-pressed="false">Plugin <b>from €50</b></button>
+        </div>
+        <div class="intro">
+            <p class="lead">Tell me your idea and I'll tell you the price.</p>
+            <div class="actions">
+                <a class="button" href="#order">Start an order</a>
+                <a class="button dark" href="#prices">See examples</a>
+            </div>
             <p class="status">Freelance commissions currently closed</p>
-            <h1 class="greeting">Hey, I'm Micah</h1>
-            <p class="lead lead-small">I build <em>websites</em>, <em>plugins</em> and <em>mods</em> for online communities. I'm a
-                16-year-old Computer Science student from Austria.</p>
-            <div class="actions">
-                <a class="btn-primary" href="#contact">Get a price</a>
-                <a class="btn-ghost" href="#services">See prices</a>
+        </div>
+    </section>
+
+    <div id="prices">
+    <section class="offer website wrap" data-tint="#14173a" aria-labelledby="website">
+        <figure class="deck browser">
+            <div role="group" aria-label="Pictures of websites I built">
+                <button type="button"><img src="img/pgnp.webp" alt="PGNP Events" width="1280" height="698" loading="lazy"></button>
+                <button type="button"><img src="img/pgnp-2.webp" alt="Past events of PGNP Events" width="1280" height="698" loading="lazy"></button>
+                <button type="button"><img src="img/pgnp-3.webp" alt="The game of PGNP Events with its leaderboard" width="1280" height="698" loading="lazy"></button>
             </div>
-            <h2 class="work-title">I've Worked With</h2>
-            <ul class="work">
-                <li><img src="img/valor-events.webp" alt="" width="38" height="38"><b>Valor Events</b><span>Head Developer</span></li>
-                <li><img src="img/shotgunraids.webp" alt="" width="38" height="38"><b>ShotgunRaids</b><span>1,000-player event</span></li>
-                <li><img src="img/pvphq.webp" alt="" width="38" height="38"><b>PvPHQ</b><span>Server Moderator</span></li>
+            <figcaption aria-live="polite">PGNP Events</figcaption>
+        </figure>
+        <div>
+            <h2 id="website">Website</h2>
+            <p class="price">from <b>€<span data-count>300</span></b></p>
+            <p class="lead">For communities, small businesses and portfolios.</p>
+            <ul class="points" data-in="list">
+                <li>Works on phones</li>
+                <li>Application forms</li>
+                <li>Logins</li>
+                <li>Leaderboards</li>
             </ul>
-        </div>
-    </section>
-
-    <section id="work" class="stop" data-stop="pgnp">
-        <div class="column project">
-            <h2 class="section-heading">Client Work</h2>
-            <img class="picture" src="img/pgnp.webp" alt="PGNP Events website preview" loading="lazy" width="1600" height="900">
-            <h3>PGNP Events</h3>
-            <p class="meta">Community website</p>
-            <p>Players apply in three stages on the site, and a leaderboard shows who is winning.</p>
-            <p class="links"><a href="https://pgnpevents.com/" target="_blank" rel="noopener noreferrer">View the Website</a></p>
-            <h3 class="reviews-title">Client Reviews</h3>
-            <blockquote>
-                <p>“Yeah, sure! I’d give it a 10/10.”</p>
-                <footer>by <a href="https://www.youtube.com/channel/UCM8U0SpLJtaTreScbY_i2Kw" target="_blank" rel="noopener noreferrer">pgnp</a> (Owner of <a href="https://discord.gg/vCDdDPaDXv" target="_blank" rel="noopener noreferrer">PGNP Events</a>)</footer>
-            </blockquote>
-            <blockquote>
-                <p>“I’d give the website a 10/10. I really liked it.”</p>
-                <footer>by <a href="https://www.twitch.tv/192mss" target="_blank" rel="noopener noreferrer">192ms</a> (Former Owner of <a href="https://discord.gg/PuWmYZDvPa" target="_blank" rel="noopener noreferrer">Valor Events</a>)</footer>
-            </blockquote>
-        </div>
-    </section>
-
-    <section id="services" class="stop" data-stop="cableway">
-        <div class="column">
-            <h2 class="section-heading">What I Offer</h2>
-            <article class="offer">
-                <h3>Website</h3>
-                <p class="price">from <b>€300</b> / site</p>
-                <p>For communities, small businesses and portfolios. Works on phones, and can have application forms, logins or leaderboards when you need them.</p>
-                <p class="links"><a href="https://pgnpevents.com/" target="_blank" rel="noopener noreferrer">Example Website</a></p>
-            </article>
-            <article class="offer">
-                <h3>Minecraft Mod</h3>
-                <p class="price">from <b>€70</b> / mod</p>
-                <p>Fabric mods with their own menus and live data from other services. My mods and plugins have over 20,000 downloads on Modrinth, most of them for HQTiers.</p>
-                <p class="links"><a href="https://modrinth.com/mod/hqtiers" target="_blank" rel="noopener noreferrer">Example Mod</a></p>
-            </article>
-            <article class="offer">
-                <h3>Minecraft Plugin</h3>
-                <p class="price">from <b>€50</b> / plugin</p>
-                <p>Paper plugins for your server, such as minigames, economy systems and event mechanics, for the Minecraft version you use.</p>
-                <p class="links"><a href="https://github.com/MicahXX/deathBanPlugin" target="_blank" rel="noopener noreferrer">Example Plugin</a></p>
-            </article>
-            <p class="terms"><b>The final price depends on how big your project is.</b> Two rounds of
-                changes are included, and anything extra is agreed first. Payments via PayPal or Crypto.</p>
-        </div>
-    </section>
-
-    <section id="monthly" class="stop" data-stop="workshop">
-        <div class="column">
-            <h2 class="section-heading">Monthly Care</h2>
-            <p class="lead lead-small">I can keep looking after your project once it's finished, so you don't have to.</p>
-            <article class="offer">
-                <h3>Website Care</h3>
-                <p class="price">up to <b>€40</b> / month</p>
-                <p>Hosting, backups and fixes, plus up to one hour of changes every month, such as new texts, pictures or prices. Small sites cost less.</p>
-            </article>
-            <article class="offer">
-                <h3>Plugin or Mod Care</h3>
-                <p class="price"><b>€15</b> / month</p>
-                <p>Bug fixes and updates to new Minecraft versions for one plugin or mod.</p>
-            </article>
-            <p class="terms"><b>You can cancel at the end of any month.</b> Monthly care is for projects I built. Already have a website
-                or plugin from someone else? Ask me and I'll take a look first.</p>
-        </div>
-    </section>
-
-    <section id="contact" class="stop" data-stop="peak">
-        <div class="column">
-            <h2 class="greeting">Get In Touch</h2>
-            <ol class="steps">
-                <li><b>Tell me your idea.</b> A few sentences are enough.</li>
-                <li><b>I'll tell you the price</b> and how long it takes.</li>
-                <li><b>Pay half and I start.</b> The rest is due when it's finished.</li>
-            </ol>
             <div class="actions">
-                <a class="btn-primary" href="mailto:micahcodegg@gmail.com?subject=Project%20idea&amp;body=Hey%20Micah%2C%0A%0AWhat%20I%20need%3A%20%0AWhen%20I%20need%20it%3A%20%0AMy%20budget%3A%20%0ALinks%20to%20things%20I%20like%3A%20%0A">Email me your idea</a>
+                <a class="button" href="#order" data-add="website">Add to my order</a>
+                <span class="links"><a href="https://pgnpevents.com/" target="_blank" rel="noopener noreferrer">Example website</a></span>
             </div>
-            <ul class="contacts">
-                <li><a href="mailto:micahcodegg@gmail.com">Email<span>micahcodegg@gmail.com</span></a>
-                    <button type="button" data-copy="micahcodegg@gmail.com">Copy</button></li>
-                <li><div>Discord<span>micahcode</span></div>
-                    <button type="button" data-copy="micahcode">Copy</button></li>
+        </div>
+    </section>
+
+    <section class="offer mod wrap" data-tint="#06282b" aria-labelledby="mod">
+        <figure class="deck">
+            <div role="group" aria-label="Pictures of mods I built">
+                <button type="button"><img src="img/hqtiers.webp" alt="The leaderboard in HQTiers" width="1280" height="698" loading="lazy"></button>
+                <button type="button"><img src="img/scl-vanilla.webp" alt="A settings menu made with SoloConfigLib" width="1280" height="698" loading="lazy"></button>
+                <button type="button"><img src="img/enemy-ready.webp" alt="Shield colors in Sweaty" width="1280" height="698" loading="lazy"></button>
+            </div>
+            <figcaption aria-live="polite">The leaderboard in HQTiers</figcaption>
+        </figure>
+        <div>
+            <h2 id="mod">Minecraft mod</h2>
+            <p class="price">from <b>€<span data-count>70</span></b></p>
+            <p class="lead">Fabric mods that feel like part of the game. My mods and plugins have over 30,000 downloads.</p>
+            <ul class="points" data-in="list">
+                <li>Own menus</li>
+                <li>Live data from other services</li>
             </ul>
-            <p class="footer-line"><span>© 2026 micahcode</span><a href="index.html">Back to portfolio</a></p>
+            <div class="actions">
+                <a class="button" href="#order" data-add="mod">Add to my order</a>
+                <span class="links"><a href="https://modrinth.com/mod/hqtiers" target="_blank" rel="noopener noreferrer">Example mod</a></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer plugin wrap" data-tint="#0a2a1a" aria-labelledby="plugin">
+        <figure class="deck">
+            <div role="group" aria-label="Pictures of plugins I built">
+                <button type="button"><img src="img/stressbots.webp" alt="Bots of Better StressBots" width="1280" height="698" loading="lazy"></button>
+                <button type="button"><img src="img/deathban.webp" alt="The screen after a ban by DeathBanPlugin" width="1280" height="698" loading="lazy"></button>
+                <button type="button"><img src="img/teamtp.webp" alt="Team messages of TeamTP" width="1280" height="698" loading="lazy"></button>
+            </div>
+            <figcaption aria-live="polite">Bots of Better StressBots</figcaption>
+        </figure>
+        <div>
+            <h2 id="plugin">Minecraft plugin</h2>
+            <p class="price">from <b>€<span data-count>50</span></b></p>
+            <p class="lead">Paper plugins for your server and the Minecraft version you use.</p>
+            <ul class="points" data-in="list">
+                <li>Minigames</li>
+                <li>Economy systems</li>
+                <li>Event mechanics</li>
+            </ul>
+            <div class="actions">
+                <a class="button" href="#order" data-add="plugin">Add to my order</a>
+                <span class="links"><a href="https://github.com/MicahXX/deathBanPlugin" target="_blank" rel="noopener noreferrer">Example plugin</a></span>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <section id="order" class="about wrap" data-tint="#1f1710">
+        <div class="order" data-in="print">
+            <h2>What do you need?</h2>
+            <div class="table" data-in="rise">
+                <div class="craft" aria-hidden="true">
+                    <div class="grid"><span></span><span></span><span></span><span></span></div>
+                    <span class="arrow"></span>
+                    <canvas id="chest"></canvas>
+                </div>
+                <div class="items" role="group" aria-label="What you need">
+                    <button type="button" data-item="website"><canvas aria-hidden="true"></canvas><b>Website</b><small>from €300</small></button>
+                    <button type="button" data-item="mod"><canvas aria-hidden="true"></canvas><b>Mod</b><small>from €70</small></button>
+                    <button type="button" data-item="plugin"><canvas aria-hidden="true"></canvas><b>Plugin</b><small>from €50</small></button>
+                    <button type="button" data-item="care"><canvas aria-hidden="true"></canvas><b>Monthly care</b><small>up to €40 each</small></button>
+                </div>
+            </div>
+            <div class="receipt">
+                <h3>Your order</h3>
+                <ul id="lines"></ul>
+                <p id="offer"></p>
+                <p class="sum" role="status"><span>from</span> <b id="total">€0</b></p>
+                <p id="monthly"></p>
+                <a id="order-mail" class="button dark" data-mail="micahcodegg@gmail.com" href="mailto:micahcodegg@gmail.com?subject=Project%20idea&amp;body=Hey%20Micah%2C%0A%0AWhat%20I%20need%3A%20%0AWhen%20I%20need%20it%3A%20%0AMy%20budget%3A%20%0ALinks%20to%20things%20I%20like%3A%20%0A">Write me about this</a>
+            </div>
+        </div>
+        <ul class="facts" data-in="list">
+            <li><h3>The price</h3><p>It depends on how big your project is. Two projects together are 5% off, three or more 10%, without monthly care. Two rounds of changes are included, and anything extra is agreed first. Payments via PayPal or Crypto.</p></li>
+            <li><h3>Website care</h3><p>Up to €40 a month for hosting, backups and fixes, plus up to one hour of changes, such as new texts or pictures. Small sites cost less.</p></li>
+            <li><h3>Plugin and mod care</h3><p>€15 a month for bug fixes and updates to new Minecraft versions, for one plugin or mod.</p></li>
+            <li><h3>Good to know</h3><p>You can cancel care at the end of any month. It's for projects I built. Have one from someone else? Ask me and I'll take a look first.</p></li>
+        </ul>
+    </section>
+
+    <section id="reviews" class="about wrap" data-tint="#14173a">
+        <div class="verdict">
+            <div>
+                <h2>What clients say</h2>
+                <p class="score">10/10</p>
+                <ul class="hearts" data-in="list" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+            </div>
+            <div class="chat">
+                <p class="channel">reviews</p>
+                <ul data-in="list">
+                <li>
+                    <img src="img/pgnp-face.webp" alt="" width="72" height="72" loading="lazy">
+                    <blockquote><footer><b><a href="https://www.youtube.com/channel/UCM8U0SpLJtaTreScbY_i2Kw" target="_blank" rel="noopener noreferrer">pgnp</a></b> owner of <a href="https://discord.gg/vCDdDPaDXv" target="_blank" rel="noopener noreferrer">PGNP Events</a></footer><p>Yeah, sure! I’d give it a 10/10.</p></blockquote>
+                </li>
+                <li>
+                    <img src="img/valor-events.webp" alt="" width="72" height="72" loading="lazy">
+                    <blockquote><footer><b><a href="https://www.twitch.tv/192mss" target="_blank" rel="noopener noreferrer">192ms</a></b> former owner of <a href="https://discord.gg/PuWmYZDvPa" target="_blank" rel="noopener noreferrer">Valor Events</a></footer><p>I’d give the website a 10/10. I really liked it.</p></blockquote>
+                </li>
+                </ul>
+                <a class="reply" href="#contact">Tell me your idea</a>
+            </div>
+        </div>
+        <ul class="worked-with" data-in="list" aria-label="Teams I've worked with">
+            <li><img src="img/valor-events.webp" alt="" width="96" height="96" loading="lazy"><span><b>Valor Events</b>Head Developer</span></li>
+            <li><img src="img/pvphq.webp" alt="" width="96" height="96" loading="lazy"><span><b>PvPHQ</b>Server Moderator</span></li>
+            <li><img src="img/shotgunraids.webp" alt="" width="96" height="96" loading="lazy"><span><b>ShotgunRaids</b>1,000-player event</span></li>
+        </ul>
+    </section>
+
+    <section class="about wrap" data-tint="#0d1a33" aria-labelledby="steps">
+        <h2 id="steps">How it works</h2>
+        <ol class="steps" data-in="list">
+            <li><h3>Tell me your idea</h3><p>A few sentences are enough.</p></li>
+            <li><h3>You get a price</h3><p>I'll also tell you how long it takes.</p></li>
+            <li><h3>Pay half and I start</h3><p>The rest is due when it's finished.</p></li>
+        </ol>
+    </section>
+
+    <section id="contact" class="contact wrap" data-tint="#0a0e18">
+        <h2>Tell me your idea</h2>
+        <p class="mail"><a href="mailto:micahcodegg@gmail.com?subject=Project%20idea&amp;body=Hey%20Micah%2C%0A%0AWhat%20I%20need%3A%20%0AWhen%20I%20need%20it%3A%20%0AMy%20budget%3A%20%0ALinks%20to%20things%20I%20like%3A%20%0A">micahcodegg@gmail.com</a> <button class="button dark" type="button" data-copy="micahcodegg@gmail.com">Copy</button></p>
+        <p class="mail"><span>or <b>micahcode</b> on Discord</span> <button class="button dark" type="button" data-copy="micahcode">Copy</button></p>
+        <div class="site-footer">
+            <p class="links"><a href="index.html">Back to the portfolio</a></p>
+            <p>© 2027 micahcode. Made with 💙 by Micah</p>
         </div>
     </section>
 </main>
 
-<nav id="dock" class="dock" aria-label="Services navigation">
-    <a class="dock-home" href="index.html" aria-label="Back to portfolio" title="Back to portfolio">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></svg>
-    </a>
-    <a href="#home">Home</a>
-    <a href="#work">Work</a>
-    <a href="#services">Prices</a>
-    <a href="#monthly">Monthly</a>
-    <a href="#contact">Contact</a>
+<nav class="dock" aria-label="Main navigation">
+    <a href="index.html">Portfolio</a>
+    <a href="#prices">Prices</a>
+    <a href="#order">Order</a>
+    <a href="#reviews">Reviews</a>
+    <a class="hire" href="#contact">Contact</a>
 </nav>
-
-<script>
-    // If the 3D code cannot even load, show the flat page with its pictures instead of an empty background.
-    addEventListener("error", event => {
-        const page = document.documentElement.classList;
-        // Only this site's own code counts; hosts and browser extensions add scripts that ad blockers stop.
-        const source = event.target === window ? event.filename : event.target.type === "module" && event.target.src;
-        const own = ["js/", "vendor/"].some(folder => source && source.startsWith(new URL(folder, document.baseURI).href));
-        if (!own || page.contains("valley-ready") || page.contains("flat")) return;
-        page.add("flat");
-        import("./js/ui/showFlatPage.js?v=23").then(({ showFlatPage }) => showFlatPage(event.message || "a file of this page was blocked or did not load"));
-    }, true);
-</script>
-<script type="module" src="js/ui/loadingScreen.js?v=23"></script>
-<script type="module" src="js/main.js?v=23"></script>
 </body>
 </html>

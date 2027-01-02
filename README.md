@@ -11,34 +11,28 @@ This is the repository for [**micahcode.com**](https://micahcode.com),
 my personal website where I share a bit about me and what I’m working on.
 
 ##  How it works
-A block-built Alpine valley in three.js that you ride through by cable car. Static files, no build step.
+Plain HTML, CSS and a little JavaScript. No build step, no libraries.
 
-Run it from any web server, for example `python -m http.server` in this folder. Opening `index.html` directly does not work, because browsers block JavaScript modules on `file://`.
+Run it from any web server, for example `python -m http.server` in this folder.
 
-| Folder | Content |
+| File | Content |
 |---|---|
-| `js/world` | Terrain, buildings, block storage, lamp light, chunk geometry. No rendering. |
-| `js/scene` | Everything drawn with three.js: sky, lake, cable car, mist, camera flights, summit beacon, lightning, debris, and the finishing pass (glow, soft focus behind text) |
-| `js/ui` | Scroll handling, dock, pointer input |
-| `vendor` | three.js 0.188.0 with Reflector, bundled into one file. Only the names in its last line can be imported |
+| `index.html` | Portfolio: projects, experience, about, tools, contact |
+| `hire.html` | Services, prices, reviews, contact |
+| `css/site.css` | The look of every page. Colours and sizes are at the top |
+| `js/site.js` | Dock, scrolling to a section, picture stacks, copy buttons, parts that move in |
+| `js/moon.js` | The moon made of blocks, which can turn into other shapes |
+| `js/hire.js` | Services page: the heading and its shapes |
+| `js/order.js` | Services page: crafting table, receipt and email |
+| `js/items.js` | Prices, discounts and pixel pictures. Prices and discounts are also written in `hire.html` |
+| `js/embers.js` | Glowing ash in the picture of Nox Aeterna |
+| `js/crosshair.js` | Crosshair editor and the enemy of Sweaty |
+| `js/bots.js` | The small server of Better StressBots |
+| `js/loop.js` | Draws a canvas only while it is on screen |
+| `img` | Most project pictures are 1280x698 |
+| `nox-aeterna` | The finished game, built from its own repository |
 
-After changing a script or stylesheet, run `python tools/set_version.py <new number>`, so browsers do not mix old and new files.
-
-Ad blockers block scripts by name. Avoid file names that sound like ads, tracking or page effects, such as `beacon.js`, `analytics.js` or `snowfall.js`; one blocked file stops the whole 3D scene.
-
-Common changes:
-
-- Text: `index.html` (portfolio) and `hire.html` (services, prices, reviews, contact)
-- Project screens (position, picture, link): `SCREENS` in `js/world/layout.js`
-- Camera at each section: `js/scene/stops.js`
-- Block colours: `js/world/blocks.js`
-- Light, sky, mist, moon and sun: `js/scene/moods.js`. The portfolio runs through one night: moonlight at the lake, sunrise at the summit
-- Glow, blur behind text, grain: `js/scene/Finish.js`
-- Text and background colours: the top of `css/base.css`
-- The knight on the name: his blocks in `js/world/knight.js`, his movement in `js/scene/Knight.js`, the window size he needs in `js/main.js` (`laptop`)
-- Flight when a dock link is used: `depart` in `js/scene/Journey.js`
-
-Both pages share the same valley. Each section names its camera stop with `data-stop="name"`; the names are the keys in `stops.js`, and a stop picks its light with `mood`.
+After changing a script or the stylesheet, run `python tools/set_version.py <new number>`, so browsers do not mix old and new files.
 
 ##  Links
 - [micahcode](https://micahcode.com)

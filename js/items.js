@@ -1,0 +1,68 @@
+/** What can be ordered: prices in euros and a picture of 16 columns, one letter per pixel. */
+export const ITEMS = {
+    website: {
+        price: 300, care: 40, name: "Website", split: 2,
+        colors: { r: "#ff6b61", y: "#ffc14d", g: "#4fca64", t: "#dfe8f5", b: "#2457b8", w: "#ffffff", p: "#ff8a86", c: "#5ce0ff", d: "#7db8ff" },
+        pixels: [
+            "rygttttttttttttt",
+            "bbbbbbbbbbbbbbbb",
+            "bwwwwwbbbbppppbb",
+            "bwwwwwbbbbppppbb",
+            "bwwwbbbbbbppppbb",
+            "bbbbbbbbbbppppbb",
+            "bccccbbbbbppppbb",
+            "bbbbbbbbbbbbbbbb",
+            "bddddbddddbddddb",
+            "bddddbddddbddddb",
+            "bddddbddddbddddb",
+            "bbbbbbbbbbbbbbbb",
+        ],
+    },
+    mod: {
+        price: 70, care: 15, name: "Minecraft mod", split: 3,
+        colors: { o: "#135e63", l: "#d4fff8", L: "#6df0e2", m: "#2cc3b8", g: "#1f8f95", h: "#8a5a33" },
+        pixels: [
+            ".............ooo",
+            "............olLo",
+            "...........olLmo",
+            "..........olLmo.",
+            ".........olLmo..",
+            "........olLmo...",
+            ".......olLmo....",
+            ".oo...olLmo.....",
+            ".ogo.olLmo......",
+            ".oggolLmo.......",
+            "..oggLmo........",
+            "...oggo.........",
+            "..hhoggo........",
+            ".hho.oggo.......",
+            "ohho..ooo.......",
+            "ooo.............",
+        ],
+    },
+    plugin: {
+        price: 50, care: 15, name: "Minecraft plugin", split: 3,
+        colors: { m: "#d5e0ee", L: "#8ff0b0", G: "#35b565", D: "#1f7d45", y: "#fff1a0", c: "#5d7090" },
+        pixels: [
+            "....mm....mm....",
+            "....mm....mm....",
+            "....mm....mm....",
+            "....mm....mm....",
+            "..LLLLLLLLLLLL..",
+            "..GGGGGyyGGGGG..",
+            "..GGGGyyGGGGGG..",
+            "..GGGyyyyGGGGG..",
+            "..GGGGGyyGGGGG..",
+            "..DGGGyyGGGGGD..",
+            "...DDGGGGGGDD...",
+            ".....DDDDDD.....",
+            ".......cc.......",
+            ".......cc.......",
+            ".......cc.......",
+            ".......cc.......",
+        ],
+    },
+};
+
+/** Percent off the one-time price, by how many projects are ordered together. The best one counts. */
+export const DISCOUNTS = [{ from: 2, percent: 5 }, { from: 3, percent: 10 }];
