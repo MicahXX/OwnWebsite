@@ -1,7 +1,9 @@
-import { calm } from "./loop.js?v=27";
+import { calm } from "./loop.js?v=28";
 
 /** Seconds a picture stays before the next one fades in by itself. */
 const SCENE_SECONDS = 7;
+/** Seconds until the downloads are asked for again while somebody looks at the page. */
+const REFRESH_SECONDS = 60;
 
 /** Parts with `data-in` move into place once, when they come on screen. Big numbers with `data-count` count up. */
 if (!calm) {
@@ -41,35 +43,63 @@ async function load(url) {
     return answer.json();
 }
 
-for (const number of document.querySelectorAll("[data-modrinth]")) {
+async function refresh(number) {
     const { modrinth, curseforge } = number.dataset;
-    Promise.all([
+    const [mod, widget] = await Promise.all([
         load(`https://api.modrinth.com/v2/project/${modrinth}`),
         load(`https://api.cfwidget.com/${curseforge}`),
-    ]).then(([mod, widget]) => {
-        const before = Number(number.textContent.replace(",", ""));
-        const now = mod.downloads + widget.downloads.total;
-        if (!(now > 0)) return;
-        number.textContent = now.toLocaleString("en-US");
-        if (number.classList.contains("seen")) countUp(number, before);
-    }, () => {});
+    ]);
+    change(number, mod.downloads + widget.downloads.total);
 }
+
+/** Shows a new number and counts to it if somebody has already seen the old one. */
+function change(number, now) {
+    const before = Number(number.textContent.replace(",", ""));
+    if (!(now > 0) || now === before) return;
+    number.textContent = now.toLocaleString("en-US");
+    if (number.classList.contains("seen")) countUp(number, before);
+}
+
+for (const number of document.querySelectorAll("[data-modrinth]")) {
+    const again = () => { if (!document.hidden) refresh(number).catch(() => {}); };
+    again();
+    setInterval(again, REFRESH_SECONDS * 1000);
+    document.addEventListener("visibilitychange", again);
+}
+
+/** How many people are on the Discord servers of the teams, asked for once somebody gets close to the list. */
+const people = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        people.unobserve(target);
+        load(`https://discord.com/api/v10/invites/${target.dataset.discord}?with_counts=true`).then(server => {
+            change(target.querySelector("b"), server.approximate_presence_count);
+            if (server.approximate_member_count > 0) target.querySelector("small").textContent = `${server.approximate_member_count.toLocaleString("en-US")} members on Discord`;
+        }).catch(() => {});
+    }
+}, { rootMargin: "400px" });
+for (const line of document.querySelectorAll("[data-discord]")) people.observe(line);
 
 /** Stacks of pictures: the one that is clicked comes to the front. */
 for (const deck of document.querySelectorAll(".deck")) {
-    const cards = [...deck.querySelectorAll("button")];
-    const caption = deck.querySelector("figcaption");
+    const cards = [...deck.firstElementChild.children];
+    const caption = deck.querySelector("figcaption [aria-live]") ?? deck.querySelector("figcaption");
     let front = 0;
     const show = index => {
         front = index % cards.length;
         cards.forEach((card, i) => {
             const place = (i - front + cards.length) % cards.length;
             card.dataset.place = place;
-            card.setAttribute("aria-pressed", place === 0);
+            if (card.matches("button")) card.setAttribute("aria-pressed", place === 0);
+            else card.querySelector(".ranks").inert = place > 0;
         });
         caption.textContent = cards[front].querySelector("img").alt;
     };
-    cards.forEach((card, i) => card.addEventListener("click", () => show(i === front ? i + 1 : i)));
+    cards.forEach((card, i) => card.addEventListener("click", () => {
+        if (i !== front) show(i);
+        else if (card.matches("button")) show(i + 1);
+    }));
+    deck.querySelector("[data-next]")?.addEventListener("click", () => show(front + 1));
     show(0);
 }
 

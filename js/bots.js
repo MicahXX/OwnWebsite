@@ -1,4 +1,4 @@
-import { calm, loop } from "./loop.js?v=27";
+import { calm, loop } from "./loop.js?v=28";
 
 /** A small server to fill with bots, drawn from plain rectangles. Its buttons run the commands of the plugin. */
 const MOST = 150;

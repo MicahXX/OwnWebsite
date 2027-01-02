@@ -20,11 +20,13 @@ Run it from any web server, for example `python -m http.server` in this folder.
 | `index.html` | Portfolio: projects, experience, about, tools, contact |
 | `hire.html` | Services, prices, reviews, contact |
 | `css/site.css` | The look of every page. Colours and sizes are at the top |
-| `js/site.js` | Dock, progress bar, scrolling to a section, picture stacks, copy buttons, parts that move in, live HQTiers downloads |
+| `js/site.js` | Dock, progress bar, scrolling to a section, picture stacks, copy buttons, parts that move in, live HQTiers downloads, people on the Discord servers |
 | `js/moon.js` | The moon made of blocks, which can turn into other shapes |
 | `js/hire.js` | Services page: the heading and its shapes |
 | `js/order.js` | Services page: crafting table, receipt and email |
 | `js/items.js` | Prices, discounts and pixel pictures. Prices and discounts are also written in `hire.html` |
+| `js/leaderboard.js` | The leaderboard of HQTiers to click through |
+| `data/leaderboard.json` | Its ranks. `python tools/update_leaderboard.py` gets new ones |
 | `js/embers.js` | Glowing ash in the picture of Nox Aeterna |
 | `js/crosshair.js` | Crosshair editor and the enemy of Sweaty |
 | `js/bots.js` | The small server of Better StressBots |

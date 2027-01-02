@@ -13,6 +13,13 @@
 }
 
 /* The typeface of Nox Aeterna, only for its name */
+/* Drawn for the leaderboard, 5x7 pixels a letter */
+@font-face {
+    font-family: "Pixel";
+    src: url("../fonts/pixel.ttf") format("truetype");
+    font-display: swap;
+}
+
 @font-face {
     font-family: "IM Fell Double Pica SC";
     src: url("../fonts/im-fell.woff2") format("woff2");
@@ -29,7 +36,7 @@
     --line: #ffffff24;
     --heading: "Space Grotesk", "Arial", sans-serif;
     --gutter: clamp(1.25rem, 4.5vw, 5rem);
-    --gap: clamp(7.5rem, 16vw, 16rem);
+    --gap: clamp(10rem, 22vw, 26rem);
     --dock: 6.5rem;
     /* Every project sets its own. */
     --glow: var(--moon);
@@ -335,6 +342,7 @@ section:focus, #projects:focus {
 
 /* Start: the moon behind the name */
 .hero {
+    --name: min(27vw, 54vh);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -358,20 +366,13 @@ section:focus, #projects:focus {
 }
 
 .hero .lead {
-    max-width: 22rem;
+    max-width: none;
     color: var(--text);
 }
 
-.intro {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.5rem 3rem;
-}
-
 .giant {
-    margin-left: -0.06em;
-    font-size: min(27vw, 54vh);
+    margin-left: -0.066em;
+    font-size: var(--name);
     line-height: 0.74;
     letter-spacing: -0.075em;
     text-transform: uppercase;
@@ -510,12 +511,12 @@ section:focus, #projects:focus {
     padding: 9% 12% 0 0;
 }
 
-.deck div {
+.deck > div {
     position: relative;
     aspect-ratio: 11 / 6;
 }
 
-.deck button {
+.deck > div > * {
     position: absolute;
     inset: 0;
     display: flex;
@@ -529,29 +530,29 @@ section:focus, #projects:focus {
     transition: transform 0.5s cubic-bezier(0.25, 0.9, 0.3, 1.15), filter 0.3s, opacity 0.3s, visibility 0.3s;
 }
 
-.deck button[data-place="0"] {
+.deck [data-place="0"] {
     z-index: 3;
 }
 
-.deck button[data-place="1"] {
+.deck [data-place="1"] {
     z-index: 2;
     filter: brightness(0.6);
     transform: translate(8%, -8.5%) rotate(2.2deg) scale(0.95);
 }
 
-.deck button[data-place="2"] {
+.deck [data-place="2"] {
     z-index: 1;
     filter: brightness(0.38);
     transform: translate(15.5%, -16%) rotate(4.4deg) scale(0.9);
 }
 
-.deck button[data-place="3"] {
+.deck :is([data-place="3"], [data-place="4"]) {
     opacity: 0;
     visibility: hidden;
     transform: translate(18%, -19%) rotate(6deg) scale(0.86);
 }
 
-.deck button:not([data-place="0"]):hover {
+.deck [data-place]:not([data-place="0"]):hover {
     filter: brightness(0.95);
 }
 
@@ -619,6 +620,261 @@ section:focus, #projects:focus {
     margin-top: 1.25rem;
 }
 
+[data-next] {
+    padding: 0.3rem 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--glow);
+    text-underline-offset: 0.3em;
+}
+
+.hqtiers figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+/* The leaderboard of the mod, in the colours it has in the game */
+#leaderboard {
+    background: #0f0c06;
+    color: #ffffff;
+    font: 16px/1.25 "Pixel", monospace;
+}
+
+#leaderboard:not([data-place="0"]) {
+    cursor: pointer;
+}
+
+.ranks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0.9rem 0;
+    background: radial-gradient(circle at 50% 30%, #1a1408, #0b0804);
+    text-shadow: 2px 2px #00000090;
+    visibility: hidden;
+}
+
+.ready .ranks {
+    visibility: inherit;
+}
+
+.profile, .open :is(.modes, .tip, form, .list) {
+    display: none;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.stone {
+    min-height: 1.75rem;
+    padding: 0.15rem 0.6rem 0;
+    border: 2px solid;
+    border-color: #77602d #2b210d #2b210d #77602d;
+    background: linear-gradient(#4b3b1b, #33270f);
+    color: #ffffff;
+    font: inherit;
+    text-shadow: inherit;
+}
+
+.modes .stone {
+    padding-inline: 0;
+}
+
+.stone:hover {
+    background: linear-gradient(#6b5526, #4a3917);
+}
+
+.stone[aria-pressed="true"] {
+    border-color: #ffd86b;
+    background: linear-gradient(#6b5526, #4a3917);
+    color: #ffe08a;
+}
+
+.tip {
+    margin-block: 0.55rem 0.4rem;
+    color: #a08a52;
+}
+
+.ranks form {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.ranks input {
+    flex: 1;
+    min-width: 0;
+    height: 2rem;
+    padding: 0.15rem 0.6rem 0;
+    border: 2px solid #6b5520;
+    border-radius: 0;
+    background: #0a0703;
+    color: #ffffff;
+    font: inherit;
+}
+
+.ranks input::placeholder {
+    color: #8c8472;
+}
+
+.list, .open .profile {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.list {
+    margin-top: 0.8rem;
+}
+
+.head, .row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 6rem 4rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.2rem 0.6rem 0.1rem;
+    text-align: left;
+}
+
+.head {
+    padding-block: 0.4rem 0.25rem;
+    padding-right: 1.5rem;
+    border-bottom: 2px solid #d4af37;
+    background: linear-gradient(#33260f, #2a1e0c);
+    color: #ffe7a3;
+}
+
+.rows, .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    scrollbar-color: #6b5526 #1a1408;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+}
+
+.using .rows, .using .scroll {
+    overflow-y: auto;
+}
+
+.row {
+    min-height: 1.65rem;
+    border: 0;
+    border-left: 4px solid transparent;
+    background: #1a1408;
+    color: #ffd86b;
+    font: inherit;
+    text-shadow: inherit;
+}
+
+.row:nth-child(even) {
+    background: #141006;
+}
+
+.row > :nth-child(2) {
+    overflow: hidden;
+    color: #ffffff;
+    text-overflow: ellipsis;
+}
+
+.row:is([data-rank="1"], [data-rank="2"], [data-rank="3"]) {
+    border-color: var(--medal);
+    background: linear-gradient(color-mix(in srgb, var(--medal) 26%, #1a1408), #1a1408);
+}
+
+.row:is([data-rank="1"], [data-rank="2"], [data-rank="3"]) > :nth-child(-n+2) {
+    color: var(--medal);
+}
+
+.row[data-rank="1"] { --medal: #ffd700; }
+.row[data-rank="2"] { --medal: #e3e6ea; }
+.row[data-rank="3"] { --medal: #cd7f32; }
+
+.row:hover, .row:focus-visible {
+    border-color: #d4af37;
+    background: #4f4019;
+}
+
+.row:focus-visible {
+    outline-offset: -3px;
+}
+
+.nobody {
+    padding: 1.5rem 0.6rem;
+    color: #aaaaaa;
+}
+
+.who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 0.6rem;
+    border-block: 2px solid #d4af37;
+    background: linear-gradient(#33260f, #2a1e0c);
+}
+
+.who h3 {
+    flex: 1;
+    font: 24px/1 "Pixel", monospace;
+    letter-spacing: 0;
+}
+
+.who dl {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.who dl div {
+    padding: 0.25rem 0.5rem 0.1rem;
+    border: 2px solid #6b5520;
+    background: #15100a;
+}
+
+.who dd {
+    margin: 0;
+    color: #ffd86b;
+}
+
+.profile table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.profile :is(th, td) {
+    padding: 0.35rem 0.6rem 0.2rem;
+    font-weight: 400;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.profile thead {
+    position: sticky;
+    top: 0;
+    background: #1a1408;
+    color: #ffe7a3;
+}
+
+.profile tbody tr:nth-child(odd) {
+    background: #2b2418;
+}
+
+.profile td:nth-child(3), .profile td:nth-child(4) {
+    color: #ffd86b;
+}
+
+.profile td:nth-child(n+5) {
+    color: #4ade80;
+}
+
 /* PGNP Events */
 .pgnp {
     --glow: #ff8a86;
@@ -654,11 +910,19 @@ section:focus, #projects:focus {
 }
 
 .title-row {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
-    gap: 1.5rem clamp(2rem, 5vw, 6rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1rem, 1.6vw, 1.75rem) clamp(1.5rem, 3.5vw, 4rem);
     align-items: end;
-    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: clamp(2rem, 3vw, 3rem);
+}
+
+.title-row h2 {
+    flex-basis: 100%;
+}
+
+.title-row .lead {
+    max-width: 46rem;
 }
 
 .range {
@@ -927,7 +1191,7 @@ section:focus, #projects:focus {
 
 /* Three smaller ones */
 .also {
-    padding-top: var(--gap);
+    padding-top: calc(var(--gap) * 0.65);
 }
 
 .small-title {
@@ -992,34 +1256,114 @@ section:focus, #projects:focus {
     padding-top: var(--gap);
 }
 
-.posts {
+/* Like the list of servers in Minecraft's multiplayer menu */
+.teams {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 2rem);
+    gap: 0.75rem;
+    padding: clamp(0.6rem, 1vw, 1rem);
+    border: 5px solid;
+    border-color: #10141d #566379 #566379 #10141d;
+    background: #080b12;
+    list-style: none;
 }
 
-.posts li {
-    padding: clamp(1.5rem, 2.4vw, 2.5rem);
-    border-radius: 6px;
-    background: #ffffff0f;
+.teams li {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(5.5rem, 7.2vw, 8.5rem) minmax(0, 1fr) 15rem 9rem;
+    gap: 1rem clamp(1.25rem, 2.2vw, 2.75rem);
+    align-items: center;
+    padding: clamp(0.8rem, 1.1vw, 1.25rem);
+    border: 3px solid transparent;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--glow) 26%, #121722), #121722 62%) border-box;
 }
 
-.posts img {
-    width: clamp(5rem, 9vw, 8.5rem);
-    margin-bottom: 1.75rem;
-    border-radius: 50%;
+.teams .valor { --glow: #9fc0ff; }
+.teams .hq { --glow: #f7b93e; }
+.teams .shotgun { --glow: #6ee7f0; }
+
+.teams li:hover, .teams li:focus-within {
+    border-color: #ffffff;
 }
 
-.posts .kind {
-    margin: 0.5rem 0 1rem;
+.icon {
+    position: relative;
+    overflow: hidden;
 }
 
-.posts p:not(.kind) {
+.icon img {
+    width: 100%;
+}
+
+/* The arrow that appears over the server the pointer is on */
+.icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#ffffff, #ffffff) center / 100% no-repeat #000000;
+    clip-path: polygon(32% 18%, 44% 18%, 44% 26%, 52% 26%, 52% 34%, 60% 34%, 60% 42%, 68% 42%, 68% 58%, 60% 58%, 60% 66%, 52% 66%, 52% 74%, 44% 74%, 44% 82%, 32% 82%);
+    opacity: 0;
+}
+
+.teams li:hover .icon img {
+    filter: brightness(0.5);
+}
+
+.teams li:hover .icon::after {
+    opacity: 1;
+}
+
+.teams h3 {
+    font-size: clamp(1.6rem, 2.4vw, 2.5rem);
+}
+
+.teams h3 a {
+    text-decoration: none;
+}
+
+/* The whole row leads to the team. */
+.teams h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.teams .kind {
+    margin: 0.35rem 0 0.5rem;
+}
+
+.teams div > p:not(.kind) {
     color: var(--soft);
 }
 
-.posts .links {
-    margin-top: 0.6rem;
+.online {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.15rem 0.6rem;
+    align-items: baseline;
+    justify-items: end;
+    color: var(--soft);
+}
+
+.online b {
+    color: var(--text);
+    font: 700 clamp(1.75rem, 2.3vw, 2.4rem)/1 var(--heading);
+}
+
+.online small {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.join {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.join .button {
+    padding-inline: 0.75rem;
 }
 
 /* About and tools are one Minecraft inventory: the player on the left, the items on the right */
@@ -1040,8 +1384,13 @@ section:focus, #projects:focus {
 .player {
     display: grid;
     grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    gap: 1.5rem 2rem;
-    align-content: start;
+    grid-template-rows: auto auto 1fr;
+    gap: 1.75rem 2rem;
+}
+
+.player .actions {
+    grid-column: 1 / -1;
+    align-self: end;
 }
 
 .player img {
@@ -1060,7 +1409,7 @@ section:focus, #projects:focus {
     display: grid;
     gap: 0.9rem;
     color: #dbe2ec;
-    font-size: 1.125rem;
+    font-size: clamp(1.125rem, 1.35vw, 1.4rem);
 }
 
 .slots {
@@ -1118,9 +1467,44 @@ section:focus, #projects:focus {
     opacity: 1;
 }
 
-/* Contact */
+/* Contact: the last screen, with the text in the middle and the moon from the start */
 .contact {
-    padding-block: var(--gap) calc(var(--dock) + 1rem);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-top: calc(var(--gap) * 0.5);
+    padding-bottom: calc(var(--dock) + 1rem);
+}
+
+.contact > :first-child, .contact .site-footer {
+    margin-top: auto;
+}
+
+.contact > * {
+    position: relative;
+}
+
+.contact::after {
+    --cell: clamp(6px, 0.6vw, 12px);
+    content: "";
+    position: absolute;
+    top: calc(50% - var(--dock) / 2);
+    right: calc(var(--gutter) + 2vw);
+    width: calc(var(--cell) * 46);
+    aspect-ratio: 1;
+    background: url("../img/moon-blocks.webp") 0 0 / 100%;
+    image-rendering: pixelated;
+    -webkit-mask: conic-gradient(from 90deg at 1px 1px, #000000 90deg, transparent 0) 0 0 / var(--cell) var(--cell);
+    mask: conic-gradient(from 90deg at 1px 1px, #000000 90deg, transparent 0) 0 0 / var(--cell) var(--cell);
+    translate: 0 -50%;
+    animation: float 7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to { transform: translateY(-1.25rem); }
 }
 
 .contact h2 {
@@ -1153,7 +1537,7 @@ section:focus, #projects:focus {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 2.5rem;
-    margin-top: clamp(3rem, 7vw, 6rem);
+    padding-top: 3rem;
     color: var(--muted);
     font-size: 0.9688rem;
 }
@@ -1193,7 +1577,6 @@ section:focus, #projects:focus {
 }
 
 .begin .lead {
-    max-width: none;
     font-size: 1.1875rem;
 }
 
@@ -1211,6 +1594,16 @@ section:focus, #projects:focus {
 
 .begin .button:first-child {
     grid-column: span 2;
+}
+
+/* On the homepage the block ends where the C of the name ends. */
+.under-name {
+    width: calc(var(--name) * 1.515);
+}
+
+.under-name .lead {
+    grid-column: 1 / -1;
+    font-size: max(1.1875rem, var(--name) * 0.0555);
 }
 
 .picks button {
@@ -1288,6 +1681,11 @@ section:focus, #projects:focus {
     padding-top: var(--gap);
 }
 
+/* The start above it already leaves space. */
+.offer.website {
+    padding-top: calc(var(--gap) * 0.6);
+}
+
 .offer.mod {
     --glow: #5fe6da;
     grid-template-columns: minmax(0, 6fr) minmax(0, 8fr);
@@ -1305,16 +1703,30 @@ section:focus, #projects:focus {
     font-size: clamp(2.6rem, 5vw, 5.2rem);
 }
 
+/* Like a price tag: "from" and a small euro sign stand on top of each other next to the number */
 .price {
-    margin: 0.75rem 0 1.5rem;
+    --size: clamp(5rem, 8.5vw, 9.5rem);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: calc(var(--size) * 0.08);
+    align-items: end;
+    margin: 1.75rem 0 2rem;
     color: var(--soft);
     font-size: 1.25rem;
+    line-height: 1;
 }
 
 .price b {
+    grid-row: 2;
     color: var(--glow);
-    font: 700 clamp(5.5rem, 13vw, 13.5rem)/0.82 var(--heading);
-    letter-spacing: -0.075em;
+    font: 700 calc(var(--size) * 0.5)/0.72 var(--heading);
+}
+
+.price [data-count] {
+    grid-area: 1 / 2 / 3;
+    color: var(--glow);
+    font: 700 var(--size)/0.72 var(--heading);
+    letter-spacing: -0.045em;
 }
 
 .points {
@@ -1784,53 +2196,46 @@ section:focus, #projects:focus {
     letter-spacing: -0.03em;
 }
 
-/* A line of blocks leads from step to step. */
+/* Three steps of a staircase. The heading stands over the low ones. */
 .steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    margin-top: -4rem;
     counter-reset: step;
 }
 
 .steps li {
-    position: relative;
-    padding-right: 2rem;
+    --rise: 6rem;
+    min-height: calc(15rem + var(--step, 0) * var(--rise));
+    padding: 1.75rem clamp(1.25rem, 2.2vw, 2.5rem);
+    border-top: 1.25rem solid var(--moon);
+    background: linear-gradient(#ffffff40, #ffffff00 0.5rem), repeating-linear-gradient(90deg, #0a142b59 0 3px, transparent 3px 6rem), repeating-linear-gradient(#0a142b59 0 3px, transparent 3px 6rem), #17305a;
     counter-increment: step;
+}
+
+.steps li:nth-child(2) {
+    --step: 1;
+    background-color: #1b3869;
+}
+
+.steps li:nth-child(3) {
+    --step: 2;
+    background-color: #204178;
 }
 
 .steps li::before {
     content: counter(step);
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: clamp(5rem, 9vw, 9rem);
-    aspect-ratio: 1;
-    margin-bottom: 1.75rem;
-    background: var(--moon);
-    box-shadow: inset 0 7px #ffffff66, inset 0 -10px #00000038;
-    color: #0a0e18;
-    font: 700 clamp(2.4rem, 4.5vw, 4.5rem)/1 var(--heading);
-}
-
-.steps li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: calc(clamp(5rem, 9vw, 9rem) / 2 - 0.5rem);
-    left: calc(clamp(5rem, 9vw, 9rem) + 1rem);
-    right: 1rem;
-    height: 1rem;
-    background: repeating-linear-gradient(90deg, #34506f 0 1rem, transparent 1rem 1.75rem);
-    transform-origin: left;
-    transition: clip-path 0.9s 0.5s;
-    clip-path: inset(0);
-}
-
-.moving .steps:not(.seen) li::after {
-    clip-path: inset(0 100% 0 0);
+    display: block;
+    margin-bottom: 1.25rem;
+    color: var(--moon);
+    font: 700 clamp(3.5rem, 5.5vw, 6rem)/0.8 var(--heading);
 }
 
 .steps p {
     margin-top: 0.6rem;
-    color: var(--soft);
+    color: #dbe2ec;
+    font-size: 1.25rem;
 }
 
 .mail span {
@@ -1924,8 +2329,52 @@ section:focus, #projects:focus {
 }
 
 /* The stack is closed until somebody sees it. */
-.moving .deck:not(.seen) button {
+.moving .deck:not(.seen) > div > * {
     transform: translateY(3rem) scale(0.92);
+}
+
+/* The leaderboard needs room for its rows, the pictures behind it keep their shape. */
+@media (max-width: 1500px) {
+    .hqtiers .deck > div {
+        aspect-ratio: auto;
+        height: 29rem;
+    }
+
+    .hqtiers .deck > div > button {
+        background: #0f0c06;
+    }
+
+    .hqtiers .deck > div img {
+        object-fit: contain;
+        object-position: center;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1150px) {
+    .modes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* The numbers go below the text, next to the buttons. */
+@media (min-width: 761px) and (max-width: 1150px) {
+    .teams li {
+        grid-template-columns: 8rem minmax(0, 1fr) 9rem;
+    }
+
+    .teams .icon {
+        grid-row: 1 / 3;
+    }
+
+    .teams .online {
+        grid-area: 2 / 2;
+        grid-template-columns: auto auto 1fr;
+        justify-items: start;
+    }
+
+    .teams .join {
+        grid-area: 1 / 3 / 3;
+    }
 }
 
 /* Too narrow for the crafting grid next to the things: it goes below them. */
@@ -2066,11 +2515,84 @@ section:focus, #projects:focus {
         gap: 0.75rem;
     }
 
+    .contact::after {
+        display: none;
+    }
+
+    .hqtiers .deck {
+        padding: 9% 0 0;
+    }
+
+    .hqtiers .deck > div {
+        height: 38rem;
+    }
+
+    .modes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ranks form {
+        flex-wrap: wrap;
+    }
+
+    .ranks input {
+        flex-basis: 100%;
+    }
+
+    .ranks form .stone {
+        flex: 1;
+    }
+
+    .head, .row {
+        grid-template-columns: 1.75rem minmax(0, 1fr) 3.1rem 2.6rem;
+        padding-inline: 0.3rem;
+        font-size: 14px;
+    }
+
+    .head {
+        padding-right: 1.1rem;
+        font-size: 12px;
+    }
+
+    .row {
+        min-height: 2.25rem;
+    }
+
+    .who dl {
+        flex-basis: 100%;
+    }
+
+    .profile :is(th, td):is(:nth-child(3), :nth-child(5)) {
+        display: none;
+    }
+
+    .profile :is(th, td) {
+        padding-inline: 0.3rem;
+    }
+
+    .teams li {
+        grid-template-columns: 4.25rem minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .online, .join {
+        grid-column: 1 / -1;
+    }
+
+    .online {
+        grid-template-columns: auto auto 1fr;
+        justify-items: start;
+    }
+
+    .join {
+        grid-auto-flow: column;
+    }
+
     .commands {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .hqtiers .below, .pgnp, .title-row, .server, .feature, .duo, .posts, .offer, .offer.mod, .order, .verdict, .worked-with, .steps {
+    .hqtiers .below, .pgnp, .server, .feature, .duo, .offer, .offer.mod, .order, .verdict, .worked-with, .steps {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -2100,11 +2622,12 @@ section:focus, #projects:focus {
     }
 
     .steps {
-        gap: 2.5rem;
+        gap: 1rem;
+        margin-top: 0;
     }
 
-    .steps li::after {
-        display: none;
+    .steps li {
+        min-height: 0;
     }
 
     .dock a {

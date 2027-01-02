@@ -19,12 +19,13 @@
     <meta name="theme-color" content="#0a0e18">
     <link rel="icon" type="image/png" href="img/moon.png">
     <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/site.css?v=27">
-    <script type="module" src="js/site.js?v=27"></script>
-    <script type="module" src="js/moon.js?v=27"></script>
-    <script type="module" src="js/embers.js?v=27"></script>
-    <script type="module" src="js/crosshair.js?v=27"></script>
-    <script type="module" src="js/bots.js?v=27"></script>
+    <link rel="stylesheet" href="css/site.css?v=28">
+    <script type="module" src="js/site.js?v=28"></script>
+    <script type="module" src="js/moon.js?v=28"></script>
+    <script type="module" src="js/leaderboard.js?v=28"></script>
+    <script type="module" src="js/embers.js?v=28"></script>
+    <script type="module" src="js/crosshair.js?v=28"></script>
+    <script type="module" src="js/bots.js?v=28"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
@@ -32,7 +33,7 @@
     <section id="home" class="hero wrap" data-tint="#0a0e18">
         <canvas id="moon" data-picture="img/moon.png" aria-hidden="true"></canvas>
         <h1 class="giant" aria-label="Micah"><span>M</span><span>i</span><span>c</span><span>a</span><span>h</span></h1>
-        <div class="intro">
+        <div class="begin under-name">
             <p class="lead">I build Minecraft mods, websites and games in&nbsp;Austria&nbsp;<span class="flag"></span></p>
             <div class="actions">
                 <a class="button" href="#projects">See my projects</a>
@@ -76,12 +77,41 @@
             </div>
         <figure class="deck">
             <div role="group" aria-label="Pictures of HQTiers">
-                <button type="button"><img src="img/hqtiers.webp" alt="The leaderboard" width="1280" height="698" loading="lazy"></button>
+                <div id="leaderboard">
+                    <img src="img/hqtiers.webp" alt="The leaderboard, try it" width="1280" height="698" loading="lazy">
+                    <div class="ranks">
+                        <div class="modes" role="group" aria-label="Gamemode"></div>
+                        <p class="tip"></p>
+                        <form>
+                            <input type="search" placeholder="Search player…" aria-label="Search player" autocomplete="off" spellcheck="false">
+                            <button class="stone" type="submit">Search</button>
+                            <button class="stone" type="button">Random</button>
+                        </form>
+                        <div class="list">
+                            <div class="head"></div>
+                            <div class="rows"></div>
+                        </div>
+                        <div class="profile">
+                            <div class="who">
+                                <button class="stone" type="button">Back</button>
+                                <h3></h3>
+                                <dl></dl>
+                            </div>
+                            <div class="scroll">
+                                <table>
+                                    <thead><tr><th>Gamemode</th><th>Tier</th><th>TR</th><th>Rank</th><th>W / L</th><th>Win %</th></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button"><img src="img/hqtiers-5.webp" alt="A rank above a player in the Christmas lobby" width="1280" height="698" loading="lazy"></button>
                 <button type="button"><img src="img/hqtiers-2.webp" alt="The statistics of a player" width="1280" height="698" loading="lazy"></button>
                 <button type="button"><img src="img/hqtiers-3.webp" alt="How a rating changed over 30 days" width="1280" height="698" loading="lazy"></button>
                 <button type="button"><img src="img/hqtiers-4.webp" alt="A rank above a player in the lobby" width="1280" height="698" loading="lazy"></button>
             </div>
-            <figcaption aria-live="polite">The leaderboard</figcaption>
+            <figcaption><span aria-live="polite">The leaderboard, try it</span> <button type="button" data-next>Next picture</button></figcaption>
         </figure>
         </div>
     </section>
@@ -106,10 +136,8 @@
     <section class="sweaty wrap" data-tint="#08201a" aria-labelledby="sweaty">
         <div class="title-row">
             <h2 id="sweaty">Sweaty</h2>
-            <div>
-                <p class="lead">One Minecraft mod instead of many small ones for PvP. Draw your own crosshair, and see by the color when a shield can block again.</p>
-                <p class="links project-links"><a href="https://www.curseforge.com/minecraft/mc-mods/sweaty" target="_blank" rel="noopener noreferrer">View on CurseForge</a> <a href="https://github.com/MicahXX/Sweaty" target="_blank" rel="noopener noreferrer">Source code</a></p>
-            </div>
+            <p class="lead">One Minecraft mod instead of many small ones for PvP. Draw your own crosshair, and see by the color when a shield can block again.</p>
+            <p class="links project-links"><a href="https://www.curseforge.com/minecraft/mc-mods/sweaty" target="_blank" rel="noopener noreferrer">View on CurseForge</a> <a href="https://github.com/MicahXX/Sweaty" target="_blank" rel="noopener noreferrer">Source code</a></p>
         </div>
         <div class="range" data-in="rise">
             <div class="editor">
@@ -136,7 +164,7 @@
             <div>
                 <h2 id="stressbots">Better StressBots</h2>
                 <p class="lead">A plugin that fills a Minecraft server with fake players, so you find out what it can take before real ones join.</p>
-                <p class="links project-links"><a href="https://modrinth.com/plugin/betterstressbots" target="_blank" rel="noopener noreferrer">View on Modrinth</a> <a href="https://github.com/MicahXX/BetterStressbots" target="_blank" rel="noopener noreferrer">Source code</a></p>
+                <p class="actions project-links"><a class="button" href="https://modrinth.com/plugin/betterstressbots" target="_blank" rel="noopener noreferrer">View on Modrinth</a> <a class="button dark" href="https://github.com/MicahXX/BetterStressbots" target="_blank" rel="noopener noreferrer">Source code</a></p>
             </div>
             <div id="bot-panel" class="server-panel">
                 <p class="status"><span><b id="bot-count">0</b> bots online</span> <span><b id="bot-tps">20.0</b> TPS</span></p>
@@ -194,27 +222,36 @@
 
     <section id="work" class="work wrap" data-tint="#0f1420">
         <h2 class="small-title">Teams I work with</h2>
-        <ul class="posts" data-in="list">
-            <li>
-                <img src="img/valor-events.webp" alt="" width="136" height="136" loading="lazy">
-                <h3>Valor Events</h3>
-                <p class="kind">Head Developer, since 2025</p>
-                <p>I develop the Java plugins and manage the Minecraft servers.</p>
-                <p class="links"><a href="https://discord.gg/hw3X2ZP5K8" target="_blank" rel="noopener noreferrer">Discord</a></p>
+        <ul class="teams" data-in="list">
+            <li class="valor">
+                <span class="icon"><img src="img/valor-events.webp" alt="" width="160" height="160" loading="lazy"></span>
+                <div>
+                    <h3><a href="https://discord.gg/hw3X2ZP5K8" target="_blank" rel="noopener noreferrer">Valor Events</a></h3>
+                    <p class="kind">Head Developer, since 2025</p>
+                    <p>I develop the Java plugins and manage the Minecraft servers.</p>
+                </div>
+                <p class="online" data-discord="hw3X2ZP5K8"><b data-count>370</b> online <span class="ping" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><small>1,428 members on Discord</small></p>
+                <p class="join"><a class="button dark" href="https://discord.gg/hw3X2ZP5K8" target="_blank" rel="noopener noreferrer">Discord</a></p>
             </li>
-            <li>
-                <img src="img/pvphq.webp" alt="" width="136" height="136" loading="lazy">
-                <h3>PvPHQ</h3>
-                <p class="kind">Server Moderator, since 2026</p>
-                <p>I answer support tickets and handle reports as part of the moderation team.</p>
-                <p class="links"><a href="https://discord.gg/pvphq" target="_blank" rel="noopener noreferrer">Discord</a></p>
+            <li class="hq">
+                <span class="icon"><img src="img/pvphq.webp" alt="" width="160" height="160" loading="lazy"></span>
+                <div>
+                    <h3><a href="https://pvphq.com/" target="_blank" rel="noopener noreferrer">PvPHQ</a></h3>
+                    <p class="kind">Server Moderator, since 2026</p>
+                    <p>I answer support tickets and handle reports as part of the moderation team.</p>
+                </div>
+                <p class="online" data-discord="pvphq"><b data-count>30,039</b> online <span class="ping" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><small>123,716 members on Discord</small></p>
+                <p class="join"><a class="button dark" href="https://pvphq.com/" target="_blank" rel="noopener noreferrer">Website</a> <a class="button dark" href="https://discord.gg/pvphq" target="_blank" rel="noopener noreferrer">Discord</a></p>
             </li>
-            <li>
-                <img src="img/shotgunraids.webp" alt="" width="136" height="136" loading="lazy">
-                <h3>ShotgunRaids</h3>
-                <p class="kind">Event Contributor, since 2026</p>
-                <p>I helped develop the COUNTRIES Civilization event for 1,000 players.</p>
-                <p class="links"><a href="https://discord.gg/shot" target="_blank" rel="noopener noreferrer">Discord</a></p>
+            <li class="shotgun">
+                <span class="icon"><img src="img/shotgunraids.webp" alt="" width="160" height="160" loading="lazy"></span>
+                <div>
+                    <h3><a href="https://discord.gg/shot" target="_blank" rel="noopener noreferrer">ShotgunRaids</a></h3>
+                    <p class="kind">Event Contributor, since 2026</p>
+                    <p>I helped develop the COUNTRIES Civilization event for 1,000 players.</p>
+                </div>
+                <p class="online" data-discord="shot"><b data-count>2,111</b> online <span class="ping" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><small>15,989 members on Discord</small></p>
+                <p class="join"><a class="button dark" href="https://discord.gg/shot" target="_blank" rel="noopener noreferrer">Discord</a></p>
             </li>
         </ul>
     </section>
@@ -228,6 +265,7 @@
                     <p>I'm Micah, 16 years old, and I study Computer Science at an HTL, a Higher Technical School in Austria.</p>
                     <p>I build things for online communities, manage Minecraft servers and work with event teams. I learn new technologies by making something real with them.</p>
                 </div>
+                <p class="actions"><a class="button" href="hire.html">Hire me</a> <a class="button dark" href="https://github.com/MicahXX" target="_blank" rel="noopener noreferrer">My GitHub</a></p>
             </div>
             <ul class="slots" data-in="list" aria-label="Tools I use">
                 <li tabindex="0"><img src="img/tools/java.svg" alt="" width="44" height="44" loading="lazy">Java<span>Used in HQTiers, Sweaty and Better StressBots</span></li>

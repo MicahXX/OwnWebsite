@@ -1,6 +1,6 @@
-import { ITEMS } from "./items.js?v=27";
-import { calm } from "./loop.js?v=27";
-import { morph } from "./moon.js?v=27";
+import { ITEMS } from "./items.js?v=28";
+import { calm } from "./loop.js?v=28";
+import { morph } from "./moon.js?v=28";
 
 /** Seconds until the heading goes on to the next thing by itself. */
 const TURN = 5;
