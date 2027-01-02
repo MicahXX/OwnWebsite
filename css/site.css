@@ -1183,10 +1183,34 @@ section:focus, #projects:focus {
     transform-origin: left bottom;
 }
 
-.picks {
-    display: flex;
-    flex-wrap: wrap;
+/* Text, prices and buttons share one width and the same three columns. */
+.begin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem 1.5rem;
+    align-items: center;
+    width: min(46rem, 46vw);
+}
+
+.begin .lead {
+    max-width: none;
+    font-size: 1.1875rem;
+}
+
+.picks, .begin .actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.6rem;
+}
+
+.begin .button {
+    min-height: 3.5rem;
+    text-align: center;
+}
+
+.begin .button:first-child {
+    grid-column: span 2;
 }
 
 .picks button {
@@ -1216,9 +1240,43 @@ section:focus, #projects:focus {
     color: #ffffff;
 }
 
-.status {
-    flex-basis: 100%;
-    font-weight: 600;
+/* Like a server that is online in the server list, with its connection bars */
+.open {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 1.1rem 0.7rem 0.9rem;
+    border-left: 4px solid #5fe08a;
+    background: linear-gradient(90deg, #5fe08a2e, #5fe08a12);
+    color: #c9f7d8;
+    font: 600 1.0625rem/1.2 var(--heading);
+}
+
+.ping {
+    display: flex;
+    align-items: end;
+    gap: 2px;
+    height: 1.25rem;
+}
+
+.ping i {
+    width: 4px;
+    height: calc(20% * var(--bar));
+    background: #5fe08a;
+    box-shadow: inset -1px -1px #1f8a48;
+    animation: ping 3.6s calc(var(--bar) * 130ms) steps(1) infinite;
+}
+
+.ping i:nth-child(1) { --bar: 1; }
+.ping i:nth-child(2) { --bar: 2; }
+.ping i:nth-child(3) { --bar: 3; }
+.ping i:nth-child(4) { --bar: 4; }
+.ping i:nth-child(5) { --bar: 5; }
+
+@keyframes ping {
+    0% { opacity: 0.25; }
+    16%, 100% { opacity: 1; }
 }
 
 .offer {
@@ -1608,11 +1666,6 @@ section:focus, #projects:focus {
     text-align: right;
 }
 
-.extra-note {
-    margin-top: 6rem;
-    color: var(--soft);
-}
-
 /* Ten out of ten is a full health bar. */
 .verdict {
     display: grid;
@@ -1950,12 +2003,22 @@ section:focus, #projects:focus {
         padding-top: 36svh;
     }
 
-    .services .intro {
+    .begin {
+        grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
+        width: auto;
     }
 
-    .services .button {
-        padding-inline: 1.1rem;
+    .begin .button {
+        padding-inline: 0.5rem;
+    }
+
+    .begin .actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .begin .button:first-child {
+        grid-column: auto;
     }
 
     .hero.services h1 {
@@ -1967,7 +2030,6 @@ section:focus, #projects:focus {
     }
 
     .picks button {
-        flex: 1;
         padding: 0.55rem 0.6rem;
         font-size: 0.9375rem;
     }

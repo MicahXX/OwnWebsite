@@ -1,4 +1,4 @@
-import { loop } from "./loop.js?v=26";
+import { loop } from "./loop.js?v=27";
 
 /** Glowing ash that rises through the picture of Nox Aeterna. */
 const canvas = document.getElementById("embers");

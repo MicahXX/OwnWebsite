@@ -1,4 +1,4 @@
-import { calm } from "./loop.js?v=26";
+import { calm } from "./loop.js?v=27";
 
 /** Seconds a picture stays before the next one fades in by itself. */
 const SCENE_SECONDS = 7;
