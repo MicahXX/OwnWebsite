@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency: leaderboard
 
@@ -23,8 +22,6 @@ jobs:
       - name: Get new ranks
         run: python3 tools/update_leaderboard.py
       - name: Publish them
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git diff --quiet -- data/leaderboard.json && exit 0
           git config user.name "github-actions[bot]"
@@ -32,5 +29,3 @@ jobs:
           git commit -m "Update leaderboard" -- data/leaderboard.json
           git pull --rebase
           git push
-          # A push from a workflow doesn't always rebuild the site.
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
