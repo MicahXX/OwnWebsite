@@ -26,7 +26,7 @@ Run it from any web server, for example `python -m http.server` in this folder.
 | `js/order.js` | Services page: crafting table, receipt and email |
 | `js/items.js` | Prices, discounts and pixel pictures. Prices and discounts are also written in `hire.html` |
 | `js/leaderboard.js` | The leaderboard of HQTiers to click through |
-| `data/leaderboard.json` | Its ranks. `python tools/update_leaderboard.py` gets new ones |
+| `data/leaderboard.json` | Its ranks. A GitHub workflow runs `tools/update_leaderboard.py` every morning and pushes new ones, so run `git pull` before you change something |
 | `js/embers.js` | Glowing ash in the picture of Nox Aeterna |
 | `js/crosshair.js` | Crosshair editor and the enemy of Sweaty |
 | `js/bots.js` | The small server of Better StressBots |
