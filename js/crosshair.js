@@ -1,4 +1,4 @@
-import { calm } from "./loop.js?v=25";
+import { calm } from "./loop.js?v=26";
 
 /** The crosshair editor of Sweaty, small enough for this page. Whatever is drawn works on the enemy next to it. */
 const SIZE = 15;

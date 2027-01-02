@@ -19,12 +19,12 @@
     <meta name="theme-color" content="#0a0e18">
     <link rel="icon" type="image/png" href="img/moon.png">
     <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/site.css?v=25">
-    <script type="module" src="js/site.js?v=25"></script>
-    <script type="module" src="js/moon.js?v=25"></script>
-    <script type="module" src="js/embers.js?v=25"></script>
-    <script type="module" src="js/crosshair.js?v=25"></script>
-    <script type="module" src="js/bots.js?v=25"></script>
+    <link rel="stylesheet" href="css/site.css?v=26">
+    <script type="module" src="js/site.js?v=26"></script>
+    <script type="module" src="js/moon.js?v=26"></script>
+    <script type="module" src="js/embers.js?v=26"></script>
+    <script type="module" src="js/crosshair.js?v=26"></script>
+    <script type="module" src="js/bots.js?v=26"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
@@ -66,7 +66,7 @@
     </section>
 
     <section class="hqtiers wrap" data-tint="#1d1505" aria-labelledby="hqtiers">
-        <p class="huge-number" data-count>25,000</p>
+        <p class="huge-number" data-count data-modrinth="hqtiers" data-curseforge="1678301">25,465</p>
         <p>downloads, and still counting</p>
         <div class="below">
             <div>
@@ -131,27 +131,28 @@
     </section>
 
     <section class="stressbots" data-tint="#122c45" aria-labelledby="stressbots">
-        <div class="title-row wrap">
-            <h2 id="stressbots">Better StressBots</h2>
+        <canvas id="bots" role="img" aria-label="Small block figures that walk over snowy hills"></canvas>
+        <div class="server wrap">
             <div>
-                <p class="lead">A plugin that fills a Minecraft server with fake players, so you find out what it can take before real ones join. This is how it feels.</p>
+                <h2 id="stressbots">Better StressBots</h2>
+                <p class="lead">A plugin that fills a Minecraft server with fake players, so you find out what it can take before real ones join.</p>
                 <p class="links project-links"><a href="https://modrinth.com/plugin/betterstressbots" target="_blank" rel="noopener noreferrer">View on Modrinth</a> <a href="https://github.com/MicahXX/BetterStressbots" target="_blank" rel="noopener noreferrer">Source code</a></p>
             </div>
-        </div>
-        <div class="server">
-            <canvas id="bots" role="img" aria-label="Small block figures that walk over snowy hills"></canvas>
-            <div class="server-panel wrap">
-                <div>
-                    <p id="bot-count">0 bots online</p>
-                    <ul id="bot-log" aria-hidden="true"></ul>
-                </div>
-                <div class="actions">
+            <div id="bot-panel" class="server-panel">
+                <p class="status"><span><b id="bot-count">0</b> bots online</span> <span><b id="bot-tps">20.0</b> TPS</span></p>
+                <div class="load" aria-hidden="true"></div>
+                <div class="commands">
                     <button id="bot-add" class="button" type="button">Add 10 bots</button>
                     <button class="button dark" type="button" data-mode="walk" aria-pressed="true">Walk</button>
                     <button class="button dark" type="button" data-mode="fly" aria-pressed="false">Fly</button>
-                    <button class="button dark" type="button" data-mode="chat" aria-pressed="false">Chat</button>
+                    <button id="bot-chat" class="button dark" type="button">Say hello</button>
+                    <button id="bot-tp" class="button dark" type="button">Teleport here</button>
+                    <button id="bot-stop" class="button dark" type="button">Remove all</button>
                 </div>
+                <p class="typed" aria-hidden="true"><span id="bot-command">/stress status</span></p>
+                <p class="hint">These are real commands of the plugin, the server is only drawn. You can hit the bots too.</p>
             </div>
+            <ul id="bot-log" aria-hidden="true"></ul>
         </div>
     </section>
 

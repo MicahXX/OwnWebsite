@@ -1,4 +1,4 @@
-import { calm } from "./loop.js?v=25";
+import { calm } from "./loop.js?v=26";
 
 /** Seconds a picture stays before the next one fades in by itself. */
 const SCENE_SECONDS = 7;
@@ -20,15 +20,39 @@ if (!calm) {
     }
 }
 
-function countUp(number) {
+function countUp(number, from = 0) {
     const end = Number(number.textContent.replace(",", ""));
     const start = performance.now();
     const step = now => {
         const t = Math.min(1, Math.max(0, now - start) / 1500);
-        number.textContent = Math.round(end * (1 - (1 - t) ** 4)).toLocaleString("en-US");
+        number.textContent = Math.round(from + (end - from) * (1 - (1 - t) ** 4)).toLocaleString("en-US");
         if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+}
+
+/**
+ * Real download numbers from Modrinth and CurseForge. CurseForge has no open API, CFWidget passes its number on.
+ * The number in the page stays when one of them doesn't answer.
+ */
+async function load(url) {
+    const answer = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
+    return answer.json();
+}
+
+for (const number of document.querySelectorAll("[data-modrinth]")) {
+    const { modrinth, curseforge } = number.dataset;
+    Promise.all([
+        load(`https://api.modrinth.com/v2/project/${modrinth}`),
+        load(`https://api.cfwidget.com/${curseforge}`),
+    ]).then(([mod, widget]) => {
+        const before = Number(number.textContent.replace(",", ""));
+        const now = mod.downloads + widget.downloads.total;
+        if (!(now > 0)) return;
+        number.textContent = now.toLocaleString("en-US");
+        if (number.classList.contains("seen")) countUp(number, before);
+    }, () => {});
 }
 
 /** Stacks of pictures: the one that is clicked comes to the front. */
@@ -82,15 +106,34 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     });
 }
 
-/** The page takes on the colour of the section in the middle of the screen. */
+/** How far down the page is, as a bar at the top. */
+const progress = document.createElement("div");
+progress.className = "progress";
+progress.setAttribute("aria-hidden", "true");
+progress.append(document.createElement("i"));
+document.body.append(progress);
+
+function measure() {
+    const { scrollHeight, clientHeight } = document.documentElement;
+    progress.firstChild.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / (scrollHeight - clientHeight)))})`;
+}
+addEventListener("scroll", measure, { passive: true });
+new ResizeObserver(measure).observe(document.body);
+
+/** The page takes on the colour of the section in the middle of the screen, the dock and the bar its accent. */
+const dock = document.querySelector(".dock");
 const middle = { rootMargin: "-50% 0px -49.9% 0px" };
 const tints = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) if (isIntersecting) document.body.style.backgroundColor = target.dataset.tint;
+    for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        document.body.style.backgroundColor = target.dataset.tint;
+        const accent = getComputedStyle(target).getPropertyValue("--glow");
+        for (const part of [dock, progress]) part.style.setProperty("--glow", accent);
+    }
 }, middle);
 for (const section of document.querySelectorAll("[data-tint]")) tints.observe(section);
 
 /** The dock: a highlight glides to the section on screen, and the number keys jump. */
-const dock = document.querySelector(".dock");
 const links = [...dock.querySelectorAll("a")];
 const highlight = document.createElement("span");
 highlight.className = "dock-highlight";

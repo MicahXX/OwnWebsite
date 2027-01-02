@@ -19,11 +19,11 @@
     <meta name="theme-color" content="#0a0e18">
     <link rel="icon" type="image/png" href="img/moon.png">
     <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/site.css?v=25">
-    <script type="module" src="js/site.js?v=25"></script>
-    <script type="module" src="js/order.js?v=25"></script>
-    <script type="module" src="js/moon.js?v=25"></script>
-    <script type="module" src="js/hire.js?v=25"></script>
+    <link rel="stylesheet" href="css/site.css?v=26">
+    <script type="module" src="js/site.js?v=26"></script>
+    <script type="module" src="js/order.js?v=26"></script>
+    <script type="module" src="js/moon.js?v=26"></script>
+    <script type="module" src="js/hire.js?v=26"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
@@ -126,34 +126,52 @@
     <section id="order" class="about wrap" data-tint="#1f1710">
         <div class="order" data-in="print">
             <h2>What do you need?</h2>
+            <p class="how">Add what you need and send me the order as an email. You pay nothing yet.</p>
             <div class="table" data-in="rise">
+                <ul class="items">
+                    <li data-item="website">
+                        <canvas aria-hidden="true"></canvas>
+                        <div><h3>Website</h3><p>Works on phones, with logins, forms and leaderboards if you need them.</p></div>
+                        <b class="cost">from €300</b>
+                        <div class="amount" role="group" aria-label="How many websites"></div>
+                    </li>
+                    <li data-item="mod">
+                        <canvas aria-hidden="true"></canvas>
+                        <div><h3>Minecraft mod</h3><p>A Fabric mod with its own menus and live data from other services.</p></div>
+                        <b class="cost">from €70</b>
+                        <div class="amount" role="group" aria-label="How many mods"></div>
+                    </li>
+                    <li data-item="plugin">
+                        <canvas aria-hidden="true"></canvas>
+                        <div><h3>Minecraft plugin</h3><p>A Paper plugin for your server: minigames, economy or events.</p></div>
+                        <b class="cost">from €50</b>
+                        <div class="amount" role="group" aria-label="How many plugins"></div>
+                    </li>
+                    <li data-item="care">
+                        <canvas aria-hidden="true"></canvas>
+                        <div><h3>Monthly care</h3><p>Websites up to €40: hosting, backups and an hour of changes. Mods and plugins €15: bug fixes and new Minecraft versions. Cancel at the end of any month.</p></div>
+                        <b class="cost">€15 to €40</b>
+                        <div class="amount" role="group" aria-label="Monthly care"></div>
+                    </li>
+                </ul>
                 <div class="craft" aria-hidden="true">
                     <div class="grid"><span></span><span></span><span></span><span></span></div>
                     <span class="arrow"></span>
                     <canvas id="chest"></canvas>
                 </div>
-                <div class="items" role="group" aria-label="What you need">
-                    <button type="button" data-item="website"><canvas aria-hidden="true"></canvas><b>Website</b><small>from €300</small></button>
-                    <button type="button" data-item="mod"><canvas aria-hidden="true"></canvas><b>Mod</b><small>from €70</small></button>
-                    <button type="button" data-item="plugin"><canvas aria-hidden="true"></canvas><b>Plugin</b><small>from €50</small></button>
-                    <button type="button" data-item="care"><canvas aria-hidden="true"></canvas><b>Monthly care</b><small>up to €40 each</small></button>
-                </div>
             </div>
             <div class="receipt">
                 <h3>Your order</h3>
+                <span id="stamp" class="stamp" aria-hidden="true"></span>
                 <ul id="lines"></ul>
                 <p id="offer"></p>
                 <p class="sum" role="status"><span>from</span> <b id="total">€0</b></p>
                 <p id="monthly"></p>
-                <a id="order-mail" class="button dark" data-mail="micahcodegg@gmail.com" href="mailto:micahcodegg@gmail.com?subject=Project%20idea&amp;body=Hey%20Micah%2C%0A%0AWhat%20I%20need%3A%20%0AWhen%20I%20need%20it%3A%20%0AMy%20budget%3A%20%0ALinks%20to%20things%20I%20like%3A%20%0A">Write me about this</a>
+                <p class="fine">The final price depends on how big your project is, and we agree on it first. Two rounds of changes are included. Pay with PayPal or crypto.</p>
+                <a id="order-mail" class="button dark" data-mail="micahcodegg@gmail.com" href="mailto:micahcodegg@gmail.com?subject=Project%20idea&amp;body=Hey%20Micah%2C%0A%0AWhat%20I%20need%3A%20%0AWhen%20I%20need%20it%3A%20%0AMy%20budget%3A%20%0ALinks%20to%20things%20I%20like%3A%20%0A">Email me this order</a>
             </div>
         </div>
-        <ul class="facts" data-in="list">
-            <li><h3>The price</h3><p>It depends on how big your project is. Two projects together are 5% off, three or more 10%, without monthly care. Two rounds of changes are included, and anything extra is agreed first. Payments via PayPal or Crypto.</p></li>
-            <li><h3>Website care</h3><p>Up to €40 a month for hosting, backups and fixes, plus up to one hour of changes, such as new texts or pictures. Small sites cost less.</p></li>
-            <li><h3>Plugin and mod care</h3><p>€15 a month for bug fixes and updates to new Minecraft versions, for one plugin or mod.</p></li>
-            <li><h3>Good to know</h3><p>You can cancel care at the end of any month. It's for projects I built. Have one from someone else? Ask me and I'll take a look first.</p></li>
-        </ul>
+        <p class="extra-note">Is your website, mod or plugin from someone else? Ask me about care and I'll take a look first.</p>
     </section>
 
     <section id="reviews" class="about wrap" data-tint="#14173a">

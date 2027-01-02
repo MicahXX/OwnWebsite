@@ -20,7 +20,7 @@ Run it from any web server, for example `python -m http.server` in this folder.
 | `index.html` | Portfolio: projects, experience, about, tools, contact |
 | `hire.html` | Services, prices, reviews, contact |
 | `css/site.css` | The look of every page. Colours and sizes are at the top |
-| `js/site.js` | Dock, scrolling to a section, picture stacks, copy buttons, parts that move in |
+| `js/site.js` | Dock, progress bar, scrolling to a section, picture stacks, copy buttons, parts that move in, live HQTiers downloads |
 | `js/moon.js` | The moon made of blocks, which can turn into other shapes |
 | `js/hire.js` | Services page: the heading and its shapes |
 | `js/order.js` | Services page: crafting table, receipt and email |
