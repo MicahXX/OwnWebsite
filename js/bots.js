@@ -1,4 +1,4 @@
-import { calm, loop } from "./loop.js?v=24";
+import { calm, loop } from "./loop.js?v=25";
 
 /** A small server to fill with bots, drawn from plain rectangles. */
 const MOST = 150;

@@ -1,4 +1,4 @@
-import { calm, loop } from "./loop.js?v=24";
+import { calm, loop } from "./loop.js?v=25";
 
 /** Blocks along one side of the moon. */
 const GRID = 46;

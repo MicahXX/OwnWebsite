@@ -1,5 +1,5 @@
-import { DISCOUNTS, ITEMS } from "./items.js?v=24";
-import { calm } from "./loop.js?v=24";
+import { DISCOUNTS, ITEMS } from "./items.js?v=25";
+import { calm } from "./loop.js?v=25";
 
 /* The crafting table: whatever lies in it makes the receipt and the email. */
 
